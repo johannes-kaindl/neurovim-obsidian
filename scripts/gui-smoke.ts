@@ -41,7 +41,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { fakeManagerAendereMit } from "../../tools/obsidian-cdp/fake-manager.js";
-import { Cdp, attachTo, beimAbbruch, bereiteInstanzVor, entferneFakeManager, installFakeManager, closeExtraLeaves, istAbgebrochen, ladePluginNeu, pollUntil, releaseAlwaysOnTop, requireVisible, schliesseDialog, schliesseEinstellungen, setAppConfig, setPluginSetting } from "../../tools/obsidian-cdp/cdp.js";
+import { Cdp, attachTo, beimAbbruch, bereiteInstanzVor, entferneFakeManager, installFakeManager, closeExtraLeaves, istAbgebrochen, ladePluginNeu, pollUntil, releaseAlwaysOnTop, requireVisible, schliesseDialog, schliesseEinstellungen, setAppConfig, setPluginSetting, warteAufFakeManagerHoerer } from "../../tools/obsidian-cdp/cdp.js";
 import { startLlmStub } from "../../tools/obsidian-cdp/llm-stub.js";
 import { createBilanz, parseArgs, runDriver, Vorbedingung } from "../../tools/obsidian-cdp/bilanz.js";
 import { buildHerkunft, buildVault, requireEigenerBuild, stagingVaultDir } from "../../tools/obsidian-cdp/vault.js";
@@ -1838,9 +1838,9 @@ async function checkModelGroups(cdp: Cdp): Promise<void> {
     await cdp.evaluate(`app.workspace.trigger('layout-change'); return true;`);
     const tabDa = await pollUntil<boolean>(cdp, "return [...document.querySelectorAll('.nv-tabs .nv-tab')].some((b) => b.textContent.trim() === 'UPLINK');", 8_000, 250);
     if (!tabDa || !(await selectTab(cdp, "UPLINK"))) throw new Vorbedingung("UPLINK-Tab erschien trotz Fake-Manager nicht");
-    await cdp.evaluate(`app.workspace.trigger('layout-change'); return true;`);
-    const hoerer = await pollUntil<number>(cdp, "return (window.__fakeManagerHoerer || []).length >= 2 ? window.__fakeManagerHoerer.length : null;", 6_000, 250).catch(() => null);
-    if (hoerer === null) throw new Vorbedingung("am Fake-Manager hängen nicht zwei Hörer (Plugin und Zeile): die Änderungs-Punkte hätten nichts zu messen");
+    // Vorbedingung aus der Brücke (Welle 35): layout-change auslösen und warten, bis zwei Hörer am Fake hängen (Plugin und Zeile).
+    const hoerer = await warteAufFakeManagerHoerer(cdp);
+    if (!hoerer.erreicht) throw new Vorbedingung(`am Fake-Manager hängen nicht zwei Hörer (Plugin und Zeile; gezählt ${hoerer.hoerer}): die Änderungs-Punkte hätten nichts zu messen`);
 
     // --- M-i: Gruppen, gesperrter Eintrag, Wahl unter dem zweiten Endpunkt ---
     const z = await warte(`z.gruppen.length === 3 && z.gruppen.every((g) => g.optionen.length > 0)`);
