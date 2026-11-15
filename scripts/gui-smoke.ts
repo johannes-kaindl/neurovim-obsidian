@@ -142,6 +142,11 @@ const GRUPPEN = {
     "M-k Eine Wahl von außen (Verbindung, nicht die Zeile) erscheint ohne Bedienung im Dropdown",
     "M-l Gegenprobe: ohne Manager zeigt dieselbe Zeile keine Gruppen",
   ],
+  statusleiste: [
+    "S-a Mit laufender Mission steht der Timer-Eintrag in der Statusleiste und zählt weiter",
+    "S-b Der Schalter „Status bar“ in den Einstellungen hängt den Eintrag ab, die Mission läuft weiter und die Wahl wird gespeichert",
+    "S-c Der Schalter wieder an: der Eintrag steht wieder da, mit dem Zählerstand der laufenden Mission",
+  ],
   echt: ["R7 Kit-Chat-Client streamt gegen den echten Endpunkt", "R7b Anzeigetext des Streams enthält keinen Denktext"],
 } as const satisfies Record<string, readonly string[]>;
 type Gruppe = keyof typeof GRUPPEN;
@@ -1901,6 +1906,69 @@ async function checkModelGroups(cdp: Cdp): Promise<void> {
   }
 }
 
+/** S-a … S-c (Welle 35, Kit-Baustein status-bar-item): der Statusleisten-Schalter am echten Fenster. Der Timer-Eintrag steht nur bei laufender Mission; der Schalter in den
+ *  Einstellungen (Zeile „Status bar“) wird am echten Toggle der Einstellungen umgelegt, nicht über `setVisible`. Gemessen wird das Element in `.status-bar` des Hauptfensters. */
+async function checkStatusBar(cdp: Cdp, port: number, vault: string | undefined): Promise<void> {
+  console.log("\nS-a … S-c · Statusleisten-Schalter");
+  const [SA, SB, SC] = GRUPPEN.statusleiste;
+  const P = JSON.stringify(PLUGIN_ID);
+  const EL = `document.querySelector('.status-bar .nv-statusbar')`;
+  const lies = () => cdp.evaluate<{ da: boolean; sichtbar: boolean; text: string }>(`
+    const e = ${EL};
+    return { da: Boolean(e), sichtbar: Boolean(e) && getComputedStyle(e).display !== 'none', text: e?.textContent?.trim() ?? '' };`);
+  const schalter = async (): Promise<boolean | null> => {
+    await cdp.evaluate(`app.setting.open(); app.setting.openTabById(${P}); await new Promise((r) => setTimeout(r, 1500)); return true;`);
+    const sicht = await attachTo("settings", port, vault).catch(() => null);
+    if (!sicht) { await schliesseEinstellungen(cdp); return null; }
+    try {
+      return await sicht.evaluate<boolean>(`
+        const wurzel = document.querySelector(".modal.mod-settings") ?? document.body;
+        const zeile = [...wurzel.querySelectorAll(".setting-item")].find((z) => z.querySelector(".setting-item-name")?.textContent?.trim() === "Status bar");
+        const t = zeile?.querySelector(".checkbox-container");
+        if (!t) return false;
+        t.click();
+        await new Promise((r) => setTimeout(r, 600));
+        return true;`);
+    } finally {
+      sicht.close?.();
+      await schliesseEinstellungen(cdp);
+    }
+  };
+  await cdp.evaluate(`const p = app.plugins.plugins[${P}]; window.__nvVorherStatus = p.settings.showStatusBar; p.settings.showStatusBar = true; await p.saveSettings(); return true;`);
+  try {
+    await cdp.evaluate(`const p = app.plugins.plugins[${P}]; if (p.session.activeMissionId) { p.session.end(); p.restoreVim(); p.repaint(); } await p.beginMission(${JSON.stringify(PAR_MISSION)}); return true;`);
+    const aktiv = await pollUntil<boolean>(cdp, `const p = app.plugins.plugins[${P}]; return p.session.state === 'active' && Boolean(p.missionEditorView()) ? true : null;`, 15_000, 250);
+    if (aktiv !== true) throw new Vorbedingung("Mission startete nicht (kein aktiver Editor)");
+    const a1 = await pollUntil<string>(cdp, `const e = ${EL}; const t = e?.textContent?.trim() ?? ''; return /^▸ ${PAR_MISSION} \\d\\d:\\d\\d$/.test(t) ? t : null;`, 8_000, 250);
+    await new Promise((r) => setTimeout(r, 2200));
+    const a2 = (await lies()).text;
+    record(SA, a1 !== null && a2 !== "" && a2 !== a1, `Eintrag „${a1 ?? (await lies()).text}“, 2,2 s später „${a2}“ (soll: zwei verschiedene Zählerstände derselben Mission)`);
+
+    const geklickt = await schalter();
+    if (geklickt !== true) throw new Vorbedingung("Zeile „Status bar“ mit Schalter in den Einstellungen nicht gefunden");
+    await new Promise((r) => setTimeout(r, 1200));
+    const aus = await lies();
+    const lauf = await cdp.evaluate<{ gespeichert: boolean; zustand: string; kennung: string | null }>(`
+      const p = app.plugins.plugins[${P}];
+      return { gespeichert: p.settings.showStatusBar, zustand: p.session.state, kennung: p.session.activeMissionId ?? null };`);
+    record(SB, !aus.da && lauf.gespeichert === false && lauf.zustand === "active" && lauf.kennung === PAR_MISSION,
+      `nach dem Klick: Eintrag ${aus.da ? "NOCH DA (" + aus.text + ")" : "abgehängt"}, showStatusBar=${lauf.gespeichert}, Mission ${lauf.kennung} ${lauf.zustand}`);
+
+    await schalter();
+    const an = await pollUntil<string>(cdp, `const e = ${EL}; const t = e?.textContent?.trim() ?? ''; return /^▸ ${PAR_MISSION} \\d\\d:\\d\\d$/.test(t) ? t : null;`, 8_000, 250);
+    const ein = await lies();
+    const mm = (t: string) => { const m = /(\d\d):(\d\d)$/.exec(t); return m ? Number(m[1]) * 60 + Number(m[2]) : -1; };
+    record(SC, an !== null && ein.sichtbar && mm(an) >= mm(a2) && mm(an) - mm(a2) < 60,
+      `Eintrag „${an ?? ein.text}“ (sichtbar ${ein.sichtbar}); Zählerstand vorher ${a2}, nachher ${an ?? "?"} (soll: weitergezählt, nicht bei 00:00 neu)`);
+  } finally {
+    await cdp.evaluate(`
+      const p = app.plugins.plugins[${P}];
+      if (p.session.activeMissionId) { p.session.end(); p.restoreVim(); p.repaint(); }
+      if ('__nvVorherStatus' in window) { p.settings.showStatusBar = window.__nvVorherStatus; delete window.__nvVorherStatus; await p.saveSettings(); }
+      return true;`).catch(() => undefined);
+  }
+}
+
 /** W1–W3 (Welle 15, Verbindungs-Tausch): was der Tausch dem Spieler zusagt, am echten Plugin gemessen.
  *  W1 Schlüssel verlässt `data.json` (Klartext-Schlüssel gesetzt, `resolve({ force: true })`, Datei gelesen —
  *  ohne vorher gesetzten Schlüssel misst der Punkt nichts), W2 der Schlüssel kommt als Bearer-Header am Draht an,
@@ -2421,6 +2489,7 @@ async function main(): Promise<void> {
     await gruppe("claude", () => checkClaude(live));
     await gruppe("modellzeile", () => checkModelRow(live));
     await gruppe("modellgruppen", () => checkModelGroups(live));
+    await gruppe("statusleiste", () => checkStatusBar(live, port, vault));
     await gruppe("echt", () => checkCipherReal(live));
   } catch (err) {
     if (err instanceof Vorbedingung) {
