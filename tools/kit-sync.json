@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.70.0"
+      "ref": "0.95.0"
     },
     "code-kit": {
-      "ref": "0.37.5"
+      "ref": "0.75.0"
     }
   },
   "targets": [
@@ -21,30 +21,22 @@
       "source": "code-kit",
       "from": "src/ts/pure",
       "modules": [
+        "anthropic-wire",
         "backend-probe",
         "capabilities",
         "embeddings-client",
         "endpoint",
         "endpoint_config",
         "endpoint_diagnostics",
+        "error-message",
         "error_body",
-        {
-          "name": "error-message",
-          "ref": "0.73.0"
-        },
         "local-stamp",
         "model-choice",
         "model-context",
         "model-list-cache",
         "reasoning",
-        {
-          "name": "redact",
-          "ref": "0.60.0"
-        },
-        {
-          "name": "sampling-profiles",
-          "ref": "0.73.0"
-        },
+        "redact",
+        "sampling-profiles",
         "secrets",
         "slug",
         "sse",
@@ -65,12 +57,8 @@
       "source": "obsidian-kit",
       "from": "src/pure",
       "modules": [
-        "anthropic-wire",
         "endpoint-secret-hook",
-        {
-          "name": "endpoint-source",
-          "ref": "0.93.0"
-        },
+        "endpoint-source",
         "override-guard"
       ],
       "rewrite": [
@@ -94,64 +82,32 @@
         "chat-client",
         "chat-transport",
         "clipboard",
-        {
-          "name": "clock",
-          "ref": "0.93.0"
-        },
+        "clock",
         "collapsible",
         "embedding-connection",
         "endpoint-list",
-        {
-          "name": "endpoint-plumbing",
-          "ref": "0.93.0"
-        },
+        "endpoint-plumbing",
         "endpoint-secrets",
+        "endpoint-source",
         "endpoint-status-text",
-        {
-          "name": "endpoint-source",
-          "ref": "0.93.0"
-        },
         "folder-hide",
         "folder-suggest",
         "help-setting",
-        {
-          "name": "llm-connection",
-          "ref": "0.93.0"
-        },
-        {
-          "name": "llm-connection-strings",
-          "ref": "0.93.0"
-        },
-        {
-          "name": "model-bar",
-          "ref": "0.93.0"
-        },
-        {
-          "name": "model-bar-strings",
-          "ref": "0.93.0"
-        },
+        "llm-connection",
+        "llm-connection-strings",
+        "model-bar",
+        "model-bar-strings",
         "model-picker",
         "plugin-api",
-        {
-          "name": "request-section",
-          "ref": "0.93.0"
-        },
+        "request-section",
         "request-session",
         "secrets",
+        "setting-body-host",
         "settings_walker",
         "shortcuts-bridge",
-        {
-          "name": "thinking-control",
-          "ref": "0.93.0"
-        },
-        {
-          "name": "status-bar-item",
-          "ref": "0.93.0"
-        },
-        {
-          "name": "status-indicator",
-          "ref": "0.93.0"
-        }
+        "status-bar-item",
+        "status-indicator",
+        "thinking-control"
       ],
       "rewrite": [
         [
@@ -173,14 +129,8 @@
       "source": "obsidian-kit",
       "from": "src/testing",
       "modules": [
-        {
-          "name": "kit-css",
-          "ref": "0.93.0"
-        },
-        {
-          "name": "obsidian-mock",
-          "ref": "0.93.0"
-        }
+        "kit-css",
+        "obsidian-mock"
       ]
     }
   ]
