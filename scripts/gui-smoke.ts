@@ -1650,6 +1650,10 @@ async function checkModelRow(cdp: Cdp): Promise<void> {
     );
 
     // --- M-h (vor jeder Bedienung: der Ruhezustand über mehrere Takte) ---
+    // Beruhigung vor der Marke: die Gruppe davor (`claude`) entfernt den Fake-Manager, und der Zeitgeber des Kits (`endpoint-source`, POLL_MS 2000)
+    // meldet den Wegfall erst bei seinem nächsten Takt, also bis zu 2 s später, mitten im Messfenster. Die Zeile zeichnet dann zu Recht neu
+    // (Manager weg); gemessen 2026-11-18 (Kit 0.93.0 und 0.95.0, je 2 von 2 Läufen rot). M-h misst den Ruhezustand, nicht diese Meldung.
+    await new Promise((r) => setTimeout(r, 2_300));
     await cdp.evaluate(`
       window.__nvZeile = ${ROW};
       window.__nvOption = (${SELECT}).options[0];
