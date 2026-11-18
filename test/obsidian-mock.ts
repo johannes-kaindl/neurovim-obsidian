@@ -5,6 +5,10 @@ export class Plugin {
   async loadData(): Promise<unknown> { return this._data; }
   async saveData(data: unknown): Promise<void> { this._data = data; }
 }
+/** The language `getLanguage()` returns (default `en`); a test sets it with `setMockLanguage` before `onload`. */
+let mockLanguage = 'en';
+export function setMockLanguage(lang?: string): void { mockLanguage = lang || 'en'; }
+export function getLanguage(): string { return mockLanguage; }
 export class Notice { constructor(public message: string) {} }
 export class TFile { constructor(public path: string) {} }
 export class ItemView {}

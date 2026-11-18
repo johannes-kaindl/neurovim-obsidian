@@ -1,4 +1,5 @@
 import type { ColorScheme } from './settings';
+import { t } from './i18n';
 
 export interface PausedBannerProps {
   missionId: string;
@@ -27,13 +28,13 @@ export class PausedBanner {
     if (this.el && this.shownFor === p.missionId && this.shownScheme === p.scheme) return;
     this.hide();
     const el = this.host.createDiv({ cls: `nv-paused-banner nv-${p.scheme}` });
-    el.createSpan({ cls: 'nv-paused-label', text: `${p.missionId} PAUSED` });
+    el.createSpan({ cls: 'nv-paused-label', text: t('banner.paused', p.missionId) });
     const actions = el.createDiv({ cls: 'nv-paused-actions' });
     // Plain addEventListener, not registerDomEvent: this element is transient and is
     // garbage-collected with its listeners once detached.
-    const ret = actions.createEl('button', { cls: 'nv-btn nv-btn-return', text: 'RETURN' });
+    const ret = actions.createEl('button', { cls: 'nv-btn nv-btn-return', text: t('banner.return') });
     ret.addEventListener('click', p.onReturn);
-    const abort = actions.createEl('button', { cls: 'nv-btn nv-btn-abort', text: 'ABORT' });
+    const abort = actions.createEl('button', { cls: 'nv-btn nv-btn-abort', text: t('banner.abort') });
     abort.addEventListener('click', p.onAbort);
     this.el = el;
     this.shownFor = p.missionId;

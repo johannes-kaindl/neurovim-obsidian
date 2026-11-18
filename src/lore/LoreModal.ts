@@ -1,5 +1,6 @@
 import { App, Component, MarkdownRenderer, Modal } from 'obsidian';
 import type { ColorScheme } from '../settings';
+import { t } from '../i18n';
 
 /** Shows one lore artifact as rendered Obsidian markdown. Read-only: never touches game state. */
 export class LoreModal extends Modal {
@@ -31,13 +32,13 @@ export class LoreModal extends Modal {
     // Empty body is the fallback for a missing artifact — see main.ts openLore().
     void MarkdownRenderer.render(
       this.app,
-      this.body.trim() || '_No data on file._',
+      this.body.trim() || t('lore.noData'),
       md,
       '',
       this.comp,
     );
     const actions = contentEl.createDiv({ cls: 'nv-lore-actions' });
-    const btn = actions.createEl('button', { cls: 'nv-btn', text: '← ARCHIVE' });
+    const btn = actions.createEl('button', { cls: 'nv-btn', text: t('lore.back') });
     btn.onclick = () => this.close();
   }
 

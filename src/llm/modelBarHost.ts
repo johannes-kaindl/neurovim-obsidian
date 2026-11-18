@@ -1,15 +1,21 @@
 import type { App } from 'obsidian';
 import { buildModelBar, type ModelBar, type ModelBarConnection } from '../vendor/kit-obsidian/model-bar';
-import { thinkingOffTexts, type ThinkingControlOptions, type ThinkingControlStrings } from '../vendor/kit-obsidian/thinking-control';
+import { thinkingLevelTexts, thinkingOffTexts, type ThinkingControlOptions, type ThinkingControlStrings } from '../vendor/kit-obsidian/thinking-control';
+import { getLang, t } from '../i18n';
 
-/** Texts of the thinking control in the row. The plugin has no UI language switch (it is English), so
- *  the kit's English texts for "off is not possible" and plain labels for the levels. */
-export const THINKING_STRINGS: ThinkingControlStrings = {
-  button: (level) => (level !== 'off' ? `Thinking: ${level}` : 'Thinking: off'),
-  offNotPossible: thinkingOffTexts('en'),
-  level: (l) => l,
-  pickerLabel: 'Thinking level',
-};
+/** Texts of the thinking control in the row, in the UI language. A function, not a constant: the language is set in
+ *  `onload`, after this module is loaded. The levels, the dropdown's name and the cost note are the kit's
+ *  (`thinkingLevelTexts`), "off is not possible" is the kit's too; the button and the picker label are the plugin's. */
+export function thinkingStrings(): ThinkingControlStrings {
+  const lang = getLang();
+  const levels = thinkingLevelTexts(lang);
+  return {
+    button: (level) => (level !== 'off' ? t('chat.think.on', levels.level(level)) : t('chat.think.off')),
+    offNotPossible: thinkingOffTexts(lang),
+    pickerLabel: t('chat.think.pickerLabel'),
+    ...levels,
+  };
+}
 
 export interface ModelBarHostOptions {
   app: App;
@@ -67,7 +73,7 @@ export function mountModelBarHost(el: HTMLElement, source: () => ModelBarHostOpt
       subscribe: (cb) => source().llm.subscribe(cb),
     },
     label: first.label,
-    strings: { lang: 'en' },
+    strings: { lang: getLang() },
     thinking: {
       family: () => source().thinking.family(),
       backend: () => source().thinking.backend?.(),

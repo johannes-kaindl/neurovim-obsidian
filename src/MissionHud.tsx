@@ -1,5 +1,6 @@
 import type { HudRenderProps } from './HudMount';
 import type { MissionObjective } from './missionObjective';
+import { t } from './i18n';
 
 function fmt(ms: number): string {
   const s = Math.floor(ms / 1000);
@@ -25,7 +26,7 @@ function ObjectivePanel({ objective, open, onToggle, panelId }: {
         onClick={onToggle}
       >
         <span class="nv-hud-objective-caret" aria-hidden="true">{open ? '▾' : '▸'}</span>
-        Objective
+        {t('hud.objective')}
       </button>
       {open && (
         <div class="nv-hud-objective-body" id={panelId}>
@@ -59,25 +60,25 @@ export function MissionHud(p: HudRenderProps) {
       <div class="nv-hud-row">
         <span class="nv-hud-mission">{p.id}</span>
         <span class="nv-hud-timer">{p.paused ? `${fmt(p.elapsedMs)} ⏸` : fmt(p.elapsedMs)}</span>
-        <span class="nv-hud-keystrokes">{p.keystrokes} keys</span>
+        <span class="nv-hud-keystrokes">{t('hud.keys', p.keystrokes)}</span>
         {p.progress && (
-          <span class="nv-hud-progress" title="Lines matching the solution">
-            {p.progress.matched}/{p.progress.total} lines
+          <span class="nv-hud-progress" title={t('hud.linesTip')}>
+            {t('hud.lines', p.progress.matched, p.progress.total)}
           </span>
         )}
         <div class="nv-hud-actions">
-          <button class="nv-btn nv-btn-submit" onClick={p.onSubmit}>SUBMIT</button>
-          <button class="nv-btn nv-btn-reset" onClick={p.onReset}>RESET</button>
-          <button class="nv-btn nv-btn-abort" onClick={p.onAbandon}>ABORT</button>
+          <button class="nv-btn nv-btn-submit" onClick={p.onSubmit}>{t('hud.submit')}</button>
+          <button class="nv-btn nv-btn-reset" onClick={p.onReset}>{t('hud.reset')}</button>
+          <button class="nv-btn nv-btn-abort" onClick={p.onAbandon}>{t('hud.abort')}</button>
           {p.hint && (
-            <button class="nv-btn nv-btn-hint" title="Show what the first error should be" onClick={p.onHint}>HINT</button>
+            <button class="nv-btn nv-btn-hint" title={t('hud.hintTip')} onClick={p.onHint}>{t('hud.hint')}</button>
           )}
           {p.onCipher && (
-            <button class="nv-btn nv-btn-cipher" title="Ask CIPHER for Vim advice" onClick={p.onCipher}>CIPHER</button>
+            <button class="nv-btn nv-btn-cipher" title={t('hud.cipherTip')} onClick={p.onCipher}>{t('hud.cipher')}</button>
           )}
         </div>
         {p.onDismiss && (
-          <button class="nv-hud-close" aria-label="Hide HUD (this mission)" onClick={p.onDismiss}>×</button>
+          <button class="nv-hud-close" aria-label={t('hud.dismissTip')} onClick={p.onDismiss}>×</button>
         )}
       </div>
       {p.objective && (
@@ -89,7 +90,7 @@ export function MissionHud(p: HudRenderProps) {
         />
       )}
       {!p.vimActive && (
-        <div class="nv-hud-vimhint">⚠ Vim mode off — Settings → Editor</div>
+        <div class="nv-hud-vimhint">{t('hud.vimOff')}</div>
       )}
     </div>
   );

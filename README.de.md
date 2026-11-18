@@ -40,6 +40,7 @@ NeuroVim begann als Obsidian-Plugin, wuchs dann zu einem Multi-Target-Spiel hera
 - **CIPHER-Uplink** (optional) — Vim-Rat in Rolle und Debriefings nach dem Lauf, geliefert von
   jedem OpenAI-kompatiblen LLM-Endpunkt, auch einem rein lokalen — oder von Claude über den LLM Endpoint Manager.
 - **Spickzettel** — eine durchsuchbare Vim-Referenz direkt im Plugin-Bereich.
+- **Deutsche und englische Oberfläche** — Knöpfe, Tab-Namen (deutsch: MISSIONEN, ARCHIV, LEITFADEN), Einstellungen, Hinweise und Befehle folgen der Sprache von Obsidian. Missionen, Lore und Spickzettel bleiben englisch.
 
 <img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/briefing.png" width="584" alt="The mission briefing: CIPHER explaining the job in character before the mission starts">
 
@@ -72,7 +73,7 @@ Das Bauen aus dem Quelltext ist unter [Entwickeln / aus dem Quelltext bauen](#en
 ## Verwendung
 
 Öffne den Bereich über das Terminal-Symbol in der Seitenleiste oder den Befehl
-**NeuroVim: Open hub**. Er ist in Reiter gegliedert:
+**NeuroVim: Hub öffnen** (englisch: Open hub). Er ist in Reiter gegliedert:
 
 - **NEXUS** — dein Status (Level/XP), die Willkommens-Transmission und ein Knopf für die
   nächste Mission.
@@ -90,8 +91,8 @@ Eine Mission läuft so ab:
 3. **SUBMIT**, sobald der Text stimmt. Du erhältst XP, Zeit und Tastenanschläge werden
    festgehalten — sie später zu unterbieten, ist das eigentliche Spiel.
 
-Verfügbare Befehle in der Palette: **NeuroVim: Open hub**, **NeuroVim: Submit mission**,
-**NeuroVim: Reset mission**.
+Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Hub öffnen**, **NeuroVim: Mission abgeben**,
+**NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
 
 ## Konfiguration
 
@@ -171,7 +172,7 @@ Einstellungen → NeuroVim → CIPHER uplink ein; lässt du die Endpunktliste le
 Funktion vollständig aus. Während einer Mission bekommt das HUD einen CIPHER-Knopf, der den
 Uplink mit dem Kontext der Mission öffnet.
 
-Eine Modellzeile oben im UPLINK-Tab zeigt, welches Modell CIPHER benutzt, und wechselt es, ohne die Ansicht zu verlassen: das Dropdown listet die Modelle des aktiven Endpunkts („Automatic“ überlässt die Wahl dem Endpunkt), „Reload models“ fragt den Endpunkt neu, „Other endpoint …“ öffnet den LLM Endpoint Manager, wenn er installiert ist, und der Denk-Knopf steht in derselben Zeile („Thinking: off“ schaltet es auf deiner letzten Stufe ein; statt des Knopfs eine Stufenauswahl ist eine Einstellung unter Request). Während CIPHER antwortet, ist die Zeile gesperrt. Die Texte der Zeile sind englisch, wie der Rest des Plugins.
+Eine Modellzeile oben im UPLINK-Tab zeigt, welches Modell CIPHER benutzt, und wechselt es, ohne die Ansicht zu verlassen: das Dropdown listet die Modelle des aktiven Endpunkts („Automatic“ überlässt die Wahl dem Endpunkt), „Reload models“ fragt den Endpunkt neu, „Other endpoint …“ öffnet den LLM Endpoint Manager, wenn er installiert ist, und der Denk-Knopf steht in derselben Zeile („Thinking: off“ schaltet es auf deiner letzten Stufe ein; statt des Knopfs eine Stufenauswahl ist eine Einstellung unter Request). Während CIPHER antwortet, ist die Zeile gesperrt. Die Texte der Zeile folgen der Sprache von Obsidian.
 
 <img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/uplink.png" width="412" alt="The UPLINK tab: the model row above the chat, a question from the player and CIPHER's answer in character">
 

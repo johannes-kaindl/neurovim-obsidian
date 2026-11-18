@@ -4,11 +4,12 @@ import { useState, useRef, useEffect } from 'preact/hooks';
 import type { ResultView, MetricRow } from './resultView';
 import type { ColorScheme } from '../settings';
 import type { LlmResult } from '@neurovim/core';
+import { t } from '../i18n';
 
 /** Streams a CIPHER debrief for the just-completed run. Resolves to the final outcome;
  *  tokens arrive via onToken. Provided by main.ts (null when unconfigured/off). */
 export type DebriefRunner = (
-  onToken: (t: string) => void,
+  onToken: (tok: string) => void,
   /** The text shown so far was not part of the answer (a model's thinking): drop it. */
   onReset: () => void,
   signal: AbortSignal,
@@ -26,7 +27,7 @@ function Row({ row }: { row: MetricRow }) {
       ) : (
         <span class="nv-result-delta is-neutral">—</span>
       )}
-      {row.newBest && <span class="nv-result-newbest">NEW BEST</span>}
+      {row.newBest && <span class="nv-result-newbest">{t('result.newBest')}</span>}
     </div>
   );
 }
@@ -47,9 +48,9 @@ function DebriefSection({ runDebrief }: { runDebrief: DebriefRunner }) {
     const c = new AbortController();
     ctrl.current = c;
     let acc = '';
-    const outcome = await runDebrief((t) => {
+    const outcome = await runDebrief((tok) => {
       if (c.signal.aborted) return;   // modal closed mid-stream — don't setState after unmount
-      acc += t;
+      acc += tok;
       setText(acc);
     }, () => {
       if (c.signal.aborted) return;
@@ -71,17 +72,17 @@ function DebriefSection({ runDebrief }: { runDebrief: DebriefRunner }) {
   return (
     <div class="nv-result-debrief">
       {status === 'idle' && (
-        <button class="nv-btn nv-btn-debrief" onClick={() => void start()}>&gt; DEBRIEF ANFORDERN</button>
+        <button class="nv-btn nv-btn-debrief" onClick={() => void start()}>{t('result.debrief.request')}</button>
       )}
       {status === 'streaming' && (
-        <div class="nv-debrief-stream">{text || '> CIPHER analysiert…'}</div>
+        <div class="nv-debrief-stream">{text || t('result.debrief.working')}</div>
       )}
       {status === 'done' && <div class="nv-debrief-stream">{text}</div>}
       {status === 'error' && (
         <div class="nv-debrief-error">
-          Signal lost. Check your uplink.
+          {t('result.debrief.error')}
           {detail && <span class="nv-debrief-detail">{detail}</span>}
-          <button class="nv-btn nv-btn-debrief" onClick={() => void start()}>&gt; RETRY</button>
+          <button class="nv-btn nv-btn-debrief" onClick={() => void start()}>{t('result.debrief.retry')}</button>
         </div>
       )}
     </div>
@@ -91,7 +92,7 @@ function DebriefSection({ runDebrief }: { runDebrief: DebriefRunner }) {
 function ResultApp({ view, runDebrief, onClose }: { view: ResultView; runDebrief: DebriefRunner | null; onClose: () => void }) {
   return (
     <div class="nv-result-body">
-      <div class="nv-result-title">✓ MISSION COMPLETE</div>
+      <div class="nv-result-title">{t('result.complete')}</div>
       <div class="nv-result-mission">{view.title}</div>
       <div class="nv-result-xp">+{view.xp} XP</div>
       <div class="nv-result-metrics">
@@ -101,20 +102,20 @@ function ResultApp({ view, runDebrief, onClose }: { view: ResultView; runDebrief
       </div>
       {view.tier && (
         <div class={`nv-result-tier nv-tier-${view.tier}`}>
-          ◆ {view.tier.toUpperCase()} — PAR {view.par}
+          {t('result.tier', t(`result.tier.${view.tier}`), view.par ?? '')}
         </div>
       )}
       {!view.tier && view.par !== null && (
-        <div class="nv-result-par">PAR {view.par}</div>
+        <div class="nv-result-par">{t('result.par', view.par)}</div>
       )}
       {view.unverified && (
         <div class="nv-result-unverified">
-          UNVERIFIED — no keystrokes recorded, not saved as a best
+          {t('result.unverified')}
         </div>
       )}
       {runDebrief && <DebriefSection runDebrief={runDebrief} />}
       <div class="nv-result-actions">
-        <button class="nv-btn nv-btn-nexus" onClick={onClose}>← ZURÜCK ZUM NEXUS</button>
+        <button class="nv-btn nv-btn-nexus" onClick={onClose}>{t('result.back')}</button>
       </div>
     </div>
   );

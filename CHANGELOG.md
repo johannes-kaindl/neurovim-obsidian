@@ -5,7 +5,13 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+### Added
+
+- **German interface.** Buttons, tab names, the settings, notices, the three commands ("Hub öffnen", "Mission abgeben", "Mission zurücksetzen") and the CIPHER model row follow Obsidian's language, English or German; any other language shows English. The language is read when the plugin loads, so a change of Obsidian's language applies after a reload. The missions, briefings, lore, the cheatsheet and CIPHER's answers stay English.
+
 ### Changed
+
+- **Interface wording unified:** a notice for a single differing line now reads "1 line differs" (it said "1 line differ"); the thinking dropdown shows the kit's level names ("Off", "Low", "Medium", …) instead of the raw level ids; the setting for the pane on startup names the command correctly ("Open hub").
 
 - **The model row follows the endpoint manager more closely** (shared library obsidian-kit 0.93.0): when the manager is switched off or comes back, the model row notices within about two seconds and redraws, without a restart.
 

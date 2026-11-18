@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { makeFakeEl } from './vendor/kit/obsidian-mock';
-import { mountModelBarHost, THINKING_STRINGS, type ModelBarHostOptions } from '../src/llm/modelBarHost';
+import { mountModelBarHost, thinkingStrings, type ModelBarHostOptions } from '../src/llm/modelBarHost';
 import { MODE, setCipherThinking } from '../src/llm/cipherRequest';
 import { DEFAULT_REQUEST_SETTINGS, thinkingFor, type RequestSettings, type ThinkingLevel } from '../src/vendor/kit/sampling-profiles';
 
@@ -49,7 +49,7 @@ function setup(init: { model?: string; busy?: boolean } = {}) {
       onLevel: () => 'medium',
       setLevel: async (l) => { levels.push(l); state.level = l; },
       levelPicker: () => false,
-      strings: THINKING_STRINGS,
+      strings: thinkingStrings(),
     },
   });
   const el = makeFakeEl() as unknown as FakeEl & HTMLElement;

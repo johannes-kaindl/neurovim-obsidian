@@ -1,5 +1,6 @@
 import { App, TFile, normalizePath } from 'obsidian';
 import type { MissionApp } from './MissionSession';
+import { t } from './i18n';
 
 /** Real MissionApp over the Obsidian vault. Only ever touches the given note paths. */
 export class ObsidianMissionApp implements MissionApp {
@@ -21,7 +22,7 @@ export class ObsidianMissionApp implements MissionApp {
 
   async readNote(path: string): Promise<string> {
     const f = this.app.vault.getAbstractFileByPath(normalizePath(path));
-    if (!(f instanceof TFile)) throw new Error(`Note not found: ${path}`);
+    if (!(f instanceof TFile)) throw new Error(t('error.noteNotFound', path));
     return this.app.vault.read(f);
   }
 

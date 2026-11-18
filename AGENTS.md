@@ -40,6 +40,7 @@ Plugin ID `neurovim` (display name "NeuroVim"), AGPL-3.0-or-later. TypeScript (E
 
 ## Conventions
 
+- UI texts (commands, notices, settings, buttons, tab names) go through `t()` from `src/i18n` (`src/i18n/strings.ts`, EN canonical + DE, PROF-OBS-07); the language is set first in `onload`. `test/i18n/keys.test.ts` guards key parity, used keys and literal text sinks. Game content and CIPHER prompts stay English (vendored / model output). Ids of commands never change.
 - Changelog: write entries under `## [Unreleased]` only — the release tool auto-generates version headers.
 - Commits, branches and the trailer follow `CORE-GIT-04..06`; the lint gate (`check-no-inline-disables.mjs`, PROF-TS-05) forbids inline `eslint-disable`.
 

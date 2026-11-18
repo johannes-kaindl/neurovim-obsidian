@@ -13,6 +13,7 @@ import { nextMission } from './nextMission';
 import { parseWelcomeBlocks } from './welcomeBlocks';
 import { filterCheatsheet } from './filterCheatsheet';
 import { buildArchive } from './lore/loreIndex';
+import { t } from './i18n';
 
 export const VIEW_TYPE_NEUROVIM = 'neurovim-hub';
 
@@ -25,7 +26,7 @@ export interface HubProps {
   /** When set, the UPLINK // CIPHER chat tab is available. */
   cipher: CipherChatProps | null;
   activeTab: HubTab;
-  onSelectTab: (t: HubTab) => void;
+  onSelectTab: (tab: HubTab) => void;
   guideQuery: string;
   onGuideQuery: (q: string) => void;
   /** Opens the reader for one artifact. Title is passed through so a failed
@@ -43,23 +44,23 @@ const WELCOME_BLOCKS = parseWelcomeBlocks(getWelcome());
 /** Static bundle data — pulled once, not per repaint (the hub repaints every 500ms). */
 const LORE = listLore();
 
-function TabBar(p: { active: HubTab; uplinkVisible: boolean; onSelect: (t: HubTab) => void }) {
+function TabBar(p: { active: HubTab; uplinkVisible: boolean; onSelect: (tab: HubTab) => void }) {
   const tabs: { id: HubTab; label: string }[] = [
-    { id: 'nexus', label: 'NEXUS' },
-    { id: 'missions', label: 'MISSIONS' },
-    { id: 'archive', label: 'ARCHIVE' },
-    { id: 'guide', label: 'GUIDE' },
-    ...(p.uplinkVisible ? [{ id: 'uplink' as HubTab, label: 'UPLINK' }] : []),
+    { id: 'nexus', label: t('hub.tab.nexus') },
+    { id: 'missions', label: t('hub.tab.missions') },
+    { id: 'archive', label: t('hub.tab.archive') },
+    { id: 'guide', label: t('hub.tab.guide') },
+    ...(p.uplinkVisible ? [{ id: 'uplink' as HubTab, label: t('hub.tab.uplink') }] : []),
   ];
   return (
     <div class="nv-tabs" role="tablist">
-      {tabs.map((t) => (
+      {tabs.map((tab) => (
         <button
-          class={`nv-tab ${p.active === t.id ? 'is-active' : ''}`}
+          class={`nv-tab ${p.active === tab.id ? 'is-active' : ''}`}
           role="tab"
-          aria-selected={p.active === t.id}
-          onClick={() => p.onSelect(t.id)}
-        ><span class="nv-tab-label">{t.label}</span></button>
+          aria-selected={p.active === tab.id}
+          onClick={() => p.onSelect(tab.id)}
+        ><span class="nv-tab-label">{tab.label}</span></button>
       ))}
     </div>
   );
@@ -70,7 +71,7 @@ function NexusTab(p: HubProps) {
   const next = nextMission(p.missions, p.data);
   return (
     <div class="nv-nexus-home">
-      <div class="nv-level">LVL {prog.level} · {p.data.total_xp} XP</div>
+      <div class="nv-level">{t('hub.level', prog.level, p.data.total_xp)}</div>
       {WELCOME_BLOCKS.map((b) =>
         b.kind === 'quote'
           ? <div class="nv-welcome-quote">{b.lines.map((l) => <div>{l}</div>)}</div>
@@ -78,7 +79,7 @@ function NexusTab(p: HubProps) {
       )}
       {next && (
         <button class="nv-btn nv-btn-submit nv-next-mission" onClick={() => p.onStart(next.mission_id)}>
-          ▶ NEXT MISSION: {next.mission_id} — {next.title}
+          {t('hub.nextMission', next.mission_id, next.title)}
         </button>
       )}
     </div>
@@ -103,7 +104,7 @@ function MissionsTab(p: HubProps) {
             <span class="nv-mission-id">{m.mission_id}</span>
             <span class="nv-mission-title">{m.title}</span>
             <span class="nv-mission-meta">
-              {tier && <span class={`nv-mission-tier nv-tier-${tier}`} title={`Best run: ${tier}`}>◆</span>}
+              {tier && <span class={`nv-mission-tier nv-tier-${tier}`} title={t('hub.bestRun', t(`result.tier.${tier}`))}>◆</span>}
               <span class="nv-mission-xp">{done ? '✓' : `+${m.xp_reward}`}</span>
             </span>
           </button>
@@ -123,11 +124,11 @@ function GuideTab(p: { query: string; onQuery: (q: string) => void }) {
       <input
         class="nv-guide-search"
         type="search"
-        placeholder="search keys… (e.g. delete, ciw, :%s)"
+        placeholder={t('hub.guide.search')}
         value={p.query}
         onInput={(e) => p.onQuery(e.currentTarget.value)}
       />
-      {cats.length === 0 && <div class="nv-guide-empty">No matches. CORP scrubbed that page.</div>}
+      {cats.length === 0 && <div class="nv-guide-empty">{t('hub.guide.empty')}</div>}
       {cats.map((cat) => (
         <div class="nv-guide-cat">
           <h3 class="nv-guide-cat-title">{cat.label}</h3>
@@ -177,15 +178,15 @@ function ArchiveTab(p: HubProps) {
                 e.locked ? (
                   <div class="nv-card is-locked" aria-disabled="true">
                     <span class="nv-card-title">🔒 {e.title}</span>
-                    <span class="nv-card-badge">LVL {e.unlockLevel}</span>
+                    <span class="nv-card-badge">{t('hub.archive.badge', e.unlockLevel ?? '')}</span>
                     <span class="nv-card-summary">
-                      Locked — reach level {e.unlockLevel} to recover.
+                      {t('hub.archive.locked', e.unlockLevel ?? '')}
                     </span>
                   </div>
                 ) : (
                   <button class="nv-card" onClick={() => p.onOpenLore(e.id, e.title)}>
                     <span class="nv-card-title">{e.title}</span>
-                    {e.unlockLevel != null && <span class="nv-card-badge">LVL {e.unlockLevel}</span>}
+                    {e.unlockLevel != null && <span class="nv-card-badge">{t('hub.archive.badge', e.unlockLevel)}</span>}
                     {e.summary && <span class="nv-card-summary">{e.summary}</span>}
                   </button>
                 ),
@@ -202,7 +203,7 @@ function Hub(p: HubProps) {
   return (
     <div class="nv-nexus">
       {p.control && <MissionHud {...p.control} />}
-      <h2 class="nv-title">NEXUS</h2>
+      <h2 class="nv-title">{t('hub.tab.nexus')}</h2>
       <TabBar active={tab} uplinkVisible={p.cipher !== null} onSelect={p.onSelectTab} />
       {tab === 'nexus' && <NexusTab {...p} />}
       {tab === 'missions' && <MissionsTab {...p} />}

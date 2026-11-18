@@ -1,4 +1,4 @@
-import { Plugin, Notice, MarkdownView } from 'obsidian';
+import { Plugin, Notice, MarkdownView, getLanguage } from 'obsidian';
 import type { EditorView } from '@codemirror/view';
 import { loadPluginData } from './storage/loadPluginData';
 import { ObsidianStorage } from './storage/ObsidianStorage';
@@ -23,11 +23,11 @@ import { ResultModal } from './result/ResultModal';
 import { BriefingModal } from './briefing/BriefingModal';
 import { LoreModal } from './lore/LoreModal';
 import { MODE as CIPHER_MODE, CIPHER_MAX_TOKENS, ENDPOINT_CALLER, setCipherThinking } from './llm/cipherRequest';
-import { THINKING_STRINGS, type ModelBarHostOptions } from './llm/modelBarHost';
+import { thinkingStrings, type ModelBarHostOptions } from './llm/modelBarHost';
 import { CorePortAdapter } from './llm/CorePortAdapter';
 import { createLlmConnection, type LlmConnection } from './vendor/kit-obsidian/llm-connection';
 import { findEndpointManager, onEndpointManagerChanged } from './vendor/kit-obsidian/endpoint-source';
-import { requestDroppedNotice } from './llm/requestStrings';
+import { getLang, pickLang, setLang, t } from './i18n';
 import { DEFAULT_SETTINGS, isLlmConfigured, mergeStoredSettings, REQUEST_MIGRATIONS, type VimDojoSettings } from './settings';
 import { loadRequestSettings, onLevelFor, thinkingFor } from './vendor/kit/sampling-profiles';
 import {
@@ -39,6 +39,11 @@ import { realClock } from './vendor/kit-obsidian/clock';
 import { createStatusBarItem, type StatusBarItemHandle } from './vendor/kit-obsidian/status-bar-item';
 import type { HubTab } from './hubTabs';
 import type { PluginData, MissionSummary } from '@neurovim/core';
+
+/** Obsidian's UI language (`getLanguage()`, available since 1.8.7; minAppVersion is above it). Read once in `onload`. */
+function obsidianLanguage(): string | null {
+  try { return getLanguage(); } catch { return null; }
+}
 
 /** data.json blob = PluginData plus our settings under a reserved key. */
 type StoredBlob = Partial<PluginData> & { __settings?: Partial<VimDojoSettings> };
@@ -90,6 +95,8 @@ export default class NeuroVimPlugin extends Plugin {
     // Opt in to Claude: a manager endpoint with provider "anthropic" is then offered to CIPHER
     // too, and the question goes to Anthropic's Messages API. Without it the plugin never sees one.
     transports: { anthropic: true },
+    // The kit's own texts (deviation notice) follow the UI language, asked per notice.
+    lang: () => getLang(),
     getSettings: () => ({ endpoints: this.settings.llmEndpoints, choice: this.settings.choice, request: this.settings.request }),
     // The patch lands in the settings BEFORE it is saved (the connection reads the rows back
     // right away). Not `saveSettings()`: that would repaint on a call the connection makes
@@ -122,7 +129,7 @@ export default class NeuroVimPlugin extends Plugin {
         onLevel: () => onLevelFor(this.settings.request, CIPHER_MODE),
         setLevel: (l) => setCipherThinking(this.settings, l, () => this.saveSettings()),
         levelPicker: () => this.settings.request.levelPickerInChat,
-        strings: THINKING_STRINGS,
+        strings: thinkingStrings(),
       },
     };
   }
@@ -137,6 +144,8 @@ export default class NeuroVimPlugin extends Plugin {
   private guideQuery = '';
 
   async onload(): Promise<void> {
+    // FIRST: before any command, ribbon icon, view or settings tab resolves a text.
+    setLang(pickLang(obsidianLanguage()));
     this.storage = new ObsidianStorage(this);
     const blob = (await this.loadData()) as StoredBlob | null;
     // mergeStoredSettings migrates the 0.4.x `llmEndpoint` field into `llmEndpoints` and
@@ -147,7 +156,7 @@ export default class NeuroVimPlugin extends Plugin {
     // dropping the user's value silently.
     const { dropped } = loadRequestSettings(blob?.__settings, REQUEST_MIGRATIONS);
     if (dropped.length > 0) {
-      new Notice(requestDroppedNotice(dropped.length));
+      new Notice(t('request.dropped', dropped.length));
       console.warn('NeuroVim: request settings dropped', dropped);
     }
     this.data = await loadPluginData(this.storage);
@@ -181,9 +190,9 @@ export default class NeuroVimPlugin extends Plugin {
     this.registerView(VIEW_TYPE_NEUROVIM, (leaf) => new HubView(leaf));
     this.addRibbonIcon('terminal', 'NeuroVim', () => void this.activateView());
 
-    this.addCommand({ id: 'open', name: 'Open hub', callback: () => void this.activateView() });
-    this.addCommand({ id: 'submit', name: 'Submit mission', callback: () => void this.handleSubmit() });
-    this.addCommand({ id: 'reset', name: 'Reset mission', callback: () => void this.handleReset() });
+    this.addCommand({ id: 'open', name: t('cmd.open'), callback: () => void this.activateView() });
+    this.addCommand({ id: 'submit', name: t('cmd.submit'), callback: () => void this.handleSubmit() });
+    this.addCommand({ id: 'reset', name: t('cmd.reset'), callback: () => void this.handleReset() });
 
     // Count keystrokes in the capture phase so Vim normal-mode commands and navigation
     // (h/j/k/l, motions, operators) are seen before CodeMirror/Vim consumes them — a bubble
@@ -296,7 +305,7 @@ export default class NeuroVimPlugin extends Plugin {
     if (presence === 'away' && this.session.state === 'active') {
       this.session.pause();
       this.restoreVim();
-      new Notice('>_ Mission paused — Vim restored.');
+      new Notice(t('notice.paused'));
     } else if (presence === 'focused' && this.session.state === 'paused') {
       this.session.resume();
       this.enterAutoVim();
@@ -393,7 +402,7 @@ export default class NeuroVimPlugin extends Plugin {
     try {
       doc = await this.content.getMission(id);
     } catch (e) {
-      new Notice(`NeuroVim: ${(e as Error).message}`);
+      new Notice(t('notice.error', (e as Error).message));
       return;
     }
     if (doc.briefingBody) {
@@ -420,7 +429,7 @@ export default class NeuroVimPlugin extends Plugin {
         : null);
       this.repaint();
     } catch (e) {
-      new Notice(`NeuroVim: ${(e as Error).message}`);
+      new Notice(t('notice.error', (e as Error).message));
     }
   }
 
@@ -448,7 +457,7 @@ export default class NeuroVimPlugin extends Plugin {
       if (this.settings.recordTraces) void this.traceStore?.append(trace);
 
       const runDebrief = this.settings.recordTraces && this.llmConfigured()
-        ? (onToken: (t: string) => void, onReset: () => void, signal: AbortSignal) => this.runDebrief(trace, onToken, onReset, signal)
+        ? (onToken: (tok: string) => void, onReset: () => void, signal: AbortSignal) => this.runDebrief(trace, onToken, onReset, signal)
         : null;
 
       new ResultModal(this.app, buildResultView(res.result, res.unverified, judgedPar), this.settings.colorScheme, runDebrief).open();
@@ -458,7 +467,7 @@ export default class NeuroVimPlugin extends Plugin {
       // too would just dispatch the same decoration set twice.
       this.revealedLines = cm ? this.session.divergentLinesFor(cm.state.doc.toString()) : [];
       const off = res.diff.lines_off;
-      new Notice(`>_ ${off} line${off !== 1 ? 's' : ''} differ — keep going`);
+      new Notice(t(off === 1 ? 'notice.differ.one' : 'notice.differ.other', off));
       void this.session.requestHint().then((h) => { if (h) { this.hint = h; this.repaint(); } });
     }
     this.repaint();
@@ -472,7 +481,7 @@ export default class NeuroVimPlugin extends Plugin {
     this.revealedLines = [];
     const cm = this.missionEditorView();
     if (cm) clearHighlight(cm);
-    new Notice('>_ Transmission reset. Timer restarted.');
+    new Notice(t('notice.reset'));
     this.repaint();
   }
 
@@ -485,7 +494,7 @@ export default class NeuroVimPlugin extends Plugin {
     this.session.end();
     this.restoreVim();
     this.cipherSession.setMission(null);
-    new Notice('>_ Mission aborted.');
+    new Notice(t('notice.aborted'));
     this.repaint();
   }
 
@@ -506,7 +515,7 @@ export default class NeuroVimPlugin extends Plugin {
    *  via onToken and the final result. */
   private async runDebrief(
     trace: RunTrace,
-    onToken: (t: string) => void,
+    onToken: (tok: string) => void,
     onReset: () => void,
     signal: AbortSignal,
   ): Promise<LlmResult> {
@@ -627,7 +636,7 @@ export default class NeuroVimPlugin extends Plugin {
             }
           : null,
         activeTab: this.hubTab,
-        onSelectTab: (t) => { this.hubTab = t; this.repaint(); },
+        onSelectTab: (tab) => { this.hubTab = tab; this.repaint(); },
         guideQuery: this.guideQuery,
         onGuideQuery: (q) => { this.guideQuery = q; this.repaint(); },
         onOpenLore: (id, title) => void this.openLore(id, title),
@@ -647,9 +656,9 @@ export default class NeuroVimPlugin extends Plugin {
     // Status bar: present whenever a mission exists, so a paused run can never go
     // unnoticed no matter which note is open or whether the pane is closed.
     if (id) {
-      const t = Math.floor(this.session.elapsedMs() / 1000);
-      const clock = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-      this.statusBar.set(paused ? `▸ ${id} PAUSED ${clock}` : `▸ ${id} ${clock}`);
+      const sec = Math.floor(this.session.elapsedMs() / 1000);
+      const clock = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      this.statusBar.set(t(paused ? 'status.paused' : 'status.running', id, clock));
     } else {
       this.statusBar.set(null);
     }

@@ -39,6 +39,7 @@ Obsidian). **vim-dojo** brings it back home as a first-class, standalone Obsidia
 - **CIPHER uplink** (optional) — in-character Vim advice and post-run debriefs from any
   OpenAI-compatible LLM endpoint, including fully local ones — or Claude, through the LLM Endpoint Manager.
 - **Cheatsheet** — a searchable Vim reference built into the pane.
+- **English and German interface** — buttons, tab names (in German: MISSIONEN, ARCHIV, LEITFADEN), settings, notices and commands follow Obsidian's language. The missions, lore and the cheatsheet stay English.
 
 <img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/briefing.png" width="584" alt="The mission briefing: CIPHER explaining the job in character before the mission starts">
 

@@ -1,7 +1,8 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import type { SettingDefinitionGroup, SettingDefinitionItem } from 'obsidian';
 import type NeuroVimPlugin from './main';
-import { githubHelpUrls, helpSettingDefinition, HELP_SETTING_TEXTS_EN } from './vendor/kit-obsidian/help-setting';
+import { githubHelpUrls, helpSettingDefinition, HELP_SETTING_TEXTS_DE, HELP_SETTING_TEXTS_EN } from './vendor/kit-obsidian/help-setting';
+import { getLang, t } from './i18n';
 import { statusBarSettingDefinition } from './vendor/kit-obsidian/status-bar-item';
 import { installTabRefreshOnOpen, renderSettingDefinitions, settingBodyHost } from './vendor/kit-obsidian/settings_walker';
 
@@ -53,53 +54,53 @@ export class NeuroVimSettingTab extends PluginSettingTab {
   }
 
   getSettingDefinitions(): SettingDefinitionItem[] {
-    // UI-STANDARD §8 help row: first item, before every heading. This plugin's settings are English
-    // only (store plugin, no i18n layer), so the row carries the English texts only.
+    // UI-STANDARD §8 help row: first item, before every heading. The row's texts are the kit's, in the UI language.
     return [
-      helpSettingDefinition({ ...githubHelpUrls('neurovim-obsidian'), texts: HELP_SETTING_TEXTS_EN }),
+      helpSettingDefinition({ ...githubHelpUrls('neurovim-obsidian'), texts: getLang() === 'de' ? HELP_SETTING_TEXTS_DE : HELP_SETTING_TEXTS_EN }),
       this.missionsGroup(), this.appearanceGroup(), this.cipherGroup(),
     ];
   }
 
   private missionsGroup(): SettingDefinitionGroup {
-    return { type: 'group', heading: 'Missions', items: [
-      { name: 'Mission folder',
-        desc: 'Where throwaway mission notes are materialized. Safe to delete anytime — deleting a note or the whole folder loses no progress (XP/best times live in the plugin).',
+    return { type: 'group', heading: t('set.group.missions'), items: [
+      { name: t('set.missionFolder.name'),
+        desc: t('set.missionFolder.desc'),
         control: { type: 'text', key: 'missionFolder', placeholder: '_neurovim/' } },
-      { name: 'Hide mission folder',
-        desc: 'Hide the mission folder in the file explorer (display only — the folder still exists and still syncs).',
+      { name: t('set.hideMissionFolder.name'),
+        desc: t('set.hideMissionFolder.desc'),
         control: { type: 'toggle', key: 'hideMissionFolder' } },
-      { name: 'Auto Vim mode',
-        desc: "Turn Obsidian's Vim mode on while a mission is active and restore your previous setting when it ends. Changes your global editor Vim setting for the duration.",
+      { name: t('set.autoVim.name'),
+        desc: t('set.autoVim.desc'),
         control: { type: 'toggle', key: 'autoVim' } },
-      { name: 'Open pane on startup',
-        desc: 'Open the NeuroVim pane automatically when Obsidian starts. Off by default — open it anytime via the ribbon icon or the "Open NeuroVim" command.',
+      { name: t('set.openPane.name'),
+        desc: t('set.openPane.desc'),
         control: { type: 'toggle', key: 'openPaneOnStartup' } },
-      { name: 'Paused reminder after',
-        desc: 'Minutes a mission may stay paused before a floating reminder appears over the workspace. A paused mission shows in the status bar (unless you hide the status bar entry below); this is the extra nudge. Set to 0 to disable it.',
+      { name: t('set.pausedBanner.name'),
+        desc: t('set.pausedBanner.desc'),
         control: { type: 'text', key: 'pausedBannerMinutes', placeholder: '5' } },
-      { name: 'Record run traces',
-        desc: 'Save the keystroke sequence of each successful mission to a local file (traces.jsonl in the plugin folder). Powers CIPHER debriefs and offline balance analysis. Stored locally, never sent automatically. On by default.',
+      { name: t('set.recordTraces.name'),
+        desc: t('set.recordTraces.desc'),
         control: { type: 'toggle', key: 'recordTraces' } },
     ] };
   }
 
   private appearanceGroup(): SettingDefinitionGroup {
-    return { type: 'group', heading: 'Appearance', items: [
-      { name: 'HUD placement',
-        desc: 'Where mission-control (timer, submit/reset/abort) appears during a mission. The floating box can also be dismissed per mission with its × button.',
+    return { type: 'group', heading: t('set.group.appearance'), items: [
+      { name: t('set.hudPlacement.name'),
+        desc: t('set.hudPlacement.desc'),
         control: { type: 'dropdown', key: 'hudPlacement', options: {
-          auto: 'Auto — sidebar when open, else floating box',
-          sidebar: 'Sidebar only',
-          box: 'Floating box only',
+          auto: t('set.hudPlacement.auto'),
+          sidebar: t('set.hudPlacement.sidebar'),
+          box: t('set.hudPlacement.box'),
         } } },
-      { name: 'CRT color scheme',
-        desc: 'On: fixed cyberpunk look (dark background, phosphor green) — theme-independent, always legible. Off: adaptive Obsidian-theme colors that blend into your light/dark theme.',
+      { name: t('set.crt.name'),
+        desc: t('set.crt.desc'),
         control: { type: 'toggle', key: 'colorScheme' } },
       // UI-STANDARD §8 status bar entry: the mission timer lives there; on by default.
       statusBarSettingDefinition({
         value: this.plugin.settings.showStatusBar,
         onChange: (v) => this.setControlValue('showStatusBar', v),
+        strings: { lang: getLang() },
       }),
     ] };
   }
@@ -109,9 +110,9 @@ export class NeuroVimSettingTab extends PluginSettingTab {
    *  drawn in one hatch with a host of its own; the rows' names/descs still feed Obsidian's
    *  settings search. */
   private cipherGroup(): SettingDefinitionGroup {
-    return { type: 'group', heading: 'CIPHER uplink (experimental)', items: [
-      { name: 'CIPHER uplink', desc: 'Ask CIPHER for Vim advice via any OpenAI-compatible endpoint.', render: this.renderCipherIntro },
-      { name: 'Endpoints and request', desc: 'Ordered fallback list — the first reachable one is used; each row sets its own model and optionally its own API key. Below it: what CIPHER sends with each question (sampling values and thinking level, per model family).', render: this.renderConnection },
+    return { type: 'group', heading: t('set.group.cipher'), items: [
+      { name: t('set.cipher.name'), desc: t('set.cipher.desc'), render: this.renderCipherIntro },
+      { name: t('set.connection.name'), desc: t('set.connection.desc'), render: this.renderConnection },
     ] };
   }
 
@@ -135,12 +136,7 @@ export class NeuroVimSettingTab extends PluginSettingTab {
   private renderCipherIntro = (setting: Setting): void => {
     const host = settingBodyHost(setting);
     host.createEl('p', {
-      text:
-        'Ask CIPHER for Vim advice via any OpenAI-compatible endpoint (LM Studio, Ollama, ' +
-        'OpenRouter, …). Privacy: your questions plus the active mission\'s metadata ' +
-        '(title, category, goal) are sent to the endpoint you configure — never any ' +
-        'other vault content. Leave endpoint or model empty to disable the feature. ' +
-        'The same server can sit in the list twice — localhost at your desk, a LAN IP on the road.',
+      text: t('set.cipher.intro'),
       cls: 'setting-item-description',
     });
   };
@@ -148,10 +144,7 @@ export class NeuroVimSettingTab extends PluginSettingTab {
   /** The kit connection draws source, list and request section. `renderSettings` empties its
    *  container when it redraws, so it gets a host of its own — never the tab. */
   private renderConnection = (setting: Setting): void => {
-    // `lang: 'en'` is the plugin's choice, not the kit default by accident: NeuroVim has no UI language
-    // switch (see `src/llm/modelBarHost.ts`), so a German Obsidian gets English here as everywhere else
-    // in the plugin; the kit's German wording would make one block of an English page German.
-    this.plugin.llm.renderSettings(settingBodyHost(setting).createDiv(), { lang: 'en' });
+    this.plugin.llm.renderSettings(settingBodyHost(setting).createDiv(), { lang: getLang() });
   };
 
   hide(): void {

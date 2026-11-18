@@ -1,4 +1,5 @@
 import { tierFor, type RunResult, type Tier } from '@neurovim/core';
+import { t } from '../i18n';
 
 export interface DeltaView {
   arrow: '▲' | '▼';
@@ -61,19 +62,19 @@ export function buildResultView(
     tier: authoredPar !== null && !unverified ? tierFor(r.keystrokes, authoredPar) : null,
     rows: [
       {
-        label: 'TIME',
+        label: t('result.time'),
         value: formatDuration(r.elapsed_ms),
         delta: delta(r.delta_time_ms, true, `${(Math.abs(r.delta_time_ms) / 1000).toFixed(1)}s`),
         newBest: r.is_new_best_time,
       },
       {
-        label: 'KEYSTROKES',
+        label: t('result.keystrokes'),
         value: String(r.keystrokes),
         delta: delta(r.delta_keystrokes, true, String(Math.abs(r.delta_keystrokes))),
         newBest: r.is_new_best_ks,
       },
       {
-        label: 'KS/MIN',
+        label: t('result.ksPerMin'),
         value: String(Math.round(r.ks_per_min)),
         delta: delta(r.delta_ks_per_min, false, Math.abs(r.delta_ks_per_min).toFixed(1)),
         newBest: false,

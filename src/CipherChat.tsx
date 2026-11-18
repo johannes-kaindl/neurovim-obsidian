@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'preact/hooks';
 import type { ChatEntry } from '@neurovim/core';
+import { t } from './i18n';
 import { mountModelBarHost, type ModelBarHost, type ModelBarHostOptions } from './llm/modelBarHost';
 
 export interface CipherChatProps {
@@ -48,20 +49,20 @@ export function CipherChat(p: CipherChatProps) {
   };
   return (
     <div class="nv-uplink">
-      <h2 class="nv-title">UPLINK // CIPHER</h2>
-      {p.missionTitle && <div class="nv-uplink-context">channel: {p.missionTitle}</div>}
+      <h2 class="nv-title">{t('chat.title')}</h2>
+      {p.missionTitle && <div class="nv-uplink-context">{t('chat.channel', p.missionTitle)}</div>}
       {p.modelBar && <ModelRow options={p.modelBar} />}
       <div class="nv-uplink-log">
         {p.entries.map((e) => (
           <div class={`nv-uplink-line nv-uplink-${e.role}`}>
-            <span class="nv-uplink-prefix">{e.role === 'user' ? 'YOU >' : 'CIPHER >'}</span>
+            <span class="nv-uplink-prefix">{e.role === 'user' ? t('chat.you') : t('chat.cipher')}</span>
             <span class="nv-uplink-text">{e.text}</span>
             {e.detail && <div class="nv-uplink-detail">{e.detail}</div>}
           </div>
         ))}
         {p.streaming !== null && (
           <div class="nv-uplink-line nv-uplink-assistant">
-            <span class="nv-uplink-prefix">CIPHER &gt;</span>
+            <span class="nv-uplink-prefix">{t('chat.cipher')}</span>
             <span class="nv-uplink-text">{p.streaming}<span class="nv-uplink-cursor">▮</span></span>
           </div>
         )}
@@ -70,17 +71,17 @@ export function CipherChat(p: CipherChatProps) {
         <input
           class="nv-uplink-input"
           type="text"
-          placeholder="ask CIPHER…"
+          placeholder={t('chat.placeholder')}
           disabled={p.busy}
           onKeyDown={(e) => { if (e.key === 'Enter') send(e.currentTarget); }}
         />
         {p.busy
-          ? <button class="nv-btn nv-btn-abort" onClick={p.onAbort}>CUT</button>
+          ? <button class="nv-btn nv-btn-abort" onClick={p.onAbort}>{t('chat.cut')}</button>
           : <button class="nv-btn nv-btn-submit" onClick={(e) => {
               const input = (e.currentTarget as HTMLElement).parentElement?.querySelector('input');
               if (input) send(input);
-            }}>SEND</button>}
-        <button class="nv-btn nv-btn-reset" title="Reset channel (clear history)" onClick={p.onReset}>RST</button>
+            }}>{t('chat.send')}</button>}
+        <button class="nv-btn nv-btn-reset" title={t('chat.resetTip')} onClick={p.onReset}>{t('chat.reset')}</button>
       </div>
     </div>
   );

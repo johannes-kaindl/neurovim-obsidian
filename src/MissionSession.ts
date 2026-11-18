@@ -1,4 +1,5 @@
 import { localDate } from './vendor/kit/local-stamp';
+import { t } from './i18n';
 import {
   MissionEngine, MetricsTracker, completeMission, getDivergentLines, normalizeMissionText,
 } from '@neurovim/core';
@@ -95,7 +96,7 @@ export class MissionSession {
 
   async start(id: string): Promise<void> {
     const doc = await this.deps.content.getMission(id);
-    if (doc.solution == null) throw new Error(`Mission ${id} has no solution — cannot play`);
+    if (doc.solution == null) throw new Error(t('error.noSolution', id));
     const folder = this.deps.getFolder();
     const path = missionNotePath(folder, id, doc.title);
     await this.deps.app.ensureFolder(folder);

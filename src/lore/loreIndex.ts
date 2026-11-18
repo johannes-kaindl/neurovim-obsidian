@@ -1,4 +1,5 @@
 import type { LoreSummary } from '@neurovim/content';
+import { t } from '../i18n';
 
 /** One artifact as the archive shows it: index data plus the derived lock state. */
 export interface ArchiveEntry {
@@ -24,9 +25,9 @@ export interface ArchiveSection {
 /** Section order is the reading order of the archive. REF is absent on purpose:
  *  the EN quick reference already lives in the GUIDE tab (getManual), and
  *  99-THE_RAVEN is the sandbox source. */
-const SECTIONS: { kind: 'loot' | 'fragment'; label: string }[] = [
-  { kind: 'loot', label: 'LOOT — Recovered Files' },
-  { kind: 'fragment', label: 'FRAGMENTS — Intercepts' },
+const SECTIONS: { kind: 'loot' | 'fragment' }[] = [
+  { kind: 'loot' },
+  { kind: 'fragment' },
 ];
 
 /**
@@ -35,7 +36,8 @@ const SECTIONS: { kind: 'loot' | 'fragment'; label: string }[] = [
  */
 export function buildArchive(items: LoreSummary[], unlocked: string[]): ArchiveSection[] {
   const owned = new Set(unlocked);
-  return SECTIONS.map(({ kind, label }) => {
+  return SECTIONS.map(({ kind }) => {
+    const label = t(`archive.${kind}`);
     const entries = items
       .filter((it) => it.kind === kind)
       .map((it) => ({
