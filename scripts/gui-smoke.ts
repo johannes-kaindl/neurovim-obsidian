@@ -13,17 +13,11 @@
  * Zweitinstanz mit eigenem Profil und eigenem Port, nie die regulaere Instanz (kein `quit`,
  * kein Neustart fremder Fenster). `--port` ist Pflicht.
  *
- * ```bash
- * UD=/tmp/obs-test-neurovim-obsidian; mkdir -p "$UD"
- * lsof -nP -iTCP:<port> -sTCP:LISTEN; pgrep -f "user-data-dir=$UD"      # beides leer
- * cp ~/Library/Application\ Support/obsidian/obsidian-*.asar "$UD"/      # aktuelle Version
- * # $UD/obsidian.json: {"vaults":{"v":{"path":"$STAGING_VAULTS_DIR/neurovim-obsidian","ts":1,"open":true}},"language":"en"}
- * npm run build && npm run smoke:gui -- --setup     # baut den Staging-Vault aus dem Fixture, seedet den Spielstand
- * python3 ~/.claude/hooks/obsidian-cdp-lock.py acquire --label neurovim-obsidian --intent "GUI-Smoke" --exclusive focus --port <port> --ttl 300
- * /Applications/Obsidian.app/Contents/MacOS/Obsidian --user-data-dir="$UD" --remote-debugging-port=<port> &
- * npm run smoke:gui -- --port <port>
- * python3 ~/.claude/hooks/obsidian-cdp-lock.py release
- * ```
+ * Lauf: `tools/obsidian-cdp/messlauf.sh` (Dach, README § Messlauf in einem Aufruf) startet die Zweitinstanz, hält den Lock (`--exclusive focus`, davor, mit `export`)
+ * und räumt auf; das Rezept steht nur dort. Für diesen Treiber: `REPO=neurovim-obsidian`.
+ *
+ * Besonderheiten dieses Treibers (aus dem früheren Rezept übernommen):
+ *   Setup (`--setup`): baut den Staging-Vault aus dem Fixture, seedet den Spielstand
  *
  * Vertrauensdialog, Restricted Mode und Aktivierung erledigt `bereiteInstanzVor` im Treiber.
  * Je Messlauf ein frischer Prozess; der erste Lauf nach einer Profilanlage ist ein Aufwaermlauf.
