@@ -30,6 +30,7 @@
         "endpoint_diagnostics",
         "error-message",
         "error_body",
+        "i18n",
         "local-stamp",
         "model-choice",
         "model-context",
