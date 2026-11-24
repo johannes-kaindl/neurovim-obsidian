@@ -1,6 +1,5 @@
 {
   "source": "neurovim-standalone",
-  "tag": "v0.2.8",
   "sha": "aa9bc11f7672738b508599d06e3f32c44fc0f98c",
   "version": "0.2.8",
   "vendored": "@neurovim/core (packages/core/src), @neurovim/content (frontmatter.ts, index.ts + generated)",
