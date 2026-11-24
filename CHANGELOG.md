@@ -5,6 +5,10 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+### Security
+
+- **A secret glued to a word is now redacted before it is sent** (shared library code-kit 0.87.0): `key_sk-proj-…`, `my_AKIA…` and `x_Bearer …` stayed in clear text before, and an IBAN behind `_` (`iban_DE89…`) was not read as an IBAN. Ordinary words that end in `sk` (`task-…`) stay untouched.
+
 ### Added
 
 - **German interface.** Buttons, tab names, the settings, notices, the three commands ("Hub öffnen", "Mission abgeben", "Mission zurücksetzen") and the CIPHER model row follow Obsidian's language, English or German; any other language shows English. The language is read when the plugin loads, so a change of Obsidian's language applies after a reload. The missions, briefings, lore, the cheatsheet and CIPHER's answers stay English.
