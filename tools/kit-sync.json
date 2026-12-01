@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.95.0"
+      "ref": "0.115.0"
     },
     "code-kit": {
-      "ref": "0.75.0"
+      "ref": "0.96.0"
     }
   },
   "targets": [
@@ -45,7 +45,9 @@
         "slug",
         "sse",
         "think-splitter",
-        "timeout"
+        "timeout",
+        "ensure-dir",
+        "fold-case"
       ]
     },
     {
@@ -111,7 +113,11 @@
         "shortcuts-bridge",
         "status-bar-item",
         "status-indicator",
-        "thinking-control"
+        "thinking-control",
+        "path-reservation",
+        "vault-folder",
+        "plugin-language",
+        "plugin-settings"
       ],
       "rewrite": [
         [

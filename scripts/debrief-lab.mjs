@@ -19,7 +19,6 @@
  *   node scripts/debrief-lab.mjs --list             # list samples and exit
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
 import { pickEndpointSettings } from './debrief-settings.mjs';
@@ -27,10 +26,11 @@ import { pickEndpointSettings } from './debrief-settings.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LAB = join(HERE, 'debrief-lab');
 // Arbeits-Vault aus der Umgebung, nicht hartkodiert (Dach-Konvention "ein Ort in der
-// Umgebung, kein Beispielort in der Doku") — der Fallback existiert nur fuer den Fall, dass
-// die Variable fehlt; readSettings() unten bricht ab, statt bei einem verschobenen Vault
-// still ein anderes (leeres) Ergebnis zu liefern.
-const VAULT = process.env.CODING_COCKPIT_VAULT ?? join(homedir(), 'Documents/Pallas');
+// Umgebung, kein Beispielort in der Doku") — ohne die Variable bricht das Skript ab (kein
+// eingebauter Vault-Pfad, privat_check); readSettings() unten bricht ebenso ab, statt bei
+// einem verschobenen Vault still ein anderes (leeres) Ergebnis zu liefern.
+const VAULT = process.env.CODING_COCKPIT_VAULT ?? '';
+if (VAULT === '') { console.error('debrief-lab: CODING_COCKPIT_VAULT fehlt (Pfad des Vaults mit dem neurovim-Plugin).'); process.exit(2); }
 const DEFAULT_DATA_JSON = join(VAULT, '.obsidian/plugins/neurovim/data.json');
 
 // ── args ────────────────────────────────────────────────────────────────────

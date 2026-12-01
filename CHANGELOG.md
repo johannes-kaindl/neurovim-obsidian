@@ -1,9 +1,16 @@
 # Changelog
 
-All notable changes to this project are documented here. Format loosely follows
-[Keep a Changelog](https://keepachangelog.com/); versions follow SemVer.
+All notable changes to this project are documented here. Format loosely follows [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer.
 
 ## [Unreleased]
+
+### Fixed
+
+- Mission notes: when a mission note is written for the first time, the path is reserved in the kit's shared table (obsidian-kit `path-reservation`); a second write at the same moment, or another plugin creating a note there, now waits and updates the note instead of overwriting it silently.
+
+### Changed
+
+- Kit pins move to obsidian-kit 0.115.0 and code-kit 0.96.0 (model row CSS with the hint line, endpoint list CSS copied anew). The mission folder is created through `ensureVaultFolder`, notes are looked up with `getFileByPath`, and the language through `initPluginLanguage`.
 
 ### Security
 

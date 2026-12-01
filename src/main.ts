@@ -1,4 +1,4 @@
-import { Plugin, Notice, MarkdownView, getLanguage } from 'obsidian';
+import { Plugin, Notice, MarkdownView } from 'obsidian';
 import type { EditorView } from '@codemirror/view';
 import { loadPluginData } from './storage/loadPluginData';
 import { ObsidianStorage } from './storage/ObsidianStorage';
@@ -27,7 +27,8 @@ import { thinkingStrings, type ModelBarHostOptions } from './llm/modelBarHost';
 import { CorePortAdapter } from './llm/CorePortAdapter';
 import { createLlmConnection, type LlmConnection } from './vendor/kit-obsidian/llm-connection';
 import { findEndpointManager, onEndpointManagerChanged } from './vendor/kit-obsidian/endpoint-source';
-import { getLang, pickLang, setLang, t } from './i18n';
+import { getLang, t } from './i18n';
+import { initPluginLanguage } from './vendor/kit-obsidian/plugin-language';
 import { DEFAULT_SETTINGS, isLlmConfigured, mergeStoredSettings, REQUEST_MIGRATIONS, type VimDojoSettings } from './settings';
 import { loadRequestSettings, onLevelFor, thinkingFor } from './vendor/kit/sampling-profiles';
 import {
@@ -40,10 +41,6 @@ import { createStatusBarItem, type StatusBarItemHandle } from './vendor/kit-obsi
 import type { HubTab } from './hubTabs';
 import type { PluginData, MissionSummary } from '@neurovim/core';
 
-/** Obsidian's UI language (`getLanguage()`, available since 1.8.7; minAppVersion is above it). Read once in `onload`. */
-function obsidianLanguage(): string | null {
-  try { return getLanguage(); } catch { return null; }
-}
 
 /** data.json blob = PluginData plus our settings under a reserved key. */
 type StoredBlob = Partial<PluginData> & { __settings?: Partial<VimDojoSettings> };
@@ -145,7 +142,7 @@ export default class NeuroVimPlugin extends Plugin {
 
   async onload(): Promise<void> {
     // FIRST: before any command, ribbon icon, view or settings tab resolves a text.
-    setLang(pickLang(obsidianLanguage()));
+    initPluginLanguage();
     this.storage = new ObsidianStorage(this);
     const blob = (await this.loadData()) as StoredBlob | null;
     // mergeStoredSettings migrates the 0.4.x `llmEndpoint` field into `llmEndpoints` and

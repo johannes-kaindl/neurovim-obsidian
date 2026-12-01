@@ -5,7 +5,7 @@ import type { EndpointConfig } from '../src/vendor/kit/endpoint_config';
 import type { EndpointSourceResult } from '../src/vendor/kit/endpoint-source';
 
 const ENDPOINT = { url: 'http://localhost:1234', apiKey: '' } as EndpointConfig;
-const OTHER = { url: 'http://192.168.1.5:1234', apiKey: '' } as EndpointConfig;
+const OTHER = { url: 'http://192.0.2.5:1234', apiKey: '' } as EndpointConfig;
 
 const timing = { startedAt: 0, endedAt: 0 };
 
