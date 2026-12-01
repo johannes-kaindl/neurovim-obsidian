@@ -1,11 +1,8 @@
 # vim-dojo — AGENTS.md
 
-> NeuroVim: Learn Vim by playing a cyberpunk spy-thriller, inside real Obsidian notes.
-> Standalone, Community-Store-ready Obsidian plugin. Vendored game logic from `neurovim-standalone` monorepo.
+> NeuroVim: Learn Vim by playing a cyberpunk spy-thriller, inside real Obsidian notes. Standalone, Community-Store-ready Obsidian plugin. Vendored game logic from `neurovim-standalone` monorepo.
 
-> **Workspace standards (maintainer-local):** The binding conventions live in `_docs/CONVENTIONS.md`
-> in the maintainer's multi-project workspace, `../../workspace/_docs` relative to this repo — not part of this
-> repo, ignore if absent in your clone. Model: comply-or-explain.
+> **Workspace standards (maintainer-local):** The binding conventions live in `_docs/CONVENTIONS.md` in the maintainer's multi-project workspace, `../../workspace/_docs` relative to this repo — not part of this repo, ignore if absent in your clone. Model: comply-or-explain.
 
 ## Project character
 
@@ -35,8 +32,7 @@ Plugin ID `neurovim` (display name "NeuroVim"), AGPL-3.0-or-later. TypeScript (E
 | Version bump | `npm run version-bump <version>` | package.json + manifest.json + versions.json |
 | Release | `npm run release <version>` | Dual push (Forgejo + GitHub), changelog, tags — only the master session |
 
-> Release tooling lives centrally in `../tools/release/` — this repo only delegates. A clone
-> without the `obsidian-plugins/` parent directory can build and test, but not release.
+> Release tooling lives centrally in `../tools/release/` — this repo only delegates. A clone without the `obsidian-plugins/` parent directory can build and test, but not release.
 
 ## Conventions
 
@@ -81,35 +77,14 @@ Reasoned deviations (comply-or-explain); wording and derivation in `docs/interna
 
 ## UI-Abweichungen
 
-- **hub** — Grund: Preact/JSX-Frontend, das den Hub bei jedem 500-ms-Tick neu rendert und
-  Tabs per bedingtem Rendern wechselt; `buildHubInto` ist imperativ und lebt vom
-  mount-once-Umblenden per `is-hidden`. Der Kit-Modulkopf schliesst dieses Repo namentlich
-  aus (`obsidian-kit/src/obsidian/hub.ts`). Dazu zwei repo-eigene Gruende: `.nv-tabs`/`.nv-tab`
-  sind Vertrag von `scripts/gui-smoke.ts` und `scripts/shots.ts` (neun Fundstellen) — ein
-  Wechsel auf `okit-hub-*` macht Pruefpunkte und Aufnahme-Rezept gleichzeitig blind; und
-  `HUB_CSS` bringt Theme-Variablen mit, die dem CRT-Schema (`--nv-*`) widersprechen, das als
-  comply-or-explain-Ausnahme dieses Repos ohnehin dokumentiert ist. Das **Verhalten** der Norm
-  ist uebernommen: `a8452b1` setzt alle vier Zutaten aus `UI-STANDARD.md` §4, inklusive eines
-  eigenen Label-Elements, das ellipsiert. `effectiveTab` kann zudem etwas, das das Kit nicht
-  kann — einen Tab abfangen, der zur Laufzeit verschwindet (UPLINK gibt es nur bei
-  konfiguriertem LLM).
-  — gilt-solange: `src/HubView.tsx` enthaelt `preact`
+- **hub** — Grund: Preact/JSX-Frontend, das den Hub bei jedem 500-ms-Tick neu rendert und Tabs per bedingtem Rendern wechselt; `buildHubInto` ist imperativ und lebt vom mount-once-Umblenden per `is-hidden`. Der Kit-Modulkopf schliesst dieses Repo namentlich aus (`obsidian-kit/src/obsidian/hub.ts`). Dazu zwei repo-eigene Gruende: `.nv-tabs`/`.nv-tab` sind Vertrag von `scripts/gui-smoke.ts` und `scripts/shots.ts` (neun Fundstellen) — ein Wechsel auf `okit-hub-*` macht Pruefpunkte und Aufnahme-Rezept gleichzeitig blind; und `HUB_CSS` bringt Theme-Variablen mit, die dem CRT-Schema (`--nv-*`) widersprechen, das als comply-or-explain-Ausnahme dieses Repos ohnehin dokumentiert ist. Das **Verhalten** der Norm ist uebernommen: `a8452b1` setzt alle vier Zutaten aus `UI-STANDARD.md` §4, inklusive eines eigenen Label-Elements, das ellipsiert. `effectiveTab` kann zudem etwas, das das Kit nicht kann — einen Tab abfangen, der zur Laufzeit verschwindet (UPLINK gibt es nur bei konfiguriertem LLM). — gilt-solange: `src/HubView.tsx` enthaelt `preact`
 
-- **stream-area** — Grund: `src/result/ResultModal.tsx` rendert den CIPHER-Debrief per
-  Preact/JSX (`h`/`render`) und kann `buildStreamArea` (ein DOM-bauendes Kit-Modul) strukturell
-  nicht konsumieren — dieselbe Lage wie beim Hub-Baustein. Nicht-Adoption ist laut
-  `UI-STANDARD.md` §8 hier zulässig, nicht säumig. Die zwei Wirt-Eigenschaften, die kein Modul
-  liefert, sind trotzdem übernommen: `.nv-result-body` bekommt `max-height`/`overflow-y: auto`
-  (`70vh`, Muster wie `.nv-briefing-body`/`.nv-lore-body`), damit die Aktionsleiste bei langem
-  Debrief-Text nicht unterläuft. Das zweite Kriterium (fokussiertes Tipp-Feld übersteht einen
-  Repaint) trifft hier nicht zu — der Debrief-Bereich ist reine Ausgabe, kein Eingabefeld.
-  — gilt-solange: `src/result/ResultModal.tsx` enthaelt `preact`
+- **stream-area** — Grund: `src/result/ResultModal.tsx` rendert den CIPHER-Debrief per Preact/JSX (`h`/`render`) und kann `buildStreamArea` (ein DOM-bauendes Kit-Modul) strukturell nicht konsumieren — dieselbe Lage wie beim Hub-Baustein. Nicht-Adoption ist laut `UI-STANDARD.md` §8 hier zulässig, nicht säumig. Die zwei Wirt-Eigenschaften, die kein Modul liefert, sind trotzdem übernommen: `.nv-result-body` bekommt `max-height`/`overflow-y: auto` (`70vh`, Muster wie `.nv-briefing-body`/`.nv-lore-body`), damit die Aktionsleiste bei langem Debrief-Text nicht unterläuft. Das zweite Kriterium (fokussiertes Tipp-Feld übersteht einen Repaint) trifft hier nicht zu — der Debrief-Bereich ist reine Ausgabe, kein Eingabefeld. — gilt-solange: `src/result/ResultModal.tsx` enthaelt `preact`
 
 ## Dach-Kontext (obsidian-plugins)
 
 This repo lives under the coordination umbrella `<code-workspace>/obsidian-plugins/`.
-**Before solving a problem:** check `../AGENTS.md` (kit-first rule) and `../REGISTRY.md`
-(solution registry) — many problems are already solved in sister plugins or in `obsidian-kit`.
 
-**Before any UI work** (views, modals, settings tabs, CSS): `../UI-STANDARD.md` is binding
-(Obsidian-native first, one frontend per plugin, theme CSS variables only).
+**Before solving a problem:** check `../AGENTS.md` (kit-first rule) and `../REGISTRY.md` (solution registry) — many problems are already solved in sister plugins or in `obsidian-kit`.
+
+**Before any UI work** (views, modals, settings tabs, CSS): `../UI-STANDARD.md` is binding (Obsidian-native first, one frontend per plugin, theme CSS variables only).

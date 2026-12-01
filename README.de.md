@@ -2,43 +2,26 @@
 
 > [🇬🇧 English](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/README.md) · 🇩🇪 Deutsch
 
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE)
-[![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE-DOCS)
-[![Release](https://img.shields.io/github/v/release/johannes-kaindl/neurovim-obsidian?label=release)](https://github.com/johannes-kaindl/neurovim-obsidian/releases)
-[![Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22neurovim%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=neurovim)
-![Platform](https://img.shields.io/badge/platform-Obsidian%201.11.4%2B%20·%20desktop%20%26%20mobile-7c3aed)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE) [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE-DOCS) [![Release](https://img.shields.io/github/v/release/johannes-kaindl/neurovim-obsidian?label=release)](https://github.com/johannes-kaindl/neurovim-obsidian/releases) [![Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22neurovim%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=neurovim) ![Platform](https://img.shields.io/badge/platform-Obsidian%201.11.4%2B%20·%20desktop%20%26%20mobile-7c3aed)
 
 > Lerne Vim, indem du einen Cyberpunk-Agententhriller spielst — mitten in Obsidian.
 
-Ein KI-Handler namens **CIPHER** vergibt „Missionen", die in Wahrheit Vim-Übungen sind:
-CORP-korrumpierte Transmissionen wiederherstellen, die Uhr schlagen, XP verdienen. Du lernst
-Vim fast nebenbei; die Geschichte ist der Haken.
+Ein KI-Handler namens **CIPHER** vergibt „Missionen", die in Wahrheit Vim-Übungen sind: CORP-korrumpierte Transmissionen wiederherstellen, die Uhr schlagen, XP verdienen. Du lernst Vim fast nebenbei; die Geschichte ist der Haken.
 
 <p align="center"><img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/hero.png" width="820" alt="A NeuroVim mission open in an Obsidian note: the corrupted transmission in the editor with Vim mode active, and the mission HUD showing elapsed time, keystrokes and line progress"></p>
 <p align="center"><img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/hero-demo.gif" width="800" alt="In einer Missionsnotiz verlässt der Cursor mit ESC den Einfügemodus, 3w springt drei Wörter zu einem Lauf verdorbener Blockzeichen, ciw ersetzt ihn durch das Wort midnight, und der Zeilenzähler im HUD tickt."></p>
 
-NeuroVim begann als Obsidian-Plugin, wuchs dann zu einem Multi-Target-Spiel heran
-([`neurovim-standalone`](https://git.jkaindl.de/jkaindl/NeuroVIM): Web + Desktop + Obsidian).
-**vim-dojo** holt es als eigenständiges, vollwertiges Obsidian-Plugin zurück nach Hause.
+NeuroVim begann als Obsidian-Plugin, wuchs dann zu einem Multi-Target-Spiel heran ([`neurovim-standalone`](https://git.jkaindl.de/jkaindl/NeuroVIM): Web + Desktop + Obsidian). **vim-dojo** holt es als eigenständiges, vollwertiges Obsidian-Plugin zurück nach Hause.
 
 ## Funktionen
 
-- **54 spielbare Missionen** über zwei Story-Bögen — 40 Story-Transmissionen und 14 Katas,
-  jede davon eine Vim-Übung im Gewand eines Reparaturauftrags. Missionen schalten sich mit
-  steigendem Level frei.
-- **Echtes Vim, echte Notizen.** Missionen materialisieren als Wegwerf-Notizen, die du mit
-  Obsidians eigenem Vim-Modus bearbeitest — kein Simulator, kein Sandbox-Widget.
-- **Missions-HUD** mit Live-Zeilenfortschritt, verstrichener Zeit, Tastenanschlägen und einer
-  Diff-Markierung, die jede Zeile in dem Moment freigibt, in dem sie stimmt.
-- **Hinweise auf Abruf** — zeichengenau, sie zeigen exakt, wo deine Zeile abweicht
-  (`ex»it«` statt `ex»fil«`).
-- **XP, Level und Bestwerte** pro Mission (Zeit und Tastenanschläge), sodass eine bereits
-  gelöste Mission zum Speedrun-Ziel wird.
-- **Pausensicher.** Verlässt du die Missionsnotiz, stoppt die Uhr, der Vim-Modus wird
-  zurückgesetzt, und ein Banner bietet RETURN oder ABORT — keine Phantom-Tastenanschläge
-  durch Tippen an anderer Stelle.
-- **CIPHER-Uplink** (optional) — Vim-Rat in Rolle und Debriefings nach dem Lauf, geliefert von
-  jedem OpenAI-kompatiblen LLM-Endpunkt, auch einem rein lokalen — oder von Claude über den LLM Endpoint Manager.
+- **54 spielbare Missionen** über zwei Story-Bögen — 40 Story-Transmissionen und 14 Katas, jede davon eine Vim-Übung im Gewand eines Reparaturauftrags. Missionen schalten sich mit steigendem Level frei.
+- **Echtes Vim, echte Notizen.** Missionen materialisieren als Wegwerf-Notizen, die du mit Obsidians eigenem Vim-Modus bearbeitest — kein Simulator, kein Sandbox-Widget.
+- **Missions-HUD** mit Live-Zeilenfortschritt, verstrichener Zeit, Tastenanschlägen und einer Diff-Markierung, die jede Zeile in dem Moment freigibt, in dem sie stimmt.
+- **Hinweise auf Abruf** — zeichengenau, sie zeigen exakt, wo deine Zeile abweicht (`ex»it«` statt `ex»fil«`).
+- **XP, Level und Bestwerte** pro Mission (Zeit und Tastenanschläge), sodass eine bereits gelöste Mission zum Speedrun-Ziel wird.
+- **Pausensicher.** Verlässt du die Missionsnotiz, stoppt die Uhr, der Vim-Modus wird zurückgesetzt, und ein Banner bietet RETURN oder ABORT — keine Phantom-Tastenanschläge durch Tippen an anderer Stelle.
+- **CIPHER-Uplink** (optional) — Vim-Rat in Rolle und Debriefings nach dem Lauf, geliefert von jedem OpenAI-kompatiblen LLM-Endpunkt, auch einem rein lokalen — oder von Claude über den LLM Endpoint Manager.
 - **Spickzettel** — eine durchsuchbare Vim-Referenz direkt im Plugin-Bereich.
 - **Deutsche und englische Oberfläche** — Knöpfe, Tab-Namen (deutsch: MISSIONEN, ARCHIV, LEITFADEN), Einstellungen, Hinweise und Befehle folgen der Sprache von Obsidian. Missionen, Lore und Spickzettel bleiben englisch.
 
@@ -49,34 +32,23 @@ NeuroVim begann als Obsidian-Plugin, wuchs dann zu einem Multi-Target-Spiel hera
 ## Voraussetzungen
 
 - **Obsidian 1.11.4 oder neuer**, Desktop oder Mobil.
-- **Obsidians Vim-Modus** (Einstellungen → Editor → Vim-Tastenbelegung) für das gedachte
-  Erlebnis. Ohne ihn funktioniert das Spiel zwar weiterhin — du reparierst Transmissionen
-  dann nur ohne Vim-Tastenbelegung, was den Sinn der Sache verfehlt.
-- **Optional, nur für CIPHER:** ein OpenAI-kompatibler Endpunkt (LM Studio, Ollama,
-  OpenRouter, …). Lässt du die Endpunktliste leer, bleibt die Funktion vollständig aus. Wie
-  du einen lokalen LLM-Server aufsetzt, steht zentral im
-  [Setup-Guide für lokale LLMs](https://jkaindl.de/uplink/llm-setup/) — inklusive der
-  `/v1`-Falle und dem Zugriff vom Handy auf den Rechner.
+- **Obsidians Vim-Modus** (Einstellungen → Editor → Vim-Tastenbelegung) für das gedachte Erlebnis. Ohne ihn funktioniert das Spiel zwar weiterhin — du reparierst Transmissionen dann nur ohne Vim-Tastenbelegung, was den Sinn der Sache verfehlt.
+- **Optional, nur für CIPHER:** ein OpenAI-kompatibler Endpunkt (LM Studio, Ollama, OpenRouter, …). Lässt du die Endpunktliste leer, bleibt die Funktion vollständig aus. Wie du einen lokalen LLM-Server aufsetzt, steht zentral im [Setup-Guide für lokale LLMs](https://jkaindl.de/uplink/llm-setup/) — inklusive der `/v1`-Falle und dem Zugriff vom Handy auf den Rechner.
 - **Optional, für Claude:** das Plugin **LLM Endpoint Manager** mit einem Claude-Eintrag (API-Schlüssel im Schlüsselbund des Managers). CIPHER schickt seine Fragen dann an die API von Anthropic statt an ein lokales Modell, sobald dieser Eintrag der benutzte ist — die Wahlregel steht unten unter [CIPHER-Uplink](#cipher-uplink).
 
 ## Installation
 
-**Aus dem Community-Store:** Einstellungen → Community-Plugins → Durchsuchen → „NeuroVim"
-suchen → Installieren → Aktivieren.
+**Aus dem Community-Store:** Einstellungen → Community-Plugins → Durchsuchen → „NeuroVim" suchen → Installieren → Aktivieren.
 
-**Manuell, aus einem Release:** `main.js`, `manifest.json` und `styles.css` aus dem
-[neuesten Release](https://github.com/johannes-kaindl/neurovim-obsidian/releases) nach
-`<vault>/.obsidian/plugins/neurovim/` legen und NeuroVim unter Community-Plugins aktivieren.
+**Manuell, aus einem Release:** `main.js`, `manifest.json` und `styles.css` aus dem [neuesten Release](https://github.com/johannes-kaindl/neurovim-obsidian/releases) nach `<vault>/.obsidian/plugins/neurovim/` legen und NeuroVim unter Community-Plugins aktivieren.
 
 Das Bauen aus dem Quelltext ist unter [Entwickeln / aus dem Quelltext bauen](#entwickeln--aus-dem-quelltext-bauen) beschrieben.
 
 ## Verwendung
 
-Öffne den Bereich über das Terminal-Symbol in der Seitenleiste oder den Befehl
-**NeuroVim: Hub öffnen** (englisch: Open hub). Er ist in Reiter gegliedert:
+Öffne den Bereich über das Terminal-Symbol in der Seitenleiste oder den Befehl **NeuroVim: Hub öffnen** (englisch: Open hub). Er ist in Reiter gegliedert:
 
-- **NEXUS** — dein Status (Level/XP), die Willkommens-Transmission und ein Knopf für die
-  nächste Mission.
+- **NEXUS** — dein Status (Level/XP), die Willkommens-Transmission und ein Knopf für die nächste Mission.
 - **MISSIONS** — die vollständige Missionsliste.
 - **ARCHIVE** — die Lore-Artefakte, die du dir verdient hast.
 - **GUIDE** — ein durchsuchbarer Vim-Spickzettel (nach Taste oder Beschreibung filtern).
@@ -84,61 +56,39 @@ Das Bauen aus dem Quelltext ist unter [Entwickeln / aus dem Quelltext bauen](#en
 
 Eine Mission läuft so ab:
 
-1. Wähle eine Mission (oder nimm „nächste Mission"). Ein Briefing erklärt das Ziel;
-   **BEGIN MISSION** materialisiert die Transmission als Notiz und startet die Uhr.
-2. Repariere die korrumpierten Zeilen in der Notiz mit Vim. Das HUD verfolgt Fortschritt,
-   Zeit und Tastenanschläge; **HINT** zeigt auf die erste noch abweichende Zeile.
-3. **SUBMIT**, sobald der Text stimmt. Du erhältst XP, Zeit und Tastenanschläge werden
-   festgehalten — sie später zu unterbieten, ist das eigentliche Spiel.
+1. Wähle eine Mission (oder nimm „nächste Mission"). Ein Briefing erklärt das Ziel; **BEGIN MISSION** materialisiert die Transmission als Notiz und startet die Uhr.
+2. Repariere die korrumpierten Zeilen in der Notiz mit Vim. Das HUD verfolgt Fortschritt, Zeit und Tastenanschläge; **HINT** zeigt auf die erste noch abweichende Zeile.
+3. **SUBMIT**, sobald der Text stimmt. Du erhältst XP, Zeit und Tastenanschläge werden festgehalten — sie später zu unterbieten, ist das eigentliche Spiel.
 
-Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Hub öffnen**, **NeuroVim: Mission abgeben**,
-**NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
+Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Hub öffnen**, **NeuroVim: Mission abgeben**, **NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
 
 ## Konfiguration
 
-Einstellungen → NeuroVim, gegliedert in **Missions**, **Appearance** und **CIPHER uplink**;
-jede Gruppe merkt sich, ob du sie offen oder geschlossen gelassen hast.
+Einstellungen → NeuroVim, gegliedert in **Missions**, **Appearance** und **CIPHER uplink**; jede Gruppe merkt sich, ob du sie offen oder geschlossen gelassen hast.
 
 ### Missionen
 
 - **Mission folder** — wo Wegwerf-Missionsnotizen angelegt werden (Vorgabe `_neurovim/`).
-- **Hide mission folder** — blendet ihn im Datei-Explorer aus (nur die Anzeige; der Ordner
-  existiert weiter und synct weiter). Standardmäßig aus.
-- **Auto Vim mode** — schaltet Obsidians Vim-Modus ein, solange eine Mission läuft, und
-  stellt deine vorherige Einstellung danach wieder her. Beachte: das ändert für diese Dauer
-  deine *globale* Editor-Einstellung.
+- **Hide mission folder** — blendet ihn im Datei-Explorer aus (nur die Anzeige; der Ordner existiert weiter und synct weiter). Standardmäßig aus.
+- **Auto Vim mode** — schaltet Obsidians Vim-Modus ein, solange eine Mission läuft, und stellt deine vorherige Einstellung danach wieder her. Beachte: das ändert für diese Dauer deine *globale* Editor-Einstellung.
 - **Open pane on startup** — standardmäßig aus; der Bereich öffnet sich nur auf Zuruf.
-- **Paused reminder after** — Minuten, die eine pausierte Mission ruhen darf, bevor die
-  schwebende Erinnerung erscheint; `0` schaltet sie ab. In der Statusleiste erscheint eine
-  pausierte Mission ohnehin immer.
+- **Paused reminder after** — Minuten, die eine pausierte Mission ruhen darf, bevor die schwebende Erinnerung erscheint; `0` schaltet sie ab. In der Statusleiste erscheint eine pausierte Mission ohnehin immer.
 - **Record run traces** — siehe [Aufzeichnungen & Privatsphäre](#aufzeichnungen--privatsphäre).
 
 ### Darstellung
 
-- **HUD placement** — wo die Missionssteuerung (Uhr, Submit/Reset/Abort) während einer
-  Mission erscheint. Der schwebende Kasten lässt sich pro Mission über sein ×-Symbol
-  schließen.
-- **CRT color scheme** — an: ein fester Cyberpunk-Look (dunkler Hintergrund, Phosphorgrün),
-  themenunabhängig und immer lesbar. Aus: adaptive Farben, die sich in dein helles oder
-  dunkles Obsidian-Theme einfügen.
+- **HUD placement** — wo die Missionssteuerung (Uhr, Submit/Reset/Abort) während einer Mission erscheint. Der schwebende Kasten lässt sich pro Mission über sein ×-Symbol schließen.
+- **CRT color scheme** — an: ein fester Cyberpunk-Look (dunkler Hintergrund, Phosphorgrün), themenunabhängig und immer lesbar. Aus: adaptive Farben, die sich in dein helles oder dunkles Obsidian-Theme einfügen.
 
 ### CIPHER-Uplink
 
-- **Endpoints** — eine geordnete Liste statt einer einzelnen URL. Der erste erreichbare
-  Endpunkt gewinnt, sodass eine synchronisierte Liste denselben lokalen LLM-Server abdeckt,
-  der am Schreibtisch als `localhost` und unterwegs als LAN-IP auftaucht. Endpunkte lassen
-  sich über Vorlagen oder durch Eintippen einer URL hinzufügen; „Test connection" prüft jeden
-  Eintrag und markiert den aktiven. Bestehende Einzel-Endpunkt-Konfigurationen aus 0.4.x
-  werden automatisch migriert — beim Update ist nichts zu tun.
+- **Endpoints** — eine geordnete Liste statt einer einzelnen URL. Der erste erreichbare Endpunkt gewinnt, sodass eine synchronisierte Liste denselben lokalen LLM-Server abdeckt, der am Schreibtisch als `localhost` und unterwegs als LAN-IP auftaucht. Endpunkte lassen sich über Vorlagen oder durch Eintippen einer URL hinzufügen; „Test connection" prüft jeden Eintrag und markiert den aktiven. Bestehende Einzel-Endpunkt-Konfigurationen aus 0.4.x werden automatisch migriert — beim Update ist nichts zu tun.
 
 Ist das Plugin **LLM Endpoint Manager** installiert, kommen die Endpunkte (samt Schlüsseln) stattdessen von ihm: Die Einstellungen bieten dann eine Endpunkt- und Modellwahl, und deine lokale Liste bleibt als Rückfall erhalten, wenn der Manager aus ist. Meldet der Manager keinen Endpunkt, gibt es keinen Rückfall auf die lokale Liste.
 
 **Claude (Anthropic):** Claude gibt es nur über den Manager: Steht dort ein Claude-Eintrag, kann CIPHER ihn nutzen, und dann gehen deine Fragen an Anthropic (nicht an ein lokales Modell). Bei der Wahl „Automatisch“ gewinnt der erste erreichbare, aktivierte Chat-Eintrag in der Reihenfolge der Manager-Liste: Steht ein Claude-Eintrag über deinem lokalen, wird er zuerst genommen. Willst du lokal bleiben, wähle deinen lokalen Endpunkt ausdrücklich in den Einstellungen oder schiebe ihn in der Liste des Managers nach oben. Ohne den Manager ändert sich nichts.
 
-- **Model** — aus einer Liste gewählt, die der aktive Endpunkt über `/v1/models` liefert, mit
-  freier Texteingabe als Rückfallebene, falls die Liste leer oder der Endpunkt nicht
-  erreichbar ist. Meldet der Endpunkt sie (LM Studio, Ollama), wird die Kontextlänge des
-  Modells daneben angezeigt.
+- **Model** — aus einer Liste gewählt, die der aktive Endpunkt über `/v1/models` liefert, mit freier Texteingabe als Rückfallebene, falls die Liste leer oder der Endpunkt nicht erreichbar ist. Meldet der Endpunkt sie (LM Studio, Ollama), wird die Kontextlänge des Modells daneben angezeigt.
 - **Request** — was CIPHER mit jeder Frage mitschickt: Sampling-Werte (temperature, top_p, top_k, …) und die Denkstufe. Die Voreinstellungen kommen aus einer Profiltabelle je Modellfamilie (Qwen, Gemma, gpt-oss) und Backend, das Modell bekommt also die Werte, die sein Hersteller empfiehlt, statt eines festen Satzes für alle. Der Abschnitt (standardmäßig eingeklappt) zeigt, was gesendet wird und was davon wirkt, erlaubt pro Modellfamilie eigene Werte, und listet die letzte Anfrage und die Abweichungen dieser Sitzung. Denken ist standardmäßig aus, das ist der schnellere Weg: CIPHER antwortet direkt, statt zu überlegen; mit einer Stufe darf das Modell vorher nachdenken. gpt-oss lässt sich nicht ganz abschalten, dort geht die niedrigste Stufe raus.
 - **API key** — optional, für Endpunkte, die einen verlangen. Er liegt im Schlüsselbund von Obsidian, nicht in der `data.json` des Plugins; ein Schlüssel aus einer früheren Version zieht dorthin um, sobald CIPHER das erste Mal verbindet (oder du diese Einstellungen öffnest).
 
@@ -152,25 +102,15 @@ Ist das Plugin **LLM Endpoint Manager** installiert, kommen die Endpunkte (samt 
 
 ## Funktionsweise
 
-- **Der Inhalt steckt im Plugin** — die Geschichte wird *erspielt*, nicht durch Dateien im
-  Vault vorweggenommen. Missionen schalten sich nach und nach mit dem Level frei.
-- **Menüs, Story und Fortschritt leben im Plugin-Bereich** (NEXUS). XP und Bestzeiten
-  speichert das Plugin selbst (`data.json`).
-- **Missionen materialisieren als Wegwerf-Notizen** in einem Ordner deiner Wahl (Vorgabe
-  `_neurovim/`). Du reparierst die Transmission in einer **echten Obsidian-Notiz mit echtem
-  Vim-Modus**. Eine Missionsnotiz — oder den ganzen Ordner — zu löschen, kostet keinen
-  Fortschritt; die nächste Mission legt sie neu an. (Passt zur Lore: Transmissionen sind
-  flüchtig.)
+- **Der Inhalt steckt im Plugin** — die Geschichte wird *erspielt*, nicht durch Dateien im Vault vorweggenommen. Missionen schalten sich nach und nach mit dem Level frei.
+- **Menüs, Story und Fortschritt leben im Plugin-Bereich** (NEXUS). XP und Bestzeiten speichert das Plugin selbst (`data.json`).
+- **Missionen materialisieren als Wegwerf-Notizen** in einem Ordner deiner Wahl (Vorgabe `_neurovim/`). Du reparierst die Transmission in einer **echten Obsidian-Notiz mit echtem Vim-Modus**. Eine Missionsnotiz — oder den ganzen Ordner — zu löschen, kostet keinen Fortschritt; die nächste Mission legt sie neu an. (Passt zur Lore: Transmissionen sind flüchtig.)
 
 Das Plugin **fasst niemals Dateien außerhalb des konfigurierten Missionsordners an.**
 
 ## CIPHER-Uplink (experimentell, optional)
 
-Frag CIPHER um Vim-Rat — in Rolle, betrieben von jedem OpenAI-kompatiblen Endpunkt
-(LM Studio, Ollama, OpenRouter, …) oder von Claude über den LLM Endpoint Manager. Endpunkt und Modell stellst du unter
-Einstellungen → NeuroVim → CIPHER uplink ein; lässt du die Endpunktliste leer, bleibt die
-Funktion vollständig aus. Während einer Mission bekommt das HUD einen CIPHER-Knopf, der den
-Uplink mit dem Kontext der Mission öffnet.
+Frag CIPHER um Vim-Rat — in Rolle, betrieben von jedem OpenAI-kompatiblen Endpunkt (LM Studio, Ollama, OpenRouter, …) oder von Claude über den LLM Endpoint Manager. Endpunkt und Modell stellst du unter Einstellungen → NeuroVim → CIPHER uplink ein; lässt du die Endpunktliste leer, bleibt die Funktion vollständig aus. Während einer Mission bekommt das HUD einen CIPHER-Knopf, der den Uplink mit dem Kontext der Mission öffnet.
 
 Eine Modellzeile oben im UPLINK-Tab zeigt, welches Modell CIPHER benutzt, und wechselt es, ohne die Ansicht zu verlassen: das Dropdown listet die Modelle des aktiven Endpunkts („Automatic“ überlässt die Wahl dem Endpunkt), „Reload models“ fragt den Endpunkt neu, „Other endpoint …“ öffnet den LLM Endpoint Manager, wenn er installiert ist, und der Denk-Knopf steht in derselben Zeile („Thinking: off“ schaltet es auf deiner letzten Stufe ein; statt des Knopfs eine Stufenauswahl ist eine Einstellung unter Request). Während CIPHER antwortet, ist die Zeile gesperrt. Die Texte der Zeile folgen der Sprache von Obsidian.
 
@@ -180,20 +120,12 @@ Privatsphäre: Mit dem Chat geht heraus: deine Frage, die früheren Fragen und A
 
 ## Aufzeichnungen & Privatsphäre
 
-NeuroVim kann die Tastenfolge jeder erfolgreichen Mission in eine lokale Datei schreiben
-(`traces.jsonl`, im Plugin-Ordner). Das speist CIPHERs Debriefing („du bist mit `l l l` zu
-Wort 3 gelaufen — `3w` ist ein einziger Sprung") und erlaubt es, die Missionsbalance offline
-auszuwerten.
+NeuroVim kann die Tastenfolge jeder erfolgreichen Mission in eine lokale Datei schreiben (`traces.jsonl`, im Plugin-Ordner). Das speist CIPHERs Debriefing („du bist mit `l l l` zu Wort 3 gelaufen — `3w` ist ein einziger Sprung") und erlaubt es, die Missionsbalance offline auszuwerten.
 
-- **Nur lokal.** Aufzeichnungen landen im Plugin-Ordner deines Vaults und werden nirgendwohin
-  automatisch gesendet. Forderst du ein CIPHER-Debriefing an, geht die Sequenz dieses Laufs
-  an den von dir konfigurierten LLM-Endpunkt (ein lokales Modell via LM Studio/Ollama bleibt
-  auf deinem Rechner) — dieselbe Verbindung, die der CIPHER-Chat ohnehin nutzt.
+- **Nur lokal.** Aufzeichnungen landen im Plugin-Ordner deines Vaults und werden nirgendwohin automatisch gesendet. Forderst du ein CIPHER-Debriefing an, geht die Sequenz dieses Laufs an den von dir konfigurierten LLM-Endpunkt (ein lokales Modell via LM Studio/Ollama bleibt auf deinem Rechner) — dieselbe Verbindung, die der CIPHER-Chat ohnehin nutzt.
 - **Auch Claude bekommt die Tastenfolge.** Benutzt CIPHER einen Claude-Eintrag des Endpoint Managers, geht die Sequenz des Laufs beim Debriefing an Anthropic.
-- **Eng begrenzt.** Aufgezeichnet werden nur Tastenanschläge im Editor einer aktiven Mission.
-  Nichts sonst in deinem Vault wird berührt.
-- **Abschaltbar.** In den Einstellungen unter „Record run traces" ausschalten. `traces.jsonl`
-  kannst du jederzeit löschen.
+- **Eng begrenzt.** Aufgezeichnet werden nur Tastenanschläge im Editor einer aktiven Mission. Nichts sonst in deinem Vault wird berührt.
+- **Abschaltbar.** In den Einstellungen unter „Record run traces" ausschalten. `traces.jsonl` kannst du jederzeit löschen.
 
 ## Dokumentation
 
@@ -211,47 +143,24 @@ npm run build     # → main.js
 npm run gate      # Lint + Typecheck + Tests
 ```
 
-`npm run vendor` liest das Monorepo aus `NEUROVIM_MONOREPO` (Vorgabe: der Maintainer-Checkout
-von `neurovim-standalone` unter `~/Projects/jkaindl/apps/neurovim` —
-Variable setzen, falls deiner woanders liegt) und schreibt einen gepinnten Snapshot nach
-`src/vendor/neurovim/` (siehe `src/vendor/neurovim/VENDOR.json`). Das Monorepo bleibt die
-einzige Quelle der Wahrheit für Spiellogik und Inhalte.
+`npm run vendor` liest das Monorepo aus `NEUROVIM_MONOREPO` (Vorgabe: der Maintainer-Checkout von `neurovim-standalone` unter `~/Projects/jkaindl/apps/neurovim` — Variable setzen, falls deiner woanders liegt) und schreibt einen gepinnten Snapshot nach `src/vendor/neurovim/` (siehe `src/vendor/neurovim/VENDOR.json`). Das Monorepo bleibt die einzige Quelle der Wahrheit für Spiellogik und Inhalte.
 
-`npm run lint` führt `eslint-plugin-obsidianmd` aus — dasselbe Regelwerk, mit dem der
-Community-Store prüft — bei `--max-warnings 0`. Manueller Smoke-Test:
-[`docs/SMOKE.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/docs/SMOKE.md#manual-smoke-test-3-min).
+`npm run lint` führt `eslint-plugin-obsidianmd` aus — dasselbe Regelwerk, mit dem der Community-Store prüft — bei `--max-warnings 0`. Manueller Smoke-Test: [`docs/SMOKE.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/docs/SMOKE.md#manual-smoke-test-3-min).
 
-Vor einem Pull Request bitte
-[`CONTRIBUTING.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/CONTRIBUTING.md)
-lesen — vor allem, welche Änderungen hierher gehören und welche ins Monorepo. Architektur,
-Konventionen stehen in
-[`AGENTS.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/AGENTS.md), die Architektur in
-[`docs/internal/architecture.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/docs/internal/architecture.md), die bekannten Fallstricke je Bereich in
-[`.claude/rules/`](https://github.com/johannes-kaindl/neurovim-obsidian/tree/main/.claude/rules).
+Vor einem Pull Request bitte [`CONTRIBUTING.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/CONTRIBUTING.md) lesen — vor allem, welche Änderungen hierher gehören und welche ins Monorepo. Architektur, Konventionen stehen in [`AGENTS.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/AGENTS.md), die Architektur in [`docs/internal/architecture.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/docs/internal/architecture.md), die bekannten Fallstricke je Bereich in [`.claude/rules/`](https://github.com/johannes-kaindl/neurovim-obsidian/tree/main/.claude/rules).
 
 ## Release
 
-`npm run release <version>` folgt dem Dual-Push-Ablauf des Ökosystems (Forgejo als origin +
-GitHub-Spiegel; der Tag auf GitHub stößt den Community-Store-Release an). Das Release-Werkzeug
-selbst liegt zentral in `../tools/release/`, ein Release verlangt also, dass das Repo im
-`obsidian-plugins/`-Arbeitsbereich liegt; Bauen und Testen funktionieren auch in einem
-alleinstehenden Clone. Einmalige Voraussetzungen: ein Forgejo-Repo als `origin`, ein
-`github`-Remote (`git remote add github git@github.com:<owner>/<repo>.git`) und
-`~/.forgejo-token`.
+`npm run release <version>` folgt dem Dual-Push-Ablauf des Ökosystems (Forgejo als origin + GitHub-Spiegel; der Tag auf GitHub stößt den Community-Store-Release an). Das Release-Werkzeug selbst liegt zentral in `../tools/release/`, ein Release verlangt also, dass das Repo im `obsidian-plugins/`-Arbeitsbereich liegt; Bauen und Testen funktionieren auch in einem alleinstehenden Clone. Einmalige Voraussetzungen: ein Forgejo-Repo als `origin`, ein `github`-Remote (`git remote add github git@github.com:<owner>/<repo>.git`) und `~/.forgejo-token`.
 
 ## Sicherheit
 
-Das Plugin fasst keine Dateien außerhalb des konfigurierten Missionsordners an und stellt
-keine Netzwerkanfragen, solange kein CIPHER-Endpunkt konfiguriert ist. Was aufgezeichnet wird,
-was wohin gesendet wird und wie du eine Sicherheitslücke vertraulich meldest:
-[`SECURITY.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/SECURITY.md).
+Das Plugin fasst keine Dateien außerhalb des konfigurierten Missionsordners an und stellt keine Netzwerkanfragen, solange kein CIPHER-Endpunkt konfiguriert ist. Was aufgezeichnet wird, was wohin gesendet wird und wie du eine Sicherheitslücke vertraulich meldest: [`SECURITY.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/SECURITY.md).
 
 ## Lizenz
 
 - **Code:** [GNU AGPL-3.0-or-later](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE).
 - **Dokumentation & Texte:** [CC BY-SA 4.0](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE-DOCS).
-- **Missionen und Erzählung:** stammen aus dem [Monorepo](https://git.jkaindl.de/jkaindl/NeuroVIM)
-  unter CC BY-SA 4.0.
+- **Missionen und Erzählung:** stammen aus dem [Monorepo](https://git.jkaindl.de/jkaindl/NeuroVIM) unter CC BY-SA 4.0.
 
-Für Verwendungen, zu denen die AGPL nicht passt, gibt es eine kommerzielle Lizenz — siehe
-[`LICENSING.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSING.md).
+Für Verwendungen, zu denen die AGPL nicht passt, gibt es eine kommerzielle Lizenz — siehe [`LICENSING.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSING.md).

@@ -1,11 +1,8 @@
 # GUI-Smoke — NeuroVim
 
-Prüfpunkte, die gegen ein **laufendes** Obsidian gefahren werden, nicht gegen einen Mock.
-Was hier steht, kann die vitest-Suite strukturell nicht sehen: echtes Theme-CSS, Obsidians
-eigene `<button>`-Defaults, echte Panel-Breiten, echtes Markdown-Rendering.
+Prüfpunkte, die gegen ein **laufendes** Obsidian gefahren werden, nicht gegen einen Mock. Was hier steht, kann die vitest-Suite strukturell nicht sehen: echtes Theme-CSS, Obsidians eigene `<button>`-Defaults, echte Panel-Breiten, echtes Markdown-Rendering.
 
-> **Anlass:** Am 2026-08-15 fand ein Durchklick fünf Darstellungsfehler in THE ARCHIVE.
-> 208 grüne Unit-Tests sahen keinen davon — alle fünf saßen in der Naht zum Host.
+> **Anlass:** Am 2026-08-15 fand ein Durchklick fünf Darstellungsfehler in THE ARCHIVE. 208 grüne Unit-Tests sahen keinen davon — alle fünf saßen in der Naht zum Host.
 
 ## Ausführen
 
@@ -32,8 +29,7 @@ python3 ~/.claude/hooks/obsidian-cdp-lock.py release
 
 Vertrauensdialog, eingeschränkter Modus und Aktivierung erledigt der Treiber selbst (`bereiteInstanzVor`). Die Bilanz hat vier Zustände: grün, rot, übersprungen (nicht anwendbar, z. B. R4 außerhalb des Staging-Vaults) und **nichts gemessen** (Gegenstand nicht erreicht, z. B. R7 ohne geladenes Modell auf `:1234`); Rot und „nichts gemessen" setzen Exit 1, ein Abbruch Exit 2. Der Nenner ist die Soll-Liste im Treiber.
 
-`--reload` schaltet das Plugin im laufenden Obsidian aus und wieder ein, damit neu
-deployter Code übernommen wird — ein Obsidian-Neustart würde den Debug-Port schließen.
+`--reload` schaltet das Plugin im laufenden Obsidian aus und wieder ein, damit neu deployter Code übernommen wird — ein Obsidian-Neustart würde den Debug-Port schließen.
 
 ## Prüfpunkte
 
@@ -45,33 +41,21 @@ deployter Code übernommen wird — ein Obsidian-Neustart würde den Debug-Port 
 | R2-4 | ASCII-Rahmen brechen nicht um | Gerenderte Zeilenzahl ≤ Textzeilenzahl + 1; dazu: kein sichtbarer Kopier-Knopf |
 | R2-5 | Karten richten sich einheitlich aus | Abzeichen der offenen (`<button>`) und der gesperrten (`<div>`) Karte beginnen an derselben x-Position |
 
-**Nicht automatisiert** (bleibt Hand-Runde): „wirkt der Gruppenkopf klickbar?", Ästhetik,
-Lesefluss. Der Treiber misst, was mechanisch entscheidbar ist — nicht, was gefällt.
+**Nicht automatisiert** (bleibt Hand-Runde): „wirkt der Gruppenkopf klickbar?", Ästhetik, Lesefluss. Der Treiber misst, was mechanisch entscheidbar ist — nicht, was gefällt.
 
 ## Warum diese Messungen und nicht die naheliegenden
 
-Drei Prüfpunkte waren im ersten Entwurf **im Defektfall grün**. Die Gegenprobe hat sie
-entlarvt; die Korrekturen stehen als Kommentar im Treiber:
+Drei Prüfpunkte waren im ersten Entwurf **im Defektfall grün**. Die Gegenprobe hat sie entlarvt; die Korrekturen stehen als Kommentar im Treiber:
 
-- **R2-1** verschmälerte das Panel über `pane.style.width` — wirkungslos, das Blatt bekommt
-  seine Breite vom Split. Jetzt über `app.workspace.rightSplit.setSize()`.
-- **R2-3** maß die **Titelfarbe**. Die kommt aus `.nv-lore-title`, einer Regel, die es schon
-  vor dem Fix gab. Kaputt war der *Rahmen*, also wird jetzt der Hintergrund gegen den des
-  Hubs verglichen.
-- **R2-4** maß `white-space`. Der Wert stand auch im Defektfall auf `pre` — gebrochen hat es
-  am `code` darin. Jetzt wird der Bruch selbst gezählt (gerenderte gegen textliche Zeilen).
+- **R2-1** verschmälerte das Panel über `pane.style.width` — wirkungslos, das Blatt bekommt seine Breite vom Split. Jetzt über `app.workspace.rightSplit.setSize()`.
+- **R2-3** maß die **Titelfarbe**. Die kommt aus `.nv-lore-title`, einer Regel, die es schon vor dem Fix gab. Kaputt war der *Rahmen*, also wird jetzt der Hintergrund gegen den des Hubs verglichen.
+- **R2-4** maß `white-space`. Der Wert stand auch im Defektfall auf `pre` — gebrochen hat es am `code` darin. Jetzt wird der Bruch selbst gezählt (gerenderte gegen textliche Zeilen).
 
 Merksatz: **den Schaden messen, nicht die Regel, die ihn beheben soll.**
 
 ## Durchläufe
 
-⚠️ **Zahlen vor dem 2026-09-02 sind mit Vorbehalt zu lesen.** Bis dahin verbuchte `skipped()`
-einen übersprungenen Prüfpunkt als bestandenen (`passed: true`), und die Schlusszeile meldete
-`N/N grün` — ein Punkt, der nichts gemessen hat, war in der Zahl nicht von einem unterscheidbar,
-der gehalten hat. Wie viele der „8/8" vom 16.08. tatsächlich gemessen wurden, ist rückwirkend
-**nicht mehr feststellbar**. Seit `scripts/gui-smoke.ts` drei Zustände kennt, lautet die Bilanz
-`X grün · Y übersprungen · Z rot (von N)` und listet die Gründe; der Exit-Code bleibt bei Skips
-grün, weil ein Skip kein Fehlschlag ist — nur kein Erfolg.
+⚠️ **Zahlen vor dem 2026-09-02 sind mit Vorbehalt zu lesen.** Bis dahin verbuchte `skipped()` einen übersprungenen Prüfpunkt als bestandenen (`passed: true`), und die Schlusszeile meldete `N/N grün` — ein Punkt, der nichts gemessen hat, war in der Zahl nicht von einem unterscheidbar, der gehalten hat. Wie viele der „8/8" vom 16.08. tatsächlich gemessen wurden, ist rückwirkend **nicht mehr feststellbar**. Seit `scripts/gui-smoke.ts` drei Zustände kennt, lautet die Bilanz `X grün · Y übersprungen · Z rot (von N)` und listet die Gründe; der Exit-Code bleibt bei Skips grün, weil ein Skip kein Fehlschlag ist — nur kein Erfolg.
 
 | Datum | Obsidian | Ergebnis | Gegenprobe |
 |---|---|---|---|
@@ -80,40 +64,21 @@ grün, weil ein Skip kein Fehlschlag ist — nur kein Erfolg.
 | 2026-10-25 | 1.14.5 | **50 grün · 0 rot · 2 übersprungen · 0 nichts gemessen** (von 52; M-a bis M-h neu, R7/R7b übersprungen mit `--ohne-modell`; Baseline davor 42/0/2/0) | M-a bis M-h gegen die Quelle: (S1) der Effekt im Preact-Behälter mit wechselnder Abhängigkeit statt leerer Liste (baut bei jedem Anstrich neu) → nur M-h rot (1 von 1), der Vitest bleibt grün (er sieht die Preact-Ebene nicht); (S2) `disabled` weg → nur M-d rot; (S3) `setModel`-Aufruf weg → nur M-c rot; (S4b) die Denkstufe nicht im Stempel des Hosts → nur M-g rot; (S4) der `update()`-Effekt nach dem Anstrich weg → die Liste kommt nie an (M-a, M-b rot, der Rest „nichts gemessen“ durch den Abbruch) |
 | 2026-11-14 | 1.14.x | **54 grün · 0 rot · 2 übersprungen · 0 nichts gemessen** (von 56; M-i bis M-l neu auf obsidian-kit 0.89.0, R7/R7b übersprungen mit `--ohne-modell`; Zweitinstanz Port 9769, Stand nach `b3e4948`) | Mutation `endpoints: () => []` in `modelBarHost.ts`: M-i und M-j rot (52 grün · 2 rot), nach der Wiederherstellung 54/0. Mutation `subscribe` als Nichts: alles grün — M-k trennt das Abo der Zeile nicht vom 500-ms-Takt des Hubs (siehe unten). Der Lauf davor fand drei Mängel im Treiber selbst: M-i prüfte den Hinweis-Eintrag statt „ein gesperrter Hinweis in der Gruppe“, M-j maß ohne zweiten Hörer am Fake (das Abo des Plugins hängt sich erst bei einem Layout-Ereignis an), M-d/M-g/N1 erwarteten den alten Denk-Knopf bzw. ein Modell ohne bekannte Familie |
 
-Die Gegenprobe deckte außerdem **zwei Mängel im Treiber selbst** auf: `setViewState` in einer
-Poll-Schleife erzeugte pro Runde ein weiteres Hub-Blatt (16 verwaiste nach mehreren Läufen),
-und nach `enablePlugin` greift `getRightLeaf(false)` eine vom Workspace abgetrennte Hülle, die
-ohne Fehler ins Nichts rendert. Beides ist behoben; der Lauf räumt seine Blätter im `finally` ab.
+Die Gegenprobe deckte außerdem **zwei Mängel im Treiber selbst** auf: `setViewState` in einer Poll-Schleife erzeugte pro Runde ein weiteres Hub-Blatt (16 verwaiste nach mehreren Läufen), und nach `enablePlugin` greift `getRightLeaf(false)` eine vom Workspace abgetrennte Hülle, die ohne Fehler ins Nichts rendert. Beides ist behoben; der Lauf räumt seine Blätter im `finally` ab.
 
 ## Abweichungen zur Vorlage (`3d-codeblocks`)
 
 Material für die spätere Kit-Extraktion (Dach-`AGENTS.md`, Extraktions-Schwelle):
 
-- `scripts/lib/cdp.ts` **unverändert** übernommen (Herkunftsstempel in Zeile 1; *seit dem
-  Abend des 2026-08-16 nicht mehr im Repo, sondern importiert aus
-  `obsidian-plugins/tools/obsidian-cdp/cdp.ts` — Extraktion vollzogen*). Genutzt
-  werden `Cdp`, `attachTo`, `closeExtraLeaves`, `pollUntil` — die Notiz-Helfer (`openNote`,
-  `reopenNote`, `openExisting`) braucht vim-dojo nicht: geprüft wird eine **Sidebar-View**,
-  keine Notiz im Hauptbereich. Das ist der erste sichtbare Schnitt zwischen „Brücke" und
-  „Notiz-Werkzeug".
-- Eine verletzte Umgebungsbedingung (`Vorbedingung` aus `bilanz.ts`) bricht den Lauf mit Ansage
-  ab (Exit 2), statt rote Prüfpunkte am Plugin zu melden (LESSONS.md 2026-08-14, paperless-storage);
-  innerhalb einer Prüfgruppe macht sie deren offene Punkte zu „nichts gemessen".
-- Neu: **`--reload`**. In `3d-codeblocks` steht das Neuladen nur als Snippet in der Anleitung;
-  als Schalter im Treiber ist es bei jeder Gegenprobe einen Handgriff weniger.
+- `scripts/lib/cdp.ts` **unverändert** übernommen (Herkunftsstempel in Zeile 1; *seit dem Abend des 2026-08-16 nicht mehr im Repo, sondern importiert aus `obsidian-plugins/tools/obsidian-cdp/cdp.ts` — Extraktion vollzogen*). Genutzt werden `Cdp`, `attachTo`, `closeExtraLeaves`, `pollUntil` — die Notiz-Helfer (`openNote`, `reopenNote`, `openExisting`) braucht vim-dojo nicht: geprüft wird eine **Sidebar-View**, keine Notiz im Hauptbereich. Das ist der erste sichtbare Schnitt zwischen „Brücke" und „Notiz-Werkzeug".
+- Eine verletzte Umgebungsbedingung (`Vorbedingung` aus `bilanz.ts`) bricht den Lauf mit Ansage ab (Exit 2), statt rote Prüfpunkte am Plugin zu melden (LESSONS.md 2026-08-14, paperless-storage); innerhalb einer Prüfgruppe macht sie deren offene Punkte zu „nichts gemessen".
+- Neu: **`--reload`**. In `3d-codeblocks` steht das Neuladen nur als Snippet in der Anleitung; als Schalter im Treiber ist es bei jeder Gegenprobe einen Handgriff weniger.
 
 ## R3 — CIPHER-Uplink
 
-Seit Slice A (2026-08-18) kommen Prompt-Bau, Chat-Session und Turn-Choreografie aus
-`@neurovim/core`. Hier unten bleibt die **Verdrahtung** (`uplink()` baut den
-`CorePortAdapter` aus den Settings) — und die hat in `main.ts` keine Test-Naht: Wäre sie
-falsch, blieben alle Kern- und Adapter-Tests grün, weil die ihre Settings vom Test
-bekommen statt vom Plugin.
+Seit Slice A (2026-08-18) kommen Prompt-Bau, Chat-Session und Turn-Choreografie aus `@neurovim/core`. Hier unten bleibt die **Verdrahtung** (`uplink()` baut den `CorePortAdapter` aus den Settings) — und die hat in `main.ts` keine Test-Naht: Wäre sie falsch, blieben alle Kern- und Adapter-Tests grün, weil die ihre Settings vom Test bekommen statt vom Plugin.
 
-Der Treiber **stubbt den Transport**, statt ein Modell zu befragen: geprüft wird die
-Verdrahtung, nicht die Antwortqualität (dafür `scripts/debrief-lab.mjs`). Damit läuft der
-Abschnitt auch ohne erreichbaren LLM-Endpunkt. Gepatcht wird nur im Speicher — `data.json`
-bleibt unberührt, der Stub wird im `finally` zurückgebaut.
+Der Treiber **stubbt den Transport**, statt ein Modell zu befragen: geprüft wird die Verdrahtung, nicht die Antwortqualität (dafür `scripts/debrief-lab.mjs`). Damit läuft der Abschnitt auch ohne erreichbaren LLM-Endpunkt. Gepatcht wird nur im Speicher — `data.json` bleibt unberührt, der Stub wird im `finally` zurückgebaut.
 
 | Prüfpunkt | Was er misst |
 |---|---|
@@ -122,32 +87,20 @@ bleibt unberührt, der Stub wird im `finally` zurückgebaut.
 | R3-2 RST leert den Kanal | Der enteignete Turn schreibt nicht mehr in den geleerten Verlauf |
 | R3-3 ein voller Turn landet als Antwort | Genau zwei Zeilen: `user`, `assistant` |
 
-**R3-1 ist der eigentliche Punkt.** CUT und RST sehen im Code fast gleich aus, sind aber
-zwei Operationen: CUT lässt dem gekillten Turn die Identität (er räumt auf und zeigt sein
-Teilergebnis), RST enteignet ihn. Wer beides zu einer Methode zusammenzieht, strandet
-`busy` auf `true` und verwirft den Teiltext — beim Umzug in den Kern ist genau das
-passiert und nur an einem klemmenden Test aufgefallen.
+**R3-1 ist der eigentliche Punkt.** CUT und RST sehen im Code fast gleich aus, sind aber zwei Operationen: CUT lässt dem gekillten Turn die Identität (er räumt auf und zeigt sein Teilergebnis), RST enteignet ihn. Wer beides zu einer Methode zusammenzieht, strandet `busy` auf `true` und verwirft den Teiltext — beim Umzug in den Kern ist genau das passiert und nur an einem klemmenden Test aufgefallen.
 
 ## R4 — Wertungs-Anzeige (ParTier), nur im Staging-Vault
 
-Die Tier-Anzeige aus `073f4db` ist durch Unit-Tests gedeckt, aber keiner sieht, wie sie
-**sitzt**. Zwei Risiken waren nur am Code belegt: die Missionszeile ist ein Grid mit drei
-Spalten und der Chip hängt in der dritten Zelle — ob er dort bleibt, entscheidet das
-Rendering; und das Badge im Result-Modal erscheint nur nach einem Lauf mit Tastenanschlägen
-(0 Anschläge → UNVERIFIED → kein Urteil), also nur nach einem echten Durchlauf.
+Die Tier-Anzeige aus `073f4db` ist durch Unit-Tests gedeckt, aber keiner sieht, wie sie **sitzt**. Zwei Risiken waren nur am Code belegt: die Missionszeile ist ein Grid mit drei Spalten und der Chip hängt in der dritten Zelle — ob er dort bleibt, entscheidet das Rendering; und das Badge im Result-Modal erscheint nur nach einem Lauf mit Tastenanschlägen (0 Anschläge → UNVERIFIED → kein Urteil), also nur nach einem echten Durchlauf.
 
-Der Abschnitt braucht einen Spielstand mit gespielter Par-Mission. Im Arbeits-Vault gibt es
-den nicht, und dessen `data.json` ist der echte Spielstand — daran wird nichts präpariert.
-Deshalb läuft R4 **nur im Staging-Vault** und wird sonst als übersprungen geführt:
+Der Abschnitt braucht einen Spielstand mit gespielter Par-Mission. Im Arbeits-Vault gibt es den nicht, und dessen `data.json` ist der echte Spielstand — daran wird nichts präpariert. Deshalb läuft R4 **nur im Staging-Vault** und wird sonst als übersprungen geführt:
 
 ```bash
 npm run build && npm run smoke:gui -- --setup    # Vault aus docs/images/fixture + Seed
 npm run smoke:gui -- --vault neurovim-obsidian --reload
 ```
 
-`--setup` baut `$STAGING_VAULTS_DIR/neurovim-obsidian` per `buildVault`, schreibt danach
-`scripts/smoke-fixture/plugin-data.json` als Spielstand (KATA-12 mit Bestwert 20 bei Par 22 → Gold)
-und öffnet den Vault über den Pfad-URI als weiteres Fenster der laufenden Instanz.
+`--setup` baut `$STAGING_VAULTS_DIR/neurovim-obsidian` per `buildVault`, schreibt danach `scripts/smoke-fixture/plugin-data.json` als Spielstand (KATA-12 mit Bestwert 20 bei Par 22 → Gold) und öffnet den Vault über den Pfad-URI als weiteres Fenster der laufenden Instanz.
 
 | Prüfpunkt | Was er misst |
 |---|---|
@@ -202,55 +155,29 @@ R7 (echter Endpunkt) bleibt `--ohne-modell`. Ein Debrief läuft über denselben 
 
 ### Gotcha — eine Gegenprobe im Speicher überlebt den Lauf
 
-Die R4-Gegenproben mutieren das laufende Plugin (`p.missions`, `p.data.missions`), nicht
-die Dateien. Wer die Sabotage im Treiber zurückbaut und **ohne `--reload`** neu fährt, misst
-weiter den mutierten Zustand — gemessen 2026-09-03: der „saubere" Lauf nach der Gegenprobe
-meldete dieselben drei roten Punkte, weil KATA-12 im Speicher noch ohne Par und M-01 noch
-mit Par 40 stand. **Nach jeder Gegenprobe mit In-Memory-Mutation ist `--reload` Pflicht.**
+Die R4-Gegenproben mutieren das laufende Plugin (`p.missions`, `p.data.missions`), nicht die Dateien. Wer die Sabotage im Treiber zurückbaut und **ohne `--reload`** neu fährt, misst weiter den mutierten Zustand — gemessen 2026-09-03: der „saubere" Lauf nach der Gegenprobe meldete dieselben drei roten Punkte, weil KATA-12 im Speicher noch ohne Par und M-01 noch mit Par 40 stand. **Nach jeder Gegenprobe mit In-Memory-Mutation ist `--reload` Pflicht.**
 
-Zweite Lehre aus derselben Runde: die erste R4-3-Gegenprobe blieb **grün**, obwohl das Par
-entfernt war — der Prüfpunkt fand ein Result-Modal aus dem vorigen Lauf (drei standen noch,
-zwei mit Badge). Das Result-Modal hat keinen Obsidian-Schließknopf, sein Ausgang ist
-`.nv-btn-nexus`; der Treiber schließt jetzt vor dem Lauf alle Result-Modale über diesen Knopf
-und bricht ab, wenn eines stehen bleibt. Ein Prüfpunkt, der „ein Modal mit Badge" sucht, muss
-vorher wissen, dass keines da ist.
+Zweite Lehre aus derselben Runde: die erste R4-3-Gegenprobe blieb **grün**, obwohl das Par entfernt war — der Prüfpunkt fand ein Result-Modal aus dem vorigen Lauf (drei standen noch, zwei mit Badge). Das Result-Modal hat keinen Obsidian-Schließknopf, sein Ausgang ist `.nv-btn-nexus`; der Treiber schließt jetzt vor dem Lauf alle Result-Modale über diesen Knopf und bricht ab, wenn eines stehen bleibt. Ein Prüfpunkt, der „ein Modal mit Badge" sucht, muss vorher wissen, dass keines da ist.
 
 ### Gotcha — der Renderer drosselt Timer auf 1 Hz, auch mit Fokus
 
-Der Stub des ersten Entwurfs hielt den Stream mit einer Schleife aus 40 × `setTimeout(100)`
-offen. Gemessen 2026-09-03 im ersten Live-Lauf des Abschnitts: **7 Ticks in 6 s** statt 60,
-mit und ohne `osascript activate` — Obsidians Renderer fährt `setTimeout` in diesem Fenster
-mit einer Sekunde Mindestabstand. Aus 4 s wurden 40 s, R3-3 lief nach 10 s rot, und die
-Antwort `Use dw.` landete Minuten später korrekt im Kanal. **Ein Treiber-Befund, kein
-Plugin-Befund** — und ohne die Sondierung wäre er als einer gelesen worden.
+Der Stub des ersten Entwurfs hielt den Stream mit einer Schleife aus 40 × `setTimeout(100)` offen. Gemessen 2026-09-03 im ersten Live-Lauf des Abschnitts: **7 Ticks in 6 s** statt 60, mit und ohne `osascript activate` — Obsidians Renderer fährt `setTimeout` in diesem Fenster mit einer Sekunde Mindestabstand. Aus 4 s wurden 40 s, R3-3 lief nach 10 s rot, und die Antwort `Use dw.` landete Minuten später korrekt im Kanal. **Ein Treiber-Befund, kein Plugin-Befund** — und ohne die Sondierung wäre er als einer gelesen worden.
 
-Der Stub hält den Stream seither ohne Timer: er bleibt in einem Promise stehen, bis der
-Treiber ihn über `window.__nvSmokeRelease()` freigibt (R3-3) oder das `AbortSignal` feuert
-(R3-1). Was in der Oberfläche passiert, bestimmt so allein der Prüfpunkt, nicht die Uhr des
-Renderers. Merksatz für jeden weiteren Stub: **ein Stub, der auf Zeit wartet, misst die
-Timer-Rate des Hosts mit.**
+Der Stub hält den Stream seither ohne Timer: er bleibt in einem Promise stehen, bis der Treiber ihn über `window.__nvSmokeRelease()` freigibt (R3-3) oder das `AbortSignal` feuert (R3-1). Was in der Oberfläche passiert, bestimmt so allein der Prüfpunkt, nicht die Uhr des Renderers. Merksatz für jeden weiteren Stub: **ein Stub, der auf Zeit wartet, misst die Timer-Rate des Hosts mit.**
 
 ### Gotcha — die gemeldete Plugin-Version nach `--reload`
 
-`disablePlugin`/`enablePlugin` lädt `main.js` neu, liest `manifest.json` aber **nicht**:
-`app.plugins.manifests[id].version` bleibt bis zum nächsten Obsidian-Neustart auf dem
-Stand vom App-Start. Gemessen 2026-08-19 (deployt 0.8.0, gemeldet 0.7.5).
+`disablePlugin`/`enablePlugin` lädt `main.js` neu, liest `manifest.json` aber **nicht**: `app.plugins.manifests[id].version` bleibt bis zum nächsten Obsidian-Neustart auf dem Stand vom App-Start. Gemessen 2026-08-19 (deployt 0.8.0, gemeldet 0.7.5).
 
-Die Nummer taugt deshalb **nicht** als Beleg dafür, welcher Code läuft. Der Treiber
-vergleicht sie seit dem mit der `manifest.json` im Repo und meldet den Unterschied als
-Hinweis statt als Befund. Wer die Manifest-Version tatsächlich prüfen will (etwa nach
-einem `minAppVersion`-Wechsel), braucht einen echten Neustart.
+Die Nummer taugt deshalb **nicht** als Beleg dafür, welcher Code läuft. Der Treiber vergleicht sie seit dem mit der `manifest.json` im Repo und meldet den Unterschied als Hinweis statt als Befund. Wer die Manifest-Version tatsächlich prüfen will (etwa nach einem `minAppVersion`-Wechsel), braucht einen echten Neustart.
 
 ## Manual smoke test (3 min)
 
 A hand check in Obsidian, for when the GUI driver is not at hand.
 
-1. Symlink/copy this repo's `manifest.json`, `main.js`, `styles.css` into a test vault's
-   `.obsidian/plugins/neurovim/`, enable the plugin.
+1. Symlink/copy this repo's `manifest.json`, `main.js`, `styles.css` into a test vault's `.obsidian/plugins/neurovim/`, enable the plugin.
 2. Click the terminal ribbon icon → the NeuroVim pane opens showing NEXUS with a mission list.
-3. Click **M-01** → a note `NeuroVim/M-01-The-Three-Modes.md` opens; the pane switches to
-   Mission-Control with a running timer.
+3. Click **M-01** → a note `NeuroVim/M-01-The-Three-Modes.md` opens; the pane switches to Mission-Control with a running timer.
 4. Enable Vim mode (Settings → Editor → Vim key bindings) → edit the note to match the target.
-5. Click **Submit** → on a mismatch you get "N lines differ"; when correct you get
-   "+XP" and the pane returns to NEXUS with XP increased and M-01 marked ✓.
+5. Click **Submit** → on a mismatch you get "N lines differ"; when correct you get "+XP" and the pane returns to NEXUS with XP increased and M-01 marked ✓.
 6. Delete the `NeuroVim/` folder → click M-01 again → note is re-created, no data lost.
