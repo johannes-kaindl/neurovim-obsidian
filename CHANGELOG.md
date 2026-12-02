@@ -13,6 +13,7 @@ NeuroVim now needs Obsidian 1.15.1.
 
 ### Fixed
 
+- The dropdowns of the CIPHER model row show their arrow again in the CRT color scheme; on a phone the narrow thinking dropdown was a blank circle.
 - Mission notes: when a mission note is written for the first time, the path is reserved in the kit's shared table (obsidian-kit `path-reservation`); a second write at the same moment, or another plugin creating a note there, now waits and updates the note instead of overwriting it silently.
 
 ### Changed

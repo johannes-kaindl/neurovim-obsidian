@@ -433,7 +433,7 @@
    pane. Remap the variable for the whole row, so whatever muted text the kit adds there stays readable. */
 .nv-crt .nv-uplink-model { --text-muted: var(--nv-text-dim); }
 .nv-crt .nv-uplink .okit-model-bar-label { color: var(--nv-text-dim); }
-.nv-crt .nv-uplink .okit-model-bar select { background: var(--nv-panel); border: 1px solid var(--nv-border-soft); color: var(--nv-text); font-family: inherit; }
+.nv-crt .nv-uplink .okit-model-bar select { background-color: var(--nv-panel); border: 1px solid var(--nv-border-soft); color: var(--nv-text); font-family: inherit; }   /* background-color only: the shorthand would wipe Obsidian's dropdown arrow */
 .nv-crt .nv-uplink .okit-model-bar .clickable-icon { color: var(--nv-accent-dim); }
 .nv-crt .nv-uplink .okit-model-bar .okit-thinking-toggle { color: var(--nv-accent); }
 .nv-crt .nv-uplink .okit-model-bar .okit-thinking-toggle.is-off { color: var(--nv-text-dim); }
