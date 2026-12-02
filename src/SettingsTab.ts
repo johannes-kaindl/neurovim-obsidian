@@ -1,28 +1,27 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import type { SettingDefinitionGroup, SettingDefinitionItem } from 'obsidian';
 import type NeuroVimPlugin from './main';
-import { githubHelpUrls, helpSettingDefinition, HELP_SETTING_TEXTS_DE, HELP_SETTING_TEXTS_EN } from './vendor/kit-obsidian/help-setting';
+import { helpSettingDefinitionFor } from './vendor/kit-obsidian/help-setting';
 import { getLang, t } from './i18n';
 import { statusBarSettingDefinition } from './vendor/kit-obsidian/status-bar-item';
-import { installTabRefreshOnOpen, renderSettingDefinitions, settingBodyHost } from './vendor/kit-obsidian/settings_walker';
+import { installUpdateOnShow, settingBodyHost } from './vendor/kit-obsidian/settings_walker';
 
 export class NeuroVimSettingTab extends PluginSettingTab {
-  // The kit walker bundles every render-hatch cleanup from one renderSettingDefinitions()
-  // call into a single function — run it before the next rebuild and on hide().
-  private cleanupPrevious: () => void = () => {};
+  private readonly uninstallRefresh: () => void;
 
   constructor(app: App, private readonly plugin: NeuroVimPlugin) {
     super(app, plugin);
-    // "Last request" and the deviation list live in the plugin session, not in the tab — reopen
-    // must redraw them, or the section shows the state from when the tab was last built.
-    // Installed once for the tab's lifetime and NOT undone in hide(): Obsidian keeps one tab
-    // instance per plugin and reopens that same instance, so an uninstall on close would leave
-    // every later open without the refresh.
-    installTabRefreshOnOpen(this, () => this.renderImperative());
+    // "Last request" and the deviation list live in the plugin session, the status bar value outside the tab — reopen
+    // must re-read the definitions. Installed once for the tab's lifetime and NOT undone in hide(): Obsidian keeps one tab
+    // instance per plugin and reopens that same instance, so an uninstall on close would leave every later open without it.
+    this.uninstallRefresh = installUpdateOnShow(this);
   }
 
-  // ── Declarative settings API (Obsidian 1.13) ────────────────────────────
-  // One truth for both render paths: getSettingDefinitions() returns the structure; simple
+  /** Releases the hook on plugin unload. */
+  dispose(): void { this.uninstallRefresh(); }
+
+  // ── Declarative settings API ────────────────────────────────────────────
+  // The host draws from getSettingDefinitions() (floor 1.15.1, no display()): simple
   // rows are `control` defs read/written via get/setControlValue (with coercion), the
   // stateful CIPHER rows are `render` hatches that keep the original imperative logic.
 
@@ -56,7 +55,7 @@ export class NeuroVimSettingTab extends PluginSettingTab {
   getSettingDefinitions(): SettingDefinitionItem[] {
     // UI-STANDARD §8 help row: first item, before every heading. The row's texts are the kit's, in the UI language.
     return [
-      helpSettingDefinition({ ...githubHelpUrls('neurovim-obsidian'), texts: getLang() === 'de' ? HELP_SETTING_TEXTS_DE : HELP_SETTING_TEXTS_EN }),
+      helpSettingDefinitionFor({ repo: 'neurovim-obsidian', lang: getLang() }),
       this.missionsGroup(), this.appearanceGroup(), this.cipherGroup(),
     ];
   }
@@ -116,21 +115,6 @@ export class NeuroVimSettingTab extends PluginSettingTab {
     ] };
   }
 
-  // ── Imperative fallback (Obsidian < 1.13) ───────────────────────────────
-  // On 1.13+ the host calls getSettingDefinitions() and display() is never called; on
-  // ≤1.12 getSettingDefinitions is not a render path, so the host calls display() instead.
-  // renderImperative() reads the SAME structure and draws it with the kit's walker (classic
-  // Setting API) — one truth, no second definition tree, no second copy of the walker.
-  display(): void { this.renderImperative(); }
-
-  private renderImperative(): void {
-    // Run last pass's cleanups before tearing the rows down (mirrors the 1.13 framework
-    // contract) — a hatch that returned a cleanup must have it invoked before its DOM goes.
-    this.cleanupPrevious();
-    this.containerEl.empty();
-    this.cleanupPrevious = renderSettingDefinitions(this.containerEl, this.getSettingDefinitions(), this, this.app);
-  }
-
   // ── CIPHER render hatches (stateful rows) ────────────────────────────────
 
   private renderCipherIntro = (setting: Setting): void => {
@@ -151,7 +135,6 @@ export class NeuroVimSettingTab extends PluginSettingTab {
     // Drops the connection's model lists: they hold promises and outlive every tab rebuild,
     // so an endpoint that failed one probe would stay "unreachable" for the rest of the session.
     this.plugin.llm.hideSettings();
-    this.cleanupPrevious();
     super.hide();
   }
 }

@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+NeuroVim now needs Obsidian 1.15.1.
+
+### Changed
+
+- **Obsidian 1.15.1 or newer is required** (`minAppVersion` 1.11.4 → 1.15.1); older versions keep the last compatible release.
+- Kit pins move to obsidian-kit 0.116.0 and code-kit 0.97.0; the settings tab is drawn from its definitions only (no `display()`), and returning to a mission or opening the side panel goes through the kit.
+
 ### Fixed
 
 - Mission notes: when a mission note is written for the first time, the path is reserved in the kit's shared table (obsidian-kit `path-reservation`); a second write at the same moment, or another plugin creating a note there, now waits and updates the note instead of overwriting it silently.

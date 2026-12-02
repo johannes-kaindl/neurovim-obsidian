@@ -1,3 +1,4 @@
+import { openNote as openInLeaf } from './vendor/kit-obsidian/open-note';
 import { App, normalizePath } from 'obsidian';
 import type { MissionApp } from './MissionSession';
 import { t } from './i18n';
@@ -41,7 +42,9 @@ export class ObsidianMissionApp implements MissionApp {
 
   async openNote(path: string): Promise<void> {
     const f = this.app.vault.getFileByPath(normalizePath(path));
-    if (f) await this.app.workspace.getLeaf(false).openFile(f);
+    if (!f) return;
+    const opened = await openInLeaf(this.app, f);
+    if (!opened.ok && opened.reason === 'failed') throw new Error(opened.message);
   }
 
   async noteExists(path: string): Promise<boolean> {

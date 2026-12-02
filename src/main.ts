@@ -1,3 +1,5 @@
+import { openNote } from './vendor/kit-obsidian/open-note';
+import { openSidebarView } from './vendor/kit-obsidian/sidebar-view';
 import { Plugin, Notice, MarkdownView } from 'obsidian';
 import type { EditorView } from '@codemirror/view';
 import { loadPluginData } from './storage/loadPluginData';
@@ -203,7 +205,9 @@ export default class NeuroVimPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on('window-open', (_win, win) => this.countKeystrokesIn(win.document)));
     this.registerEvent(this.app.workspace.on('active-leaf-change', () => this.countKeystrokesIn(activeDocument)));
 
-    this.addSettingTab(new NeuroVimSettingTab(this.app, this));
+    const settingTab = new NeuroVimSettingTab(this.app, this);
+    this.addSettingTab(settingTab);
+    this.register(() => { settingTab.dispose(); });
     // Not before the layout is ready: the target document is the main window's (rootSplit.doc), and
     // a restored pop-out may be the ACTIVE document while loading.
     this.app.workspace.onLayoutReady(() => {
@@ -320,11 +324,7 @@ export default class NeuroVimPlugin extends Plugin {
     if (!path) return;
     const file = this.app.vault.getFileByPath(path);
     if (!file) return;
-    const open = this.app.workspace.getLeavesOfType('markdown').find(
-      (leaf) => leaf.view instanceof MarkdownView && leaf.view.file?.path === path,
-    );
-    if (open) await this.app.workspace.revealLeaf(open);
-    else await this.app.workspace.getLeaf('tab').openFile(file);
+    await openNote(this.app, file, { where: 'tab', reuse: true });
     this.syncPresence();
   }
 
@@ -537,14 +537,7 @@ export default class NeuroVimPlugin extends Plugin {
   }
 
   private async activateView(): Promise<void> {
-    const { workspace } = this.app;
-    const existing = workspace.getLeavesOfType(VIEW_TYPE_NEUROVIM);
-    if (existing.length) { await workspace.revealLeaf(existing[0]); this.repaint(); return; }
-    const leaf = workspace.getRightLeaf(false);
-    if (!leaf) return;
-    await leaf.setViewState({ type: VIEW_TYPE_NEUROVIM, active: true });
-    await workspace.revealLeaf(leaf);
-    this.repaint();
+    if (await openSidebarView(this.app.workspace, VIEW_TYPE_NEUROVIM)) this.repaint();
   }
 
   private repaint(): void {

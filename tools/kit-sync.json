@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.115.0"
+      "ref": "0.116.0"
     },
     "code-kit": {
-      "ref": "0.96.0"
+      "ref": "0.97.0"
     }
   },
   "targets": [
@@ -36,10 +36,7 @@
         "model-context",
         "model-list-cache",
         "reasoning",
-        {
-          "name": "redact",
-          "ref": "0.87.0"
-        },
+        "redact",
         "sampling-profiles",
         "secrets",
         "slug",
@@ -47,7 +44,9 @@
         "think-splitter",
         "timeout",
         "ensure-dir",
-        "fold-case"
+        "fold-case",
+        "regexp-escape",
+        "is-record"
       ]
     },
     {
@@ -65,7 +64,8 @@
       "modules": [
         "endpoint-secret-hook",
         "endpoint-source",
-        "override-guard"
+        "override-guard",
+        "link-target"
       ],
       "rewrite": [
         [
@@ -117,7 +117,10 @@
         "path-reservation",
         "vault-folder",
         "plugin-language",
-        "plugin-settings"
+        "plugin-settings",
+        "open-note",
+        "resolve-link",
+        "sidebar-view"
       ],
       "rewrite": [
         [
