@@ -429,6 +429,9 @@
    pane (same trap as .nv-uplink-input above). In the CRT scheme the row takes the pane's colors; in `native` the Obsidian
    variables already fit. Selectors are stronger than the kit's, so the pasted constants stay untouched. */
 .nv-uplink-model { margin-top: 0.6em; }
+/* The hint line under the model row (a warning's reason as text) takes its color from --text-muted: under a light theme that is dark grey on the fixed-dark
+   pane. Remap the variable for the whole row, so whatever muted text the kit adds there stays readable. */
+.nv-crt .nv-uplink-model { --text-muted: var(--nv-text-dim); }
 .nv-crt .nv-uplink .okit-model-bar-label { color: var(--nv-text-dim); }
 .nv-crt .nv-uplink .okit-model-bar select { background: var(--nv-panel); border: 1px solid var(--nv-border-soft); color: var(--nv-text); font-family: inherit; }
 .nv-crt .nv-uplink .okit-model-bar .clickable-icon { color: var(--nv-accent-dim); }
