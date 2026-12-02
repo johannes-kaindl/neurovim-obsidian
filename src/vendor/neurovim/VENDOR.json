@@ -1,6 +1,6 @@
 {
   "source": "neurovim-standalone",
-  "sha": "aa9bc11f7672738b508599d06e3f32c44fc0f98c",
+  "sha": "0bb4ed662ae665624899ae372f9f90376df1b27e",
   "version": "0.2.8",
   "vendored": "@neurovim/core (packages/core/src), @neurovim/content (frontmatter.ts, index.ts + generated)",
   "note": "Verbatim snapshot. Never hand-edit. Re-pin via `npm run vendor`.",
