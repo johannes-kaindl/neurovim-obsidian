@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.20.0] — 2026-12-02
+
 NeuroVim now needs Obsidian 1.15.1.
 
 ### Changed
