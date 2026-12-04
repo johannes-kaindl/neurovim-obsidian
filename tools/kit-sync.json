@@ -46,7 +46,8 @@
         "ensure-dir",
         "fold-case",
         "regexp-escape",
-        "is-record"
+        "is-record",
+        { "name": "cli-contract", "ref": "0.103.0" }
       ]
     },
     {
@@ -120,7 +121,8 @@
         "plugin-settings",
         "open-note",
         "resolve-link",
-        "sidebar-view"
+        "sidebar-view",
+        { "name": "cli-actions", "ref": "0.121.0" }
       ],
       "rewrite": [
         [
@@ -143,7 +145,7 @@
       "from": "src/testing",
       "modules": [
         "kit-css",
-        "obsidian-mock"
+        { "name": "obsidian-mock", "ref": "0.121.0" }
       ]
     }
   ]

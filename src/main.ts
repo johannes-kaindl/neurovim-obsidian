@@ -40,6 +40,8 @@ import {
 import { ENTRIES } from '@neurovim/content';
 import { realClock } from './vendor/kit-obsidian/clock';
 import { createStatusBarItem, type StatusBarItemHandle } from './vendor/kit-obsidian/status-bar-item';
+import { registerCliActions } from './vendor/kit-obsidian/cli-actions';
+import { cliState, neurovimCliActions, type NeuroVimCliDeps } from './obsidian/cli';
 import type { HubTab } from './hubTabs';
 import type { PluginData, MissionSummary } from '@neurovim/core';
 
@@ -192,6 +194,17 @@ export default class NeuroVimPlugin extends Plugin {
     this.addCommand({ id: 'open', name: t('cmd.open'), callback: () => void this.activateView() });
     this.addCommand({ id: 'submit', name: t('cmd.submit'), callback: () => void this.handleSubmit() });
     this.addCommand({ id: 'reset', name: t('cmd.reset'), callback: () => void this.handleReset() });
+
+    // The commands at the Obsidian CLI (`neurovim:status` and the reading actions of `obsidian/cli.ts`); nothing on an app without the API.
+    const cli: NeuroVimCliDeps = {
+      content: this.content,
+      session: this.session,
+      missions: () => this.missions,
+      data: () => this.data,
+      settings: () => this.settings,
+      llmConfigured: () => this.llmConfigured(),
+    };
+    registerCliActions(this, neurovimCliActions(cli), { state: () => cliState(cli) });
 
     // Count keystrokes in the capture phase so Vim normal-mode commands and navigation
     // (h/j/k/l, motions, operators) are seen before CodeMirror/Vim consumes them — a bubble

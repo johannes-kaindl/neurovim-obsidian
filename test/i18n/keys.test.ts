@@ -112,7 +112,10 @@ describe('keys used in the code', () => {
   });
 
   it('no text sink in the plugin code carries a literal', () => {
-    const hits = files.flatMap((f) => literalSinks(readFileSync(f, 'utf8')).map((h) => `${relative(SRC, f)}: ${h}`));
+    // `name:` in the CLI binding is the id of a command or a parameter, and the CLI answers in English by contract.
+    const cliName = /^obsidian\/cli\.ts: name:/;
+    const hits = files.flatMap((f) => literalSinks(readFileSync(f, 'utf8')).map((h) => `${relative(SRC, f)}: ${h}`))
+      .filter((h) => !cliName.test(h));
     expect(hits).toEqual([]);
   });
 });

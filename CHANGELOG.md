@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Added
+
+- **Commands at Obsidian's command line** (Obsidian 1.12.2 or newer): `neurovim:status`, `neurovim:missions`, `neurovim:guide`, `neurovim:archive` and `neurovim:lore`. All of them only read. There is no command for the hint, for submitting or for the CIPHER uplink, and a locked artifact is refused.
+
+### Changed
+
+- The command-line binding comes from obsidian-kit 0.121.0 (`cli-actions`) and code-kit 0.103.0 (`cli-contract`); the mission list of the hub and the command line read the same rows.
+
 ## [0.20.0] — 2026-12-02
 
 NeuroVim now needs Obsidian 1.15.1.
