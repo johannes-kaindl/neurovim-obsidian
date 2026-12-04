@@ -105,7 +105,7 @@ function searchGuide(call: CliCall): CliOutcome {
   const shown = entries.slice(0, limit);
   const asked = query.trim() ? ` matching "${cliStateText(query.trim())}"` : '';
   return {
-    summary: `${entries.length} entries of the Vim guide${asked}${shownOf(shown.length, entries.length)}.`,
+    summary: `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} of the Vim guide${asked}${shownOf(shown.length, entries.length)}.`,
     details: shown.map((e) => `${e.key}  ${e.description} [${e.category} / ${e.group}]`),
     effect: 'none',
     data: { query: query.trim(), total: entries.length, entries: shown },

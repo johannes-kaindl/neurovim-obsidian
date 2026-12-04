@@ -121,6 +121,8 @@ describe('neurovim at the Obsidian CLI', () => {
     const found = (await call(plugin, 'guide', { query: 'insert after cursor' })).answer;
     expect(found.data.total).toBeGreaterThan(0);
     expect(found.data.entries.every((e: { description: string }) => e.description.toLowerCase().includes('insert after cursor'))).toBe(true);
+    const one: string = await runCli(plugin as never, 'neurovim:guide', { query: 'insert after cursor' });
+    expect(one.split('\n')[0]).toBe('1 entry of the Vim guide matching "insert after cursor".');
     const none = (await call(plugin, 'guide', { query: 'zzzz-nothing' })).answer;
     expect(none).toMatchObject({ ok: true, data: { total: 0, entries: [] } });
     expect(writes()).toBe(0);
