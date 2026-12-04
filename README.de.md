@@ -62,6 +62,27 @@ Eine Mission läuft so ab:
 
 Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Hub öffnen**, **NeuroVim: Mission abgeben**, **NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
 
+## Kommandozeile
+
+Das Plugin bringt Befehle für das Command Line Interface von Obsidian mit (in den allgemeinen Einstellungen von Obsidian einzuschalten). Die Befehle brauchen Obsidian 1.12.2 oder neuer (das Plugin verlangt ohnehin 1.15.1), laufen gegen die laufende Desktop-App und antworten auf Englisch. In einem Vault, der nicht der Standard-Vault ist, erreicht sie nur `vault=<name>` **an erster Stelle**; ohne antwortet das CLI `Error: Command … not found`. Der Exit-Code des CLI ist auch bei Fehlern 0 und stderr bleibt leer, deshalb `ok` in der Antwort mit `format=json` lesen; `obsidian-shell run` macht daraus Exit 20.
+
+| Befehl | Parameter | Wirkung |
+|---|---|---|
+| `neurovim:status` | | Befehle und Stand: Mission, Stufe, XP, Serie, Zahl der Missionen, CIPHER eingerichtet, Aufzeichnung und Auto-Vim |
+| `neurovim:missions` | `arc=I` oder `arc=II`, `limit=` (Vorgabe 100) | Missionen mit Stand, XP und Bestwerten |
+| `neurovim:guide` | `query=`, `limit=` (Vorgabe 50) | Durchsucht den Vim-Leitfaden |
+| `neurovim:archive` | `limit=` (Vorgabe 100) | Artefakte und welche davon gesperrt sind; gesperrte ohne Zusammenfassung |
+| `neurovim:lore` | `id=` (Pflicht) | Text eines freigeschalteten Artefakts |
+
+Jeder Befehl nimmt `format=json`. Alle lesen nur; keiner startet, setzt zurück oder gibt eine Mission ab, keiner gibt einen Hinweis oder nennt die Zahl passender Zeilen, und keiner spricht mit einem Endpunkt.
+
+```text
+$ obsidian vault=<vault> neurovim:missions limit=2
+54 missions: 12 unlocked, 1 completed; showing 2 (raise it with limit=).
+M-01  completed  The Three Modes (gold)
+M-02  unlocked  Basic Navigation — hjkl
+```
+
 ## Konfiguration
 
 Einstellungen → NeuroVim, gegliedert in **Missions**, **Appearance** und **CIPHER uplink**; jede Gruppe merkt sich, ob du sie offen oder geschlossen gelassen hast.

@@ -62,6 +62,34 @@ A mission runs like this:
 
 Commands available in the palette: **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
 
+## Command line
+
+The plugin adds commands to Obsidian's command line interface (switched on in Obsidian's general settings). The commands need Obsidian 1.12.2 or newer (this plugin needs 1.15.1 anyway), run against the running desktop app and answer in English. In a vault that is not the default vault only `vault=<name>` **in first place** reaches them; without it the CLI answers `Error: Command … not found`. The exit code of the CLI is 0 even on an error and stderr stays empty, so read `ok` in the `format=json` answer; `obsidian-shell run` turns a failed answer into exit 20.
+
+| Command | Parameters | What it does |
+|---|---|---|
+| `neurovim:status` | | Lists the commands; mission state, id and elapsed time, level, XP, streak, mission counts, whether CIPHER is set up, run traces and auto Vim mode on or off |
+| `neurovim:missions` | `arc=I` or `arc=II`, `limit=` (default 100) | The missions with locked, unlocked or completed, XP reward and your bests |
+| `neurovim:guide` | `query=`, `limit=` (default 50) | Searches the Vim guide by key or description |
+| `neurovim:archive` | `limit=` (default 100) | The lore artifacts and which of them are locked; a locked one has no summary |
+| `neurovim:lore` | `id=` (required) | The text of one unlocked artifact |
+
+Every command takes `format=json`. All of them only read; none starts, resets or submits a mission, none gives a hint or says how many lines of a run match, and none talks to an endpoint.
+
+```text
+$ obsidian vault=<vault> neurovim:missions limit=2
+54 missions: 12 unlocked, 1 completed; showing 2 (raise it with limit=).
+M-01  completed  The Three Modes (gold)
+M-02  unlocked  Basic Navigation — hjkl
+
+$ obsidian vault=<vault> neurovim:guide "query=insert after cursor"
+1 entry of the Vim guide matching "insert after cursor".
+a  insert after cursor [FUNDAMENTALS / MODES]
+
+$ obsidian vault=<vault> neurovim:lore id=LOOT-09 format=json
+{"contract":1,"ok":false,"command":"neurovim:lore","error":{"code":"refused","message":"artifact LOOT-09 is locked","hint":"It unlocks at level 10."}}
+```
+
 ## Configuration
 
 Settings → NeuroVim, grouped into **Missions**, **Appearance**, and **CIPHER uplink**; each section remembers whether you left it open or closed.
