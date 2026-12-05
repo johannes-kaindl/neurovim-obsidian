@@ -1,7 +1,7 @@
 {
   "source": "obsidian-kit",
-  "version": "0.129.0",
-  "sha": "72f8bd3",
+  "version": "0.129.1",
+  "sha": "a016923",
   "vendored": "neurovim/*.ts",
   "license": "AGPL-3.0-or-later"
 }

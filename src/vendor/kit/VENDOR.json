@@ -4,8 +4,8 @@
   "sha": "a6f67f6",
   "vendored": "clipboard.ts, anthropic-wire.ts, backend-probe.ts, capabilities.ts, embeddings-client.ts, endpoint.ts, endpoint_config.ts, endpoint_diagnostics.ts, error-message.ts, error_body.ts, i18n.ts, local-stamp.ts, model-choice.ts, model-context.ts, model-list-cache.ts, reasoning.ts, redact.ts, sampling-profiles.ts, secrets.ts, slug.ts, sse.ts, think-splitter.ts, timeout.ts, ensure-dir.ts, fold-case.ts, regexp-escape.ts, is-record.ts, cli-contract.ts",
   "note": "Verbatim snapshot. Pins in tools/kit-sync.json, re-vendor via tools/sync-kit.sh (zentrales kit-sync im Dach). Never hand-edit. obsidian/clock.ts + obsidian/collapsible.ts + obsidian/endpoint-list.ts + obsidian/model-picker.ts liegen in ../kit-obsidian/, siehe dortige VENDOR.json.",
-  "obsidian_kit_version": "0.129.0",
-  "obsidian_kit_sha": "72f8bd3",
+  "obsidian_kit_version": "0.129.1",
+  "obsidian_kit_sha": "a016923",
   "obsidian_kit_vendored": "folder-hide.ts, endpoint-secret-hook.ts, endpoint-source.ts, override-guard.ts, link-target.ts",
   "license": "AGPL-3.0-or-later"
 }

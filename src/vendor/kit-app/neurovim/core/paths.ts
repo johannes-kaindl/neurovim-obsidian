@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.0, src/apps/neurovim/core/paths.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.129.1, src/apps/neurovim/core/paths.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { slugify } from '../../../kit/slug';
 
 /** Filesystem-/vault-safe slug: "M-01" + "The Three Modes" → "M-01-The-Three-Modes".

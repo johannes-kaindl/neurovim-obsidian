@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.0, src/apps/neurovim/core/masteryTier.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.129.1, src/apps/neurovim/core/masteryTier.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { resolveParInfo, tierFor, type MissionRecord, type MissionSummary, type Tier } from '@neurovim/core';
 
 /**

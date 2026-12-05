@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.0, src/apps/neurovim/obsidian/ObsidianStorage.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.129.1, src/apps/neurovim/obsidian/ObsidianStorage.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { Plugin } from 'obsidian';
 import type { StoragePort } from '@neurovim/core';
 

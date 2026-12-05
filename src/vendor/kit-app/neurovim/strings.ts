@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.0, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.129.1, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // UI texts of the plugin, English (canonical) and German (PROF-OBS-07, UI-STANDARD §11).
 // Pure: no obsidian or DOM import, so the pure layers (resultView, loreIndex) can use `t()` and stay testable in Node.
 // What is NOT here: the game content (missions, briefings, lore, cheatsheet, welcome text) and CIPHER's prompts and

@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.0, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.129.1, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // NeuroVim — das CSS des Plugins (Welle 42, reiner Umzug aus neurovim-obsidian/styles.css 0.21.0). Das Kit injiziert kein CSS: das Plugin kopiert NEUROVIM_CSS mit Kopf in seine
 // styles.css (`npm run styles`), sein Verdrahtungstest vergleicht beide. Die Kit-Konstanten (COLLAPSIBLE_CSS, REQUEST_SECTION_CSS, ENDPOINT_LIST_CSS, MODEL_BAR_CSS, THINKING_CONTROL_CSS,
 // STATUS_INDICATOR_CSS, SETTING_BODY_HOST_CSS) stehen als Text an ihrer Stelle in der Kaskade, zwischen eigenen Regeln; tests/apps/neurovim/css.test.ts hält sie wortgleich.
