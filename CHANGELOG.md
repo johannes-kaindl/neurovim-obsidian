@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-12-05
+
 ### Added
 
 - **Commands at Obsidian's command line** (Obsidian 1.12.2 or newer): `neurovim:status`, `neurovim:missions`, `neurovim:guide`, `neurovim:archive` and `neurovim:lore`. All of them only read. There is no command for the hint, for submitting or for the CIPHER uplink, and a locked artifact is refused.
