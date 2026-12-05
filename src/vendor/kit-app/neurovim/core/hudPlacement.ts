@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.1, src/apps/neurovim/core/hudPlacement.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/hudPlacement.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** Where the mission-control HUD is shown. */
 export type HudPlacement = 'sidebar' | 'box' | 'auto';
 

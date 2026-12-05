@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.1, src/apps/neurovim/obsidian/HubView.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.130.0, src/apps/neurovim/obsidian/HubView.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { ItemView, WorkspaceLeaf } from 'obsidian';
 import { render, h, Fragment } from 'preact';
 import { ProgressionEngine, CHEATSHEET } from '@neurovim/core';

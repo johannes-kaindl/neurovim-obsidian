@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.1, src/apps/neurovim/core/RunTimer.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/RunTimer.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { ClockPort } from '../../../kit-obsidian/clock';
 
 /**

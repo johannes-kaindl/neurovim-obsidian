@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.1, src/apps/neurovim/core/resultView.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/resultView.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { tierFor, type RunResult, type Tier } from '@neurovim/core';
 import { t } from './i18n';
 

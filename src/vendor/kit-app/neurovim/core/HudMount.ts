@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.1, src/apps/neurovim/core/HudMount.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/HudMount.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { ColorScheme } from './settings';
 import type { LineProgress } from './missionProgress';
 import type { MissionObjective } from './missionObjective';

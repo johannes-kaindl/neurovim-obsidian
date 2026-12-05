@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.129.1, src/apps/neurovim/obsidian/ResultModal.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.130.0, src/apps/neurovim/obsidian/ResultModal.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { App, Modal } from 'obsidian';
 import { h, render } from 'preact';
 import { useState, useRef, useEffect } from 'preact/hooks';
