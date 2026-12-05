@@ -1,11 +1,11 @@
 {
   "source": "code-kit",
-  "version": "0.97.0",
-  "sha": "d472452",
-  "vendored": "clipboard.ts, anthropic-wire.ts, backend-probe.ts, capabilities.ts, embeddings-client.ts, endpoint.ts, endpoint_config.ts, endpoint_diagnostics.ts, error-message.ts, error_body.ts, i18n.ts, local-stamp.ts, model-choice.ts, model-context.ts, model-list-cache.ts, reasoning.ts, redact.ts, sampling-profiles.ts, secrets.ts, slug.ts, sse.ts, think-splitter.ts, timeout.ts, ensure-dir.ts, fold-case.ts, regexp-escape.ts, is-record.ts, cli-contract.ts (code-kit@0.103.0, d268922)",
+  "version": "0.105.0",
+  "sha": "4aa135b",
+  "vendored": "clipboard.ts, anthropic-wire.ts, backend-probe.ts, capabilities.ts, embeddings-client.ts, endpoint.ts, endpoint_config.ts, endpoint_diagnostics.ts, error-message.ts, error_body.ts, i18n.ts, local-stamp.ts, model-choice.ts, model-context.ts, model-list-cache.ts, reasoning.ts, redact.ts, sampling-profiles.ts, secrets.ts, slug.ts, sse.ts, think-splitter.ts, timeout.ts, ensure-dir.ts, fold-case.ts, regexp-escape.ts, is-record.ts, cli-contract.ts",
   "note": "Verbatim snapshot. Pins in tools/kit-sync.json, re-vendor via tools/sync-kit.sh (zentrales kit-sync im Dach). Never hand-edit. obsidian/clock.ts + obsidian/collapsible.ts + obsidian/endpoint-list.ts + obsidian/model-picker.ts liegen in ../kit-obsidian/, siehe dortige VENDOR.json.",
-  "obsidian_kit_version": "0.116.0",
-  "obsidian_kit_sha": "bca2434",
+  "obsidian_kit_version": "0.126.0",
+  "obsidian_kit_sha": "49f7d20",
   "obsidian_kit_vendored": "folder-hide.ts, endpoint-secret-hook.ts, endpoint-source.ts, override-guard.ts, link-target.ts",
   "license": "AGPL-3.0-or-later"
 }

@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.116.0"
+      "ref": "0.126.0"
     },
     "code-kit": {
-      "ref": "0.97.0"
+      "ref": "0.105.0"
     }
   },
   "targets": [
@@ -47,7 +47,7 @@
         "fold-case",
         "regexp-escape",
         "is-record",
-        { "name": "cli-contract", "ref": "0.103.0" }
+        "cli-contract"
       ]
     },
     {
@@ -122,7 +122,7 @@
         "open-note",
         "resolve-link",
         "sidebar-view",
-        { "name": "cli-actions", "ref": "0.121.0" }
+        "cli-actions"
       ],
       "rewrite": [
         [
@@ -145,7 +145,7 @@
       "from": "src/testing",
       "modules": [
         "kit-css",
-        { "name": "obsidian-mock", "ref": "0.121.0" }
+        "obsidian-mock"
       ]
     }
   ]

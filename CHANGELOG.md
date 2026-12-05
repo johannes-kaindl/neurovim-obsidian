@@ -10,7 +10,7 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ### Changed
 
-- The command-line binding comes from obsidian-kit 0.121.0 (`cli-actions`) and code-kit 0.103.0 (`cli-contract`); the mission list of the hub and the command line read the same rows.
+- Kit pins move to obsidian-kit 0.126.0 and code-kit 0.105.0; the blocks on the settings tab that are drawn by the plugin keep the same inner spacing and divider line as the rows next to them. The command-line binding comes from these libraries; the mission list of the hub and the command line read the same rows.
 
 ## [0.20.0] — 2026-12-02
 

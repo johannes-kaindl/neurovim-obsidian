@@ -131,7 +131,7 @@ describe('SettingsTab LLM connection section', () => {
     };
     const tab = new NeuroVimSettingTab(new App() as never, plugin as never);
     const host = { createDiv: () => ({}) };
-    const setting = { settingEl: { empty: () => undefined, removeClass: () => undefined, createDiv: host.createDiv } };
+    const setting = { settingEl: { empty: () => undefined, removeClass: () => undefined, addClass: () => undefined, createDiv: host.createDiv } };
     (tab as unknown as { renderConnection: (s: unknown) => void }).renderConnection(setting);
     expect(calls).toHaveLength(1);
     expect(calls[0]?.[1]).toEqual({ lang: 'en' });
