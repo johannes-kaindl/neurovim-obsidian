@@ -17,3 +17,5 @@ Zu `src/vendor/neurovim/` (Spielelogik aus dem Monorepo) und den Kit-Kopien.
 - To sync: fix in monorepo → `npm run vendor` → verify → commit vendor + VENDOR.json
 - The script copies **every** top-level `.ts` of `packages/content/src` (plus `generated/`) — a hardcoded file list used to drop new modules, leaving imports unresolvable
 - tsconfig/esbuild alias `@neurovim/core` and `@neurovim/content` → vendor paths
+- The app (`neurovim`) comes from obsidian-kit through `tools/kit-sync.json` (three targets under `src/vendor/kit-app/`); after a sync run `npm run styles`
+- The app in the kit is compiled against the kit's own copy of the game logic. Re-pinning the logic: first in obsidian-kit (`npm run vendor:neurovim`, update `NEUROVIM_CORE_SHA`, tag), then here (`npm run vendor`, kit-sync); `test/wiring.test.ts` fails when the two SHAs differ

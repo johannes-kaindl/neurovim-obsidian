@@ -45,7 +45,7 @@ const PLUGIN_ID = "neurovim";
 const GEMMA_MODELL = "google/gemma-4-e4b";
 const GEMMA_ANTWORT = "Use dw to delete a word.";
 const GEMMA_STUECKE = ["Thinking Process:\n", "1. The user wants a debrief.\n2. Keep it short.\n", "<channel|>", "Use dw ", "to delete a word."];
-/** src/HubView.tsx: VIEW_TYPE_NEUROVIM */
+/** src/vendor/kit-app/neurovim/obsidian/HubView.tsx: VIEW_TYPE_NEUROVIM */
 const HUB_VIEW = "neurovim-hub";
 /** CL1–CL3: Claude über den Manager. Modellname und Schlüssel des Anthropic-Stubs; die Antwort kommt nach dem Denken. */
 const CLAUDE_MODELL = "claude-haiku-5-5";
@@ -1329,7 +1329,7 @@ async function checkFolderHide(cdp: Cdp): Promise<void> {
   }
 }
 
-/** CL1–CL3 — Claude (Anthropic API) über den LLM Endpoint Manager (Kit 0.62.0, Opt-in `transports.anthropic` in `src/main.ts`).
+/** CL1–CL3 — Claude (Anthropic API) über den LLM Endpoint Manager (Kit 0.62.0, Opt-in `transports.anthropic` in `src/vendor/kit-app/neurovim/obsidian/app.ts`).
  *  Gegenstelle: der zentrale LLM-Stub im Anthropic-Modus (Messages-API; geprüft werden `x-api-key`, `anthropic-version`,
  *  `model`, `max_tokens`). Kein Aufruf an api.anthropic.com, kein Schlüssel, kein Modell. Anders als R3 stubbt dieser Abschnitt
  *  `llm.complete` NICHT: die Anfrage läuft über Verbindung, Kit-Client und Anthropic-Transport im Renderer bis an den Stub.

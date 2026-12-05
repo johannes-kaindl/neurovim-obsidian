@@ -4,26 +4,23 @@ Layout of `neurovim-obsidian` and how the vendored game logic gets into it. Neve
 
 ## Repo structure
 
+Since Welle 42 the plugin carries no code of its own beyond the entry: the app lives in obsidian-kit (`src/apps/neurovim/`, tests in `tests/apps/neurovim/`) and is changed there.
+
 ```
-src/                    — plugin source (flat, no deep nesting)
-  main.ts               — Plugin entry point (NeuroVimPlugin)
-  HudMount.ts           — HUD mounting/unmounting lifecycle
-  MissionHud.tsx        — HUD component (Preact)
-  MissionSession.ts     — Session state: start/verify/reset/end/XP
-  ObsidianHudDom.ts     — DOM placement (host-relative, not activeDocument)
-  ObsidianMissionApp.ts — Editor integration (CM6 + vim mode)
-  SettingsTab.ts        — Settings UI (collapsible sections)
-  HubView.tsx           — Plugin pane (NEXUS/MISSIONS/GUIDE/UPLINK tabs)
-  llm/                  — CIPHER uplink (core port adapter, request mode/budget, request-dropped notice); the connection itself is the kit's `createLlmConnection` (vendored)
-  storage/              — ObsidianStorage (PluginData CRUD)
-  result/               — Result modal (post-submit)
-  briefing/             — Mission briefing modal
-  content/              — Content port adapter
+src/
+  main.ts               — Plugin entry point (NeuroVimPlugin), calls mountNeuroVim
+  vendor/kit-app/neurovim/ — the app from obsidian-kit
+    index.ts            — mountNeuroVim, attachNeuroVim, SEAM (names drivers and tests read on the plugin)
+    strings.ts          — UI texts EN/DE
+    styles.ts           — NEUROVIM_CSS, source of styles.css
+    core/               — modules without obsidian/CodeMirror imports (session, HUD, timer, settings, mission lists)
+    obsidian/           — app.ts (wiring, the former main.ts), views, modals, settings tab, storage, CLI
+  vendor/kit/, vendor/kit-obsidian/ — kit modules the app uses
   vendor/neurovim/      — Vendored from neurovim-standalone (core + content)
-test/                   — Vitest tests + obsidian-mock
-scripts/                — vendor-neurovim.mjs, GUI-smoke driver, shots and sequence recipes (release tooling is central, see Commands in `AGENTS.md`)
+test/                   — wiring (styles.css, core SHA), kit CSS, debrief script; obsidian-mock
+scripts/                — vendor-neurovim.mjs, styles.mjs, GUI-smoke driver, shots and sequence recipes (release tooling is central, see Commands in `AGENTS.md`)
 ```
 
 ## Vendor model
 
-`src/vendor/neurovim/` is a pinned snapshot of the `neurovim-standalone` monorepo (core + content), the Kit modules come in separately through `tools/kit-sync.json`. Pin and sync rules: `.claude/rules/vendor.md`.
+`src/vendor/neurovim/` is a pinned snapshot of the `neurovim-standalone` monorepo (core + content), the Kit app and modules come in separately through `tools/kit-sync.json`. Pin and sync rules: `.claude/rules/vendor.md`.

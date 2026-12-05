@@ -22,6 +22,7 @@ Gotchas zum Store-Lint und zu den Vitest-Tests.
 
 ## Testing
 
+- The app's tests live in obsidian-kit (`tests/apps/neurovim/`); `test/` here covers only the wiring (`styles.css`, core SHA), the kit CSS and the debrief script
 - Vitest runs in node environment; `test/obsidian-mock.ts` mocks the Obsidian API
 - `test/` has its own tsconfig (`tsconfig.test.json`, part of the gate as `typecheck:test`); `tsconfig.json` covers `src/` only
 - TDD for pure logic; the wiring of the Obsidian edge files (tab drawing, views) is not unit-tested, the GUI smoke covers it

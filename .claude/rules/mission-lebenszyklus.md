@@ -1,21 +1,19 @@
 ---
 paths:
-  - "src/MissionSession.ts"
-  - "src/MissionHud.tsx"
-  - "src/HudMount.ts"
-  - "src/ObsidianHudDom.ts"
-  - "src/ObsidianMissionApp.ts"
-  - "src/RunTimer.ts"
-  - "src/missionPresence.ts"
-  - "src/hudPlacement.ts"
-  - "src/keystrokeCounter.ts"
-  - "test/MissionSession.test.ts"
-  - "test/RunTimer.test.ts"
-  - "test/missionPresence.test.ts"
-  - "test/HudMount.test.ts"
+  - "src/vendor/kit-app/neurovim/core/MissionSession.ts"
+  - "src/vendor/kit-app/neurovim/core/MissionHud.tsx"
+  - "src/vendor/kit-app/neurovim/core/HudMount.ts"
+  - "src/vendor/kit-app/neurovim/obsidian/ObsidianHudDom.ts"
+  - "src/vendor/kit-app/neurovim/obsidian/ObsidianMissionApp.ts"
+  - "src/vendor/kit-app/neurovim/core/RunTimer.ts"
+  - "src/vendor/kit-app/neurovim/core/missionPresence.ts"
+  - "src/vendor/kit-app/neurovim/core/hudPlacement.ts"
+  - "src/vendor/kit-app/neurovim/core/keystrokeCounter.ts"
 ---
 
 # Mission-Lebenszyklus, Uhren und HUD — Gotchas
+
+Der Code zu diesen Regeln ist seit Welle 42 die App `neurovim` im obsidian-kit (`src/apps/neurovim/`), hier vendort unter `src/vendor/kit-app/neurovim/`: geändert wird im Kit, nicht hier. Die genannten Tests liegen im Kit unter `tests/apps/neurovim/`.
 
 Gotchas zu Session-Zustand, Anwesenheit und Zeitgeber.
 

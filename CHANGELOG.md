@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Changed
+
+- Internal restructuring: the plugin's code now comes from the shared library (obsidian-kit, app `neurovim`). Nothing changes for users.
+
 ## [0.21.0] — 2026-12-05
 
 ### Added

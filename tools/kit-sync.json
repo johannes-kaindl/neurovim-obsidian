@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.126.0"
+      "ref": "72f8bd3b162436b6c4d7e52cddadeae605dc57a8"
     },
     "code-kit": {
-      "ref": "0.105.0"
+      "ref": "0.107.0"
     }
   },
   "targets": [
@@ -147,6 +147,78 @@
         "kit-css",
         "obsidian-mock"
       ]
+    },
+    {
+      "dir": "src/vendor/kit-app/neurovim",
+      "source": "obsidian-kit",
+      "fromDir": "src/apps/neurovim",
+      "rewrite": [
+        [
+          "../../vendor/code-kit/pure/",
+          "../../kit/"
+        ],
+        [
+          "../../vendor/code-kit/web/",
+          "../../kit/"
+        ],
+        [
+          "../../pure/",
+          "../../kit/"
+        ],
+        [
+          "../../obsidian/",
+          "../../kit-obsidian/"
+        ]
+      ],
+      "vendorJson": "src/vendor/kit-app"
+    },
+    {
+      "dir": "src/vendor/kit-app/neurovim/core",
+      "source": "obsidian-kit",
+      "fromDir": "src/apps/neurovim/core",
+      "rewrite": [
+        [
+          "../../../vendor/code-kit/pure/",
+          "../../../kit/"
+        ],
+        [
+          "../../../vendor/code-kit/web/",
+          "../../../kit/"
+        ],
+        [
+          "../../../pure/",
+          "../../../kit/"
+        ],
+        [
+          "../../../obsidian/",
+          "../../../kit-obsidian/"
+        ]
+      ],
+      "vendorJson": false
+    },
+    {
+      "dir": "src/vendor/kit-app/neurovim/obsidian",
+      "source": "obsidian-kit",
+      "fromDir": "src/apps/neurovim/obsidian",
+      "rewrite": [
+        [
+          "../../../vendor/code-kit/pure/",
+          "../../../kit/"
+        ],
+        [
+          "../../../vendor/code-kit/web/",
+          "../../../kit/"
+        ],
+        [
+          "../../../pure/",
+          "../../../kit/"
+        ],
+        [
+          "../../../obsidian/",
+          "../../../kit-obsidian/"
+        ]
+      ],
+      "vendorJson": false
     }
   ]
 }

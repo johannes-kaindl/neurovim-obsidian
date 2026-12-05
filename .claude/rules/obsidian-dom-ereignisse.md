@@ -1,14 +1,13 @@
 ---
 paths:
-  - "src/*.ts"
-  - "src/*.tsx"
-  - "src/result/**"
-  - "src/briefing/**"
-  - "src/lore/**"
+  - "src/main.ts"
+  - "src/vendor/kit-app/neurovim/**"
   - "test/obsidian-mock.ts"
 ---
 
 # Obsidian-API, DOM und Ereignisse — Gotchas
+
+Der Code zu diesen Regeln ist seit Welle 42 die App `neurovim` im obsidian-kit (`src/apps/neurovim/`), hier vendort unter `src/vendor/kit-app/neurovim/`: geändert wird im Kit, nicht hier. Die genannten Tests liegen im Kit unter `tests/apps/neurovim/`.
 
 Gotchas zu DOM-Bau, Ereignis-Verdrahtung und Obsidian-API in `src/` (ohne `src/vendor/`).
 

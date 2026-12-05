@@ -63,15 +63,15 @@ nicht vom Lint: der prüft Klassen und Budgets, nicht den Maßstab.
 Zum Gegenlesen der Bilder — geändert sich einer, ist entweder das Bild veraltet oder der
 Vertrag.
 
-- Tabs (`src/HubView.tsx`): `NEXUS` · `MISSIONS` · `ARCHIVE` · `GUIDE` · `UPLINK`
+- Tabs (`src/vendor/kit-app/neurovim/obsidian/HubView.tsx`): `NEXUS` · `MISSIONS` · `ARCHIVE` · `GUIDE` · `UPLINK`
   (UPLINK erscheint nur bei konfiguriertem Endpunkt)
-- Archiv-Gruppen (`src/lore/loreIndex.ts`): `LOOT — Recovered Files` ·
+- Archiv-Gruppen (`src/vendor/kit-app/neurovim/core/loreIndex.ts`): `LOOT — Recovered Files` ·
   `FRAGMENTS — Intercepts`
-- Gesperrtes Artefakt (`src/HubView.tsx`): `🔒 <Titel>` · `LVL <n>` ·
+- Gesperrtes Artefakt (`src/vendor/kit-app/neurovim/obsidian/HubView.tsx`): `🔒 <Titel>` · `LVL <n>` ·
   `Locked — reach level <n> to recover.`
-- HUD-Knöpfe (`src/MissionHud.tsx`): `SUBMIT` · `HINT` · `ABORT`
-- Pausen-Banner (`src/main.ts`): `RETURN` · `ABORT`
-- Reader (`src/lore/LoreModal.ts`): Titelzeile `>_ <ID> — <Titel>`, Knopf `← ARCHIVE`
+- HUD-Knöpfe (`src/vendor/kit-app/neurovim/core/MissionHud.tsx`): `SUBMIT` · `HINT` · `ABORT`
+- Pausen-Banner (`src/vendor/kit-app/neurovim/obsidian/app.ts`): `RETURN` · `ABORT`
+- Reader (`src/vendor/kit-app/neurovim/obsidian/LoreModal.ts`): Titelzeile `>_ <ID> — <Titel>`, Knopf `← ARCHIVE`
 
 ## Beispieldaten
 

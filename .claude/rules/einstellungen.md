@@ -1,16 +1,16 @@
 ---
 paths:
-  - "src/SettingsTab.ts"
-  - "src/settings.ts"
+  - "src/vendor/kit-app/neurovim/obsidian/SettingsTab.ts"
+  - "src/vendor/kit-app/neurovim/core/settings.ts"
   - "src/main.ts"
-  - "src/storage/**"
-  - "test/settings.test.ts"
-  - "test/settingsTabControls.test.ts"
-  - "test/loadPluginData.test.ts"
-  - "test/helpRow.test.ts"
+  - "src/vendor/kit-app/neurovim/obsidian/app.ts"
+  - "src/vendor/kit-app/neurovim/obsidian/ObsidianStorage.ts"
+  - "src/vendor/kit-app/neurovim/core/loadPluginData.ts"
 ---
 
 # Einstellungen und Plugin-Daten — Gotchas
+
+Der Code zu diesen Regeln ist seit Welle 42 die App `neurovim` im obsidian-kit (`src/apps/neurovim/`), hier vendort unter `src/vendor/kit-app/neurovim/`: geändert wird im Kit, nicht hier. Die genannten Tests liegen im Kit unter `tests/apps/neurovim/`.
 
 Gotchas zu `SettingsTab.ts`, `settings.ts` und `storage/`.
 

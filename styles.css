@@ -1,3 +1,4 @@
+/* NeuroVim — styles. Kopie der Kit-Konstante NEUROVIM_CSS (obsidian-kit 0.129.0, src/apps/neurovim/styles.ts); nicht hier ändern, sondern im Kit, dann `npm run styles`. */
 /* ── Color schemes ────────────────────────────────────────────────
    Every colored rule below uses a --nv-* variable. A scheme class
    (.nv-crt / .nv-native) sits on each UI root (.nv-root pane, .nv-hud box)
@@ -82,7 +83,7 @@
 .nv-root .nv-nexus .nv-mission-id { color: var(--nv-accent); font-weight: 600; }
 .nv-root .nv-nexus .nv-mission .nv-mission-title { color: var(--nv-text); white-space: normal; overflow-wrap: anywhere; }
 .nv-mission-xp { color: var(--nv-text-dim); }
-/* Third grid column stays ONE child: the row is `auto 1fr auto`, so a fourth element
+/* Third grid column stays ONE child: the row is 'auto 1fr auto', so a fourth element
    would wrap into a second row instead of sitting beside the XP. */
 .nv-root .nv-nexus .nv-mission-meta { display: flex; align-items: center; gap: 6px; }
 .nv-root .nv-nexus .nv-mission-tier { font-size: 0.85em; line-height: 1; }
@@ -426,7 +427,7 @@
 .nv-crt .nv-uplink-error .nv-uplink-text { color: var(--nv-danger); }
 /* The kit's model row (MODEL_BAR_CSS and THINKING_CONTROL_CSS at the end of this file, pasted verbatim) speaks Obsidian
    variables; the CRT pane has its own palette, and a light theme would paint a light select with pale text on the dark
-   pane (same trap as .nv-uplink-input above). In the CRT scheme the row takes the pane's colors; in `native` the Obsidian
+   pane (same trap as .nv-uplink-input above). In the CRT scheme the row takes the pane's colors; in 'native' the Obsidian
    variables already fit. Selectors are stronger than the kit's, so the pasted constants stay untouched. */
 .nv-uplink-model { margin-top: 0.6em; }
 /* The hint line under the model row (a warning's reason as text) takes its color from --text-muted: under a light theme that is dark grey on the fixed-dark
@@ -451,18 +452,18 @@
   border-bottom: 1px solid var(--nv-border-soft);
 }
 /* EXPERIMENT (2026-07-15): !important → maximum real-DOM-chain specificity
-   (.nv-root .nv-nexus .nv-tabs .nv-tab = 4 classes). `background: transparent`
+   (.nv-root .nv-nexus .nv-tabs .nv-tab = 4 classes). 'background: transparent'
    had lost to Obsidian's own <button> background under a light theme (it
-   painted a visible light pill) — plain `transparent` was not immune to the
+   painted a visible light pill) — plain 'transparent' was not immune to the
    cascade fight either. See .nv-mission above for the full rationale/revert
    plan if this specificity bump isn't enough either. */
 .nv-root .nv-nexus .nv-tabs .nv-tab {
   background: transparent; border: none; border-bottom: 2px solid transparent;
   color: var(--nv-text-dim); font-family: inherit; font-size: 0.8em; letter-spacing: 0.12em;
   padding: 4px 8px; cursor: pointer; box-shadow: none;
-  /* `1 1 auto`, NICHT `flex: 1`: die Kurzform waere `1 1 0%` und hoebe das
+  /* '1 1 auto', NICHT 'flex: 1': die Kurzform waere '1 1 0%' und hoebe das
      flex-wrap: wrap oben wieder auf (UI-STANDARD.md §4). Der Zuwachs gegenueber
-     dem CSS-Default `0 1 auto` ist das flex-grow — die Tabs fuellen ihre Zeile. */
+     dem CSS-Default '0 1 auto' ist das flex-grow — die Tabs fuellen ihre Zeile. */
   flex: 1 1 auto;
   /* min-width:0 lets a tab shrink below its label width, so the row breaks at a
      tab boundary instead of pushing past the pane edge (vault-rag pattern). */
@@ -473,12 +474,12 @@
 /* Vierte Zutat der Umbruch-Norm: nackter Text kann nicht ellipsieren, das Label
    braucht ein eigenes Element (src/HubView.tsx, TabBar). Vier-Klassen-Kette aus
    demselben Grund wie im Block darueber — Obsidians eigene <button>-Regeln.
-   `display: block` ist hier NICHT optional, auch wenn UI-STANDARD §4 nur die drei
-   overflow-Deklarationen nennt: `overflow` greift an einem nicht-ersetzten INLINE-Kasten
-   gar nicht. Das Kit kommt ohne aus, weil sein `.okit-hub-tab` `display: flex` ist und
-   den Label-Span damit zum (blockifizierten) Flex-Item macht — `.nv-tab` ist hier ein
+   'display: block' ist hier NICHT optional, auch wenn UI-STANDARD §4 nur die drei
+   overflow-Deklarationen nennt: 'overflow' greift an einem nicht-ersetzten INLINE-Kasten
+   gar nicht. Das Kit kommt ohne aus, weil sein '.okit-hub-tab' 'display: flex' ist und
+   den Label-Span damit zum (blockifizierten) Flex-Item macht — '.nv-tab' ist hier ein
    gewoehnlicher <button>. Ohne die Zeile waere die Regel ein toter Haken. Auch kein
-   `inline-block`: das schrumpft auf Inhaltsbreite und ellipsiert deshalb nie. */
+   'inline-block': das schrumpft auf Inhaltsbreite und ellipsiert deshalb nie. */
 .nv-root .nv-nexus .nv-tabs .nv-tab .nv-tab-label {
   display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }

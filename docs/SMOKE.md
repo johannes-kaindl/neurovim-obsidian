@@ -117,7 +117,7 @@ Gegenstelle ist der zentrale LLM-Stub im Anthropic-Modus (`tools/obsidian-cdp/ll
 
 | # | Prüft | Gemessener Effekt |
 |---|---|---|
-| CL1 Fake-Manager mit Anbieter anthropic: der Endpunkt kommt nur mit Opt-in, das Plugin wählt ihn | Opt-in `transports: { anthropic: true }` in `src/main.ts` | `list()` des Fakes ohne `transports` 0, mit `["http","anthropic"]` 1 (nur eine Kontrolle am Fake); die Verdrahtung beweist `plugin.llm.source()` nach frischer Auflösung: Backend `anthropic`, Familie `claude`, Modell aus dem Eintrag |
+| CL1 Fake-Manager mit Anbieter anthropic: der Endpunkt kommt nur mit Opt-in, das Plugin wählt ihn | Opt-in `transports: { anthropic: true }` in `src/vendor/kit-app/neurovim/obsidian/app.ts` | `list()` des Fakes ohne `transports` 0, mit `["http","anthropic"]` 1 (nur eine Kontrolle am Fake); die Verdrahtung beweist `plugin.llm.source()` nach frischer Auflösung: Backend `anthropic`, Familie `claude`, Modell aus dem Eintrag |
 | CL2 CIPHER-Frage gegen den Claude-Stub | Frage im UPLINK-Chat | Antwort steht im Chat, der Denktext des Stubs nicht; am Draht `x-api-key` gleich dem Schlüssel, `anthropic-version`, `model`, `max_tokens` (2048, die Reserve der `claude`-Familie statt der 1024 aus `cipherRequest.ts`), `stream: true`, kein `temperature`/`top_p`/`top_k`; dass `truncated: 'error'` bei einer normalen Antwort mit Denken nicht anspringt, ist damit gemessen |
 | CL3 Fehler mitten im Strom | `overloaded_error` als `event: error` nach drei Deltas | Fehlerzeile „Signal lost. Check your uplink.“ mit der Meldung der API im Detail, Eingabe wieder frei, genau eine Anfrage am Stub (der Adapter wiederholt nicht) |
 
