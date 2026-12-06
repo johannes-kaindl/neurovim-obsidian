@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudPlacement } from './hudPlacement';
 import { fillMissingRowModels, migrateEndpointList, type EndpointConfig } from '../../../kit/endpoint_config';
 import { sanitizeChoice, type EndpointChoice } from '../../../kit/endpoint-source';
@@ -41,7 +41,7 @@ export interface VimDojoSettings {
 }
 
 export const DEFAULT_SETTINGS: VimDojoSettings = {
-  missionFolder: '_neurovim/',
+  missionFolder: '_neurovim',
   hideMissionFolder: false,
   hudPlacement: 'auto',
   colorScheme: 'crt',
@@ -86,6 +86,12 @@ export const REQUEST_MIGRATIONS: readonly LegacyRequestMigration[] = [
   (raw, request) => { foldLegacyThinking(request, REQUEST_MODE, raw.llmSuppressThinking); },
 ];
 
+/** The mission folder as stored: no trailing slash (the folder control hands back none), never empty (that would put the notes at the vault root). Older data.json files hold `_neurovim/`. */
+export function normalizeMissionFolder(raw: unknown): string {
+  const folder = typeof raw === 'string' ? raw.trim().replace(/\/+$/, '') : '';
+  return folder === '' ? DEFAULT_SETTINGS.missionFolder : folder;
+}
+
 /** Merge a raw `data.json` `__settings` blob onto the defaults, migrating both the 0.4.x
  *  single `llmEndpoint` field and the pre-0.8.0 global `llmApiKey` on the way in. Both legacy
  *  fields are destructured out of `rest` — spreading the source wholesale would carry them
@@ -114,6 +120,7 @@ export function mergeStoredSettings(raw: unknown): VimDojoSettings {
     choice: sanitizeChoice(rest.choice),
     request: loadRequestSettings(raw, REQUEST_MIGRATIONS).request,
     uiCollapsed: { ...DEFAULT_SETTINGS.uiCollapsed, ...rest.uiCollapsed },
+    missionFolder: normalizeMissionFolder(rest.missionFolder),
     // A boolean counts, anything else (key missing in an old data.json, junk) falls back to ON — same rule as the kit's statusBarEnabled().
     showStatusBar: typeof rest.showStatusBar === 'boolean' ? rest.showStatusBar : DEFAULT_SETTINGS.showStatusBar,
   };

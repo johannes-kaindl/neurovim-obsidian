@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/loreIndex.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/loreIndex.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { LoreSummary } from '@neurovim/content';
 import { t } from './i18n';
 

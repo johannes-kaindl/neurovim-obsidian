@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/obsidian/BriefingModal.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/BriefingModal.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { App, Component, MarkdownRenderer, Modal } from 'obsidian';
 import type { ColorScheme } from '../core/settings';
 import { t } from '../core/i18n';

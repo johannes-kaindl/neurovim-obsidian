@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ### Changed
 
+- **Settings page:** the settings open as one overview with short values and sections instead of one list. The folder row for hiding the mission folder in the file explorer is the shared one used by the other plugins, the mission folder is a folder field, and the reminder is a number field. A trailing slash in a stored mission folder is dropped when the plugin loads; the default folder is `_neurovim`.
 - Internal restructuring: the plugin's code now comes from the shared library (obsidian-kit, app `neurovim`). Nothing changes for users.
 
 ## [0.21.0] — 2026-12-05

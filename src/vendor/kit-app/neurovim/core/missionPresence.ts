@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/missionPresence.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/missionPresence.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** Whether the player is currently in the mission note. */
 export type Presence = 'focused' | 'away';
 

@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // NeuroVim — das CSS des Plugins (Welle 42, reiner Umzug aus neurovim-obsidian/styles.css 0.21.0). Das Kit injiziert kein CSS: das Plugin kopiert NEUROVIM_CSS mit Kopf in seine
 // styles.css (`npm run styles`), sein Verdrahtungstest vergleicht beide. Die Kit-Konstanten (COLLAPSIBLE_CSS, REQUEST_SECTION_CSS, ENDPOINT_LIST_CSS, MODEL_BAR_CSS, THINKING_CONTROL_CSS,
 // STATUS_INDICATOR_CSS, SETTING_BODY_HOST_CSS) stehen als Text an ihrer Stelle in der Kaskade, zwischen eigenen Regeln; tests/apps/neurovim/css.test.ts hält sie wortgleich.
@@ -829,4 +829,8 @@ export const NEUROVIM_CSS = `/* ── Color schemes ─────────
 .setting-group .okit-setting-body:not(.setting-item) > :first-child:not(.setting-item) > .setting-item:first-child { padding-top: 0; }
 .setting-group .okit-setting-body:not(.setting-item) > :first-child:not(.setting-item) > .setting-item:first-child::before { content: none; }
 .setting-group .okit-setting-body:not(.setting-item) > :last-child:not(.setting-item) > .setting-item:last-child { padding-bottom: 0; }
+
+
+/* Einstellungsseite aus Bereichen: Warnzeile unter der Schwelle (Kit: SETTINGS_OVERVIEW_CSS, src/obsidian/settings-overview.ts) */
+.okit-overview-warning .okit-status { font-size: var(--font-ui-medium); color: var(--text-normal); }
 `;

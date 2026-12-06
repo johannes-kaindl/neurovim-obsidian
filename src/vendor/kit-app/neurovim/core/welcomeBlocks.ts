@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/welcomeBlocks.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/welcomeBlocks.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** Minimal, dependency-free parsing of the bundled welcome markdown into render
  *  blocks. Deliberately NOT MarkdownRenderer: the pane's CRT scheme wants full
  *  color control, and the welcome only uses headings, one quote callout, and

@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/obsidian/ObsidianMissionApp.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/ObsidianMissionApp.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote as openInLeaf } from '../../../kit-obsidian/open-note';
 import { App, normalizePath } from 'obsidian';
 import type { MissionApp } from '../core/MissionSession';

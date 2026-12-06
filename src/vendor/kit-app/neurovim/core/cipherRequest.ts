@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/cipherRequest.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/cipherRequest.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { withThinkingLevel, type RequestSettings, type ThinkingLevel } from '../../../kit/sampling-profiles';
 
 /** What only this plugin decides about CIPHER's requests. Everything else — sampling values,

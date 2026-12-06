@@ -1,4 +1,4 @@
-/* NeuroVim — styles. Kopie der Kit-Konstante NEUROVIM_CSS (obsidian-kit 0.130.0, src/apps/neurovim/styles.ts); nicht hier ändern, sondern im Kit, dann `npm run styles`. */
+/* NeuroVim — styles. Kopie der Kit-Konstante NEUROVIM_CSS (obsidian-kit 0.136.0, src/apps/neurovim/styles.ts); nicht hier ändern, sondern im Kit, dann `npm run styles`. */
 /* ── Color schemes ────────────────────────────────────────────────
    Every colored rule below uses a --nv-* variable. A scheme class
    (.nv-crt / .nv-native) sits on each UI root (.nv-root pane, .nv-hud box)
@@ -825,3 +825,7 @@
 .setting-group .okit-setting-body:not(.setting-item) > :first-child:not(.setting-item) > .setting-item:first-child { padding-top: 0; }
 .setting-group .okit-setting-body:not(.setting-item) > :first-child:not(.setting-item) > .setting-item:first-child::before { content: none; }
 .setting-group .okit-setting-body:not(.setting-item) > :last-child:not(.setting-item) > .setting-item:last-child { padding-bottom: 0; }
+
+
+/* Einstellungsseite aus Bereichen: Warnzeile unter der Schwelle (Kit: SETTINGS_OVERVIEW_CSS, src/obsidian/settings-overview.ts) */
+.okit-overview-warning .okit-status { font-size: var(--font-ui-medium); color: var(--text-normal); }

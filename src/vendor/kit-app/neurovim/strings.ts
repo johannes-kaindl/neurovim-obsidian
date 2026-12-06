@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // UI texts of the plugin, English (canonical) and German (PROF-OBS-07, UI-STANDARD §11).
 // Pure: no obsidian or DOM import, so the pure layers (resultView, loreIndex) can use `t()` and stay testable in Node.
 // What is NOT here: the game content (missions, briefings, lore, cheatsheet, welcome text) and CIPHER's prompts and
@@ -107,12 +107,10 @@ export const STRINGS = {
 
     // Settings
     'set.group.missions': 'Missions',
+    'set.group.missionsDesc': 'Vim mode, reminders and run traces',
     'set.missionFolder.name': 'Mission folder',
     'set.missionFolder.desc':
       'Where throwaway mission notes are materialized. Safe to delete anytime — deleting a note or the whole folder loses no progress (XP/best times live in the plugin).',
-    'set.hideMissionFolder.name': 'Hide mission folder',
-    'set.hideMissionFolder.desc':
-      'Hide the mission folder in the file explorer (display only — the folder still exists and still syncs).',
     'set.autoVim.name': 'Auto Vim mode',
     'set.autoVim.desc':
       "Turn Obsidian's Vim mode on while a mission is active and restore your previous setting when it ends. Changes your global editor Vim setting for the duration.",
@@ -125,7 +123,6 @@ export const STRINGS = {
     'set.recordTraces.name': 'Record run traces',
     'set.recordTraces.desc':
       'Save the keystroke sequence of each successful mission to a local file (traces.jsonl in the plugin folder). Powers CIPHER debriefs and offline balance analysis. Stored locally, never sent automatically. On by default.',
-    'set.group.appearance': 'Appearance',
     'set.hudPlacement.name': 'HUD placement',
     'set.hudPlacement.desc':
       'Where mission-control (timer, submit/reset/abort) appears during a mission. The floating box can also be dismissed per mission with its × button.',
@@ -135,8 +132,7 @@ export const STRINGS = {
     'set.crt.name': 'CRT color scheme',
     'set.crt.desc':
       'On: fixed cyberpunk look (dark background, phosphor green) — theme-independent, always legible. Off: adaptive Obsidian-theme colors that blend into your light/dark theme.',
-    'set.group.cipher': 'CIPHER uplink (experimental)',
-    'set.cipher.name': 'CIPHER uplink',
+    'set.cipher.name': 'CIPHER uplink (experimental)',
     'set.cipher.desc': 'Ask CIPHER for Vim advice via any OpenAI-compatible endpoint.',
     'set.cipher.intro':
       "Ask CIPHER for Vim advice via any OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …). Privacy: your questions plus the active mission's metadata (title, category, goal) are sent to the endpoint you configure — never any other vault content. Leave endpoint or model empty to disable the feature. The same server can sit in the list twice — localhost at your desk, a LAN IP on the road.",
@@ -232,12 +228,10 @@ export const STRINGS = {
     'chat.think.pickerLabel': 'Denkstufe',
 
     'set.group.missions': 'Missionen',
+    'set.group.missionsDesc': 'Vim-Modus, Erinnerungen und Lauf-Spuren',
     'set.missionFolder.name': 'Missionsordner',
     'set.missionFolder.desc':
       'Hier werden die Wegwerf-Notizen der Missionen angelegt. Du kannst ihn jederzeit löschen — das Löschen einer Notiz oder des ganzen Ordners kostet keinen Fortschritt (XP und Bestzeiten liegen im Plugin).',
-    'set.hideMissionFolder.name': 'Missionsordner ausblenden',
-    'set.hideMissionFolder.desc':
-      'Blendet den Missionsordner im Dateiexplorer aus (nur die Anzeige — der Ordner existiert weiter und wird weiter synchronisiert).',
     'set.autoVim.name': 'Vim-Modus automatisch',
     'set.autoVim.desc':
       'Schaltet den Vim-Modus von Obsidian ein, solange eine Mission läuft, und stellt deine vorherige Einstellung wieder her, wenn sie endet. Ändert in der Zwischenzeit deine globale Vim-Einstellung des Editors.',
@@ -250,7 +244,6 @@ export const STRINGS = {
     'set.recordTraces.name': 'Lauf-Spuren aufzeichnen',
     'set.recordTraces.desc':
       'Speichert die Tastenfolge jeder erfolgreichen Mission in einer lokalen Datei (traces.jsonl im Plugin-Ordner). Speist die CIPHER-Debriefs und die Balance-Analyse ohne Netz. Bleibt lokal und wird nie automatisch gesendet. Standardmäßig an.',
-    'set.group.appearance': 'Darstellung',
     'set.hudPlacement.name': 'Platz des HUDs',
     'set.hudPlacement.desc':
       'Wo die Missionssteuerung (Timer, Abgeben, Neustart, Abbrechen) während einer Mission erscheint. Die schwebende Box lässt sich je Mission auch mit ihrem ×-Knopf ausblenden.',
@@ -260,8 +253,7 @@ export const STRINGS = {
     'set.crt.name': 'CRT-Farbschema',
     'set.crt.desc':
       'An: fester Cyberpunk-Look (dunkler Hintergrund, Phosphorgrün) — unabhängig vom Theme und immer lesbar. Aus: anpassbare Farben des Obsidian-Themes, die sich in dein helles oder dunkles Theme einfügen.',
-    'set.group.cipher': 'CIPHER-Uplink (experimentell)',
-    'set.cipher.name': 'CIPHER-Uplink',
+    'set.cipher.name': 'CIPHER-Uplink (experimentell)',
     'set.cipher.desc': 'Frage CIPHER über einen beliebigen OpenAI-kompatiblen Endpunkt nach Vim-Rat.',
     'set.cipher.intro':
       'Frage CIPHER über einen beliebigen OpenAI-kompatiblen Endpunkt (LM Studio, Ollama, OpenRouter, …) nach Vim-Rat. Datenschutz: Deine Fragen und die Metadaten der aktiven Mission (Titel, Kategorie, Ziel) gehen an den Endpunkt, den du einrichtest — nie anderer Inhalt deines Vaults. Lässt du Endpunkt oder Modell leer, bleibt die Funktion aus. Derselbe Server darf zweimal in der Liste stehen — localhost am Schreibtisch, eine LAN-Adresse unterwegs.',

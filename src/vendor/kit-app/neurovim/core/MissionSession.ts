@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.130.0, src/apps/neurovim/core/MissionSession.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/MissionSession.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { localDate } from '../../../kit/local-stamp';
 import { t } from './i18n';
 import {
@@ -10,6 +10,7 @@ import type { ClockPort } from '../../../kit-obsidian/clock';
 import { RunTimer } from './RunTimer';
 import { countMatchingLines, markLineDelta, type LineProgress } from './missionProgress';
 import { missionNotePath } from './paths';
+import { capText } from '../../../kit/text-clip';
 
 /** Where a mission stands: no mission, being played, or waiting while you work elsewhere. */
 export type MissionState = 'idle' | 'active' | 'paused';
@@ -212,14 +213,9 @@ export class MissionSession {
   }
 }
 
-function truncate(text: string, max: number): string {
-  if (text.length <= max) return text;
-  return text.slice(0, max) + '…';
-}
-
 function formatHint(lineNum: number, current: string, solution: string): string {
   // Truncate before marking, not after — marking first would let the guillemets fall
   // outside the visible window on a long line.
-  const { has, want } = markLineDelta(truncate(current, 60), truncate(solution, 60));
+  const { has, want } = markLineDelta(capText(current, 60), capText(solution, 60));
   return `>_ Line ${lineNum} differs\n\nHas:  ${has}\n\nWant: ${want}`;
 }
