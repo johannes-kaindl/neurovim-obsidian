@@ -4,8 +4,6 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
-## [0.22.1] — 2026-12-10
-
 ### Changed
 
 - The mission clock shows h:mm:ss after one hour.
