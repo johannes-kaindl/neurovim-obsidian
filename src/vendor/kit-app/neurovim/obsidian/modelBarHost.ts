@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/modelBarHost.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/modelBarHost.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { App } from 'obsidian';
 import { buildModelBar, type ModelBar, type ModelBarConnection } from '../../../kit-obsidian/model-bar';
 import { thinkingLevelTexts, thinkingOffTexts, type ThinkingControlOptions, type ThinkingControlStrings } from '../../../kit-obsidian/thinking-control';

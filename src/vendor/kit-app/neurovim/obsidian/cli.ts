@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/cli.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/cli.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // The plugin's actions at the Obsidian CLI (`neurovim:<name>`), under the contract of the kit (`cli-actions`).
 // All of them read. Each one translates parameters into the call the hub makes and the result into an answer. The answers are
 // English and do not go through the plugin's i18n.

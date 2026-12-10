@@ -1,4 +1,3 @@
-import React from 'react';
 import { PluginData } from '../../types';
 import { LEVELS } from '../../data/levels';
 import { ProgressionEngine } from '../../engine/ProgressionEngine';

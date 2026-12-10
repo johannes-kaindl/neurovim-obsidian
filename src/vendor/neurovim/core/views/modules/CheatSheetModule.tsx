@@ -1,4 +1,3 @@
-import React from 'react';
 import { getOrderedCategories } from '../../data/cheatsheet';
 
 interface CheatSheetModuleProps {

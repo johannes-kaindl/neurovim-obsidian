@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/missionObjective.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/core/missionObjective.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { splitInlineCode, type ObjectiveSegment, type MissionSummary } from '@neurovim/core';
 
 /** What the HUD shows as the mission's target: concrete steps, or the summary as fallback. */

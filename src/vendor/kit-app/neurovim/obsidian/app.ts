@@ -1,9 +1,10 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote } from '../../../kit-obsidian/open-note';
 import { openSidebarView } from '../../../kit-obsidian/sidebar-view';
 import { Notice, MarkdownView, type Plugin } from 'obsidian';
 import type { EditorView } from '@codemirror/view';
 import { loadPluginData } from '../core/loadPluginData';
+import { formatElapsed } from '../../../kit/elapsed';
 import { ObsidianStorage } from './ObsidianStorage';
 import { BundledContent } from '../core/BundledContent';
 import { MissionSession } from '../core/MissionSession';
@@ -356,7 +357,6 @@ export class NeuroVimApp {
     });
   }
 
-  /** CM6 EditorView of the active mission note, if it's open in a markdown leaf. */
   /** True if a keydown target sits inside the mission note's own CM editor (not another
    *  editor open in a split). Recording is confined to the mission editor because the
    *  trace is persisted and LLM-shippable. */
@@ -365,6 +365,7 @@ export class NeuroVimApp {
     return !!cm && target instanceof Node && cm.dom.contains(target);
   }
 
+  /** CM6 EditorView of the active mission note, if it's open in a markdown leaf. */
   private missionEditorView(): EditorView | null {
     const path = this.session.notePath;
     if (!path) return null;
@@ -666,8 +667,7 @@ export class NeuroVimApp {
     // Status bar: present whenever a mission exists, so a paused run can never go
     // unnoticed no matter which note is open or whether the pane is closed.
     if (id) {
-      const sec = Math.floor(this.session.elapsedMs() / 1000);
-      const clock = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      const clock = formatElapsed(this.session.elapsedMs());
       this.statusBar.set(t(paused ? 'status.paused' : 'status.running', id, clock));
     } else {
       this.statusBar.set(null);

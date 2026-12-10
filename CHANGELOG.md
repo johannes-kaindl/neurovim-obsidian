@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.22.1] — 2026-12-10
+
+### Changed
+
+- The mission clock shows h:mm:ss after one hour.
+
+### Fixed
+
+- The NEXT MISSION button wraps long mission titles instead of spilling out of a narrow sidebar, and uses the CRT colors in the CRT scheme.
+
 ## [0.22.0] — 2026-12-06
 
 ### Changed

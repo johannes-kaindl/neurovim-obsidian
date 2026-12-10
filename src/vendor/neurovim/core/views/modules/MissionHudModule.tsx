@@ -1,4 +1,3 @@
-import React from 'react';
 import { MissionState, MissionRecord, PluginData } from '../../types';
 import { formatTime } from '../../utils/time';
 

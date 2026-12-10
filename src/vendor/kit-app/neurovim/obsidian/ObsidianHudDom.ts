@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/ObsidianHudDom.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/ObsidianHudDom.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { App, MarkdownView } from 'obsidian';
 import { render, h } from 'preact';
 import { MissionHud } from '../core/MissionHud';
@@ -16,8 +16,9 @@ export class ObsidianHudDom implements HudDom {
     for (const leaf of this.app.workspace.getLeavesOfType('markdown')) {
       const view = leaf.view;
       if (view instanceof MarkdownView && view.file?.path === notePath) {
-        const el = view.contentEl.querySelector('.cm-editor');
-        if (el?.instanceOf(HTMLElement)) return el;
+        // `.cm-editor` is CodeMirror's own HTML element; no instance check needed (`instanceOf` is deprecated since Obsidian 1.16.0).
+        const el = view.contentEl.querySelector<HTMLElement>('.cm-editor');
+        if (el) return el;
       }
     }
     return null;

@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // NeuroVim — das CSS des Plugins (Welle 42, reiner Umzug aus neurovim-obsidian/styles.css 0.21.0). Das Kit injiziert kein CSS: das Plugin kopiert NEUROVIM_CSS mit Kopf in seine
 // styles.css (`npm run styles`), sein Verdrahtungstest vergleicht beide. Die Kit-Konstanten (COLLAPSIBLE_CSS, REQUEST_SECTION_CSS, ENDPOINT_LIST_CSS, MODEL_BAR_CSS, THINKING_CONTROL_CSS,
 // STATUS_INDICATOR_CSS, SETTING_BODY_HOST_CSS) stehen als Text an ihrer Stelle in der Kaskade, zwischen eigenen Regeln; tests/apps/neurovim/css.test.ts hält sie wortgleich.
@@ -495,7 +495,15 @@ export const NEUROVIM_CSS = `/* ── Color schemes ─────────
   color: var(--nv-text); font-style: italic; background: var(--nv-panel);
 }
 .nv-welcome-para { color: var(--nv-text); margin: 0; }
-.nv-next-mission { text-align: left; }
+/* The label carries a mission title of any length: Obsidian's button is one line of fixed height, so it spilled over the button
+   and the pane in a narrow sidebar. Let it wrap and let the button grow. */
+.nv-nexus-home .nv-next-mission {
+  text-align: left; justify-content: flex-start; white-space: normal; overflow-wrap: anywhere;
+  height: auto; min-height: var(--input-height); max-width: 100%; padding-block: 0.4em; line-height: 1.35;
+}
+/* CRT paints its own dark pane; Obsidian's button colors would be the theme's (a light button under a light theme). */
+.nv-crt .nv-nexus-home .nv-next-mission { background: var(--nv-submit-bg); border: 1px solid var(--nv-accent); color: var(--nv-submit-fg); }
+.nv-crt .nv-nexus-home .nv-next-mission:hover { box-shadow: 0 0 8px var(--nv-accent); }
 
 /* ── GUIDE (searchable cheatsheet) ───────────────────────────── */
 .nv-guide { display: flex; flex-direction: column; gap: 0.5em; }
@@ -615,8 +623,8 @@ export const NEUROVIM_CSS = `/* ── Color schemes ─────────
   min-width: 8em;
 }
 .okit-ep-row > .setting-item-control input[type="password"] {
-  flex-basis: 6em;
-  min-width: 5em;
+  flex-basis: 10em;
+  min-width: 10em;
 }
 /* Modell-Platz, Aktionsknöpfe (nach oben, Papierkorb) und Hinweis-Icons sitzen in einem Block
    (okit-ep-tail, darin okit-ep-actions): die Felder dürfen umbrechen, der Block bleibt zusammen
@@ -624,8 +632,9 @@ export const NEUROVIM_CSS = `/* ── Color schemes ─────────
    Adresse und Modell-ID sind die Hauptinformation der Zeile: eine abgeschnittene Adresse oder ID
    liest sich wie ein anderer Port oder ein anderes Modell. Deshalb behält die Adresse 12em und
    der Modell-Platz mindestens 12em (Basis 14em, reicht für eine typische ID wie
-   qwen/qwen3.8-27b); zuerst gibt das Schlüsselfeld nach (Basis 6em, leer zeigt es nur einen
-   Platzhalter). Eine längere ID endet mit einer Ellipse, die Auswahlliste zeigt sie voll. */
+   qwen/qwen3.8-27b); das Schlüsselfeld bekommt mindestens 10em (rund 130 px bei 13 px Schrift): sein
+   Platzhalter „API key (optional)" misst 107 px und lief bei 5em bis 6em abgeschnitten aus dem Feld
+   (gemessen Welle 36 und 42); wird die Zeile zu schmal, bricht eher das Feld um, als dass es zuschneidet. Eine längere ID endet mit einer Ellipse, die Auswahlliste zeigt sie voll. */
 .okit-ep-row > .setting-item-control > .okit-ep-tail {
   display: flex;
   align-items: center;
@@ -829,6 +838,8 @@ export const NEUROVIM_CSS = `/* ── Color schemes ─────────
 .setting-group .okit-setting-body:not(.setting-item) > :first-child:not(.setting-item) > .setting-item:first-child { padding-top: 0; }
 .setting-group .okit-setting-body:not(.setting-item) > :first-child:not(.setting-item) > .setting-item:first-child::before { content: none; }
 .setting-group .okit-setting-body:not(.setting-item) > :last-child:not(.setting-item) > .setting-item:last-child { padding-bottom: 0; }
+/* Eine geschlossene Klapp-Sektion (collapsibleSection) am Ende des Wirts: unter ihrer Überschrift steht nichts, die Linie trennte nur Leerraum ab. */
+.setting-group .okit-setting-body:not(.setting-item) > .okit-collapsible.is-collapsed:last-child > .okit-collapsible-header { border-bottom: 0; }
 
 
 /* Einstellungsseite aus Bereichen: Warnzeile unter der Schwelle (Kit: SETTINGS_OVERVIEW_CSS, src/obsidian/settings-overview.ts) */

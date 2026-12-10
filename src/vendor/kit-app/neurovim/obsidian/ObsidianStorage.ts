@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/ObsidianStorage.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/ObsidianStorage.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { Plugin } from 'obsidian';
 import type { StoragePort } from '@neurovim/core';
 
@@ -12,8 +12,8 @@ export class ObsidianStorage implements StoragePort {
   async saveData<T>(data: T): Promise<void> {
     await this.plugin.saveData(data);
   }
-  async keys(): Promise<string[]> {
-    return ['pluginData'];
+  keys(): Promise<string[]> {
+    return Promise.resolve(['pluginData']);
   }
   async delete(): Promise<void> {
     await this.plugin.saveData(null);

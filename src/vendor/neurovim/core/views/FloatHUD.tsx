@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { HudMode, MissionState } from '../types';
 import { formatTime } from '../utils/time';
 import { getHintKeys } from '../utils/hints';

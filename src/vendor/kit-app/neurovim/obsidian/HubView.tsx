@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/HubView.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/HubView.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { ItemView, WorkspaceLeaf } from 'obsidian';
 import { render, h, Fragment } from 'preact';
 import { ProgressionEngine, CHEATSHEET } from '@neurovim/core';
@@ -220,8 +220,8 @@ export class HubView extends ItemView {
   getDisplayText(): string { return 'NeuroVim'; }
   getIcon(): string { return 'terminal'; }
 
-  async onOpen(): Promise<void> { this.paint(); }
-  async onClose(): Promise<void> { render(null, this.contentEl); }
+  onOpen(): Promise<void> { return new Promise((resolve) => { this.paint(); resolve(); }); }
+  onClose(): Promise<void> { return new Promise((resolve) => { render(null, this.contentEl); resolve(); }); }
 
   setProps(props: HubProps): void {
     this.props = props;

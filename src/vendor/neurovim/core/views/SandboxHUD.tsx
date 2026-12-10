@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { SandboxState, SandboxBests, SandboxDifficulty } from '../types';
 import { formatTime } from '../utils/time';
 

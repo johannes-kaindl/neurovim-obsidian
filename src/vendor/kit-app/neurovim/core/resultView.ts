@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/resultView.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/core/resultView.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { tierFor, type RunResult, type Tier } from '@neurovim/core';
 import { t } from './i18n';
 
@@ -28,7 +28,8 @@ export interface ResultView {
   par: number | null;
 }
 
-/** Sub-minute → "0.7s" (one decimal); >= 1 min → "M:SS". */
+/** Sub-minute → "0.7s" (one decimal); >= 1 min → "M:SS".
+ *  Not code-kit `formatElapsed`: this is the result of a finished run, where short missions differ by tenths; the running clocks use `formatElapsed`. */
 export function formatDuration(ms: number): string {
   if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
   const s = Math.round(ms / 1000);

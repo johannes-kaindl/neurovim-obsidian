@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/obsidian/ObsidianMissionApp.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/ObsidianMissionApp.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote as openInLeaf } from '../../../kit-obsidian/open-note';
 import { App, normalizePath } from 'obsidian';
 import type { MissionApp } from '../core/MissionSession';
@@ -48,7 +48,7 @@ export class ObsidianMissionApp implements MissionApp {
     if (!opened.ok && opened.reason === 'failed') throw new Error(opened.message);
   }
 
-  async noteExists(path: string): Promise<boolean> {
-    return this.app.vault.getFileByPath(normalizePath(path)) !== null;
+  noteExists(path: string): Promise<boolean> {
+    return new Promise((resolve) => resolve(this.app.vault.getFileByPath(normalizePath(path)) !== null));
   }
 }

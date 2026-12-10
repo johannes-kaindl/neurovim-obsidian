@@ -1,12 +1,8 @@
-// vendored from obsidian-kit@0.136.0, src/apps/neurovim/core/MissionHud.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.145.0, src/apps/neurovim/core/MissionHud.tsx — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudRenderProps } from './HudMount';
 import type { MissionObjective } from './missionObjective';
 import { t } from './i18n';
-
-function fmt(ms: number): string {
-  const s = Math.floor(ms / 1000);
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-}
+import { formatElapsed } from '../../../kit/elapsed';
 
 /**
  * The mission's target, open by default and collapsible. Exact strings render as `<code>`
@@ -60,7 +56,7 @@ export function MissionHud(p: HudRenderProps) {
     <div class={`nv-hud nv-${p.scheme}${p.paused ? ' is-paused' : ''}`}>
       <div class="nv-hud-row">
         <span class="nv-hud-mission">{p.id}</span>
-        <span class="nv-hud-timer">{p.paused ? `${fmt(p.elapsedMs)} ⏸` : fmt(p.elapsedMs)}</span>
+        <span class="nv-hud-timer">{p.paused ? `${formatElapsed(p.elapsedMs)} ⏸` : formatElapsed(p.elapsedMs)}</span>
         <span class="nv-hud-keystrokes">{t('hud.keys', p.keystrokes)}</span>
         {p.progress && (
           <span class="nv-hud-progress" title={t('hud.linesTip')}>

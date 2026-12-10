@@ -1,4 +1,4 @@
-import React, { useMemo, useId } from 'react';
+import { useMemo, useId } from 'react';
 
 export type AsciiFilter = 'glitch' | 'scanlines' | 'chromatic' | 'corruption';
 

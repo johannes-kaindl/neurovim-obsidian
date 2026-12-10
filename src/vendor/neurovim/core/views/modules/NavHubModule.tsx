@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Chapter, CHAPTERS, ARC2_CHAPTERS, KATAS, NEXUS_PATH, RAVEN_PATH } from '../../data/chapters';
 import { isChapterUnlocked, getChapterProgress } from '../../utils/chapterNav';
 
