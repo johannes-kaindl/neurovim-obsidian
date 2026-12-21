@@ -179,7 +179,7 @@ Before opening a pull request, please read [`CONTRIBUTING.md`](https://github.co
 
 ## Release
 
-`npm run release <version>` follows the ecosystem's dual-push flow (Forgejo origin + GitHub mirror; the GitHub tag triggers the community-store release). The release tooling itself lives centrally in `../../tools/release/`, so releasing requires the repo to sit inside the `obsidian-plugins/` workspace; building and testing work from a standalone clone. Prerequisites, set up once: a Forgejo repo as `origin`, a `github` remote (`git remote add github git@github.com:<owner>/<repo>.git`), and `~/.forgejo-token`.
+`npm run release <version>` follows the ecosystem's dual-push flow (Forgejo origin + GitHub mirror; the GitHub tag triggers the community-store release). The release tooling itself lives centrally in `../tools/release/`, so releasing requires the repo to sit inside the `obsidian-plugins/` workspace; building and testing work from a standalone clone. Prerequisites, set up once: a Forgejo repo as `origin`, a `github` remote (`git remote add github git@github.com:<owner>/<repo>.git`), and `~/.forgejo-token`.
 
 ## Security
 

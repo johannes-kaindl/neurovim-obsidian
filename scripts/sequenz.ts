@@ -24,12 +24,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { Cdp, attachTo, bereiteInstanzVor, clearNotices, closeExtraLeaves, notices, pollUntil, setAppConfig } from "../../../tools/obsidian-cdp/cdp.js";
-import { Vorbedingung } from "../../../tools/obsidian-cdp/bilanz.js";
-import { boxAround, setWindowSize } from "../../../tools/obsidian-cdp/shot.js";
-import { buildVault, stagingVaultDir } from "../../../tools/obsidian-cdp/vault.js";
-import { konkatListe, sequenzZuGif, sequenzZuMp4, type Schritt } from "../../../tools/obsidian-cdp/sequenz.js";
-import { aufnehmen, ergebnisSchreiben, messzeile } from "../../../tools/obsidian-cdp/sequenz-aufnahme.js";
+import { Cdp, attachTo, bereiteInstanzVor, clearNotices, closeExtraLeaves, notices, pollUntil, setAppConfig } from "../../tools/obsidian-cdp/cdp.js";
+import { Vorbedingung } from "../../tools/obsidian-cdp/bilanz.js";
+import { boxAround, setWindowSize } from "../../tools/obsidian-cdp/shot.js";
+import { buildVault, stagingVaultDir } from "../../tools/obsidian-cdp/vault.js";
+import { konkatListe, sequenzZuGif, sequenzZuMp4, type Schritt } from "../../tools/obsidian-cdp/sequenz.js";
+import { aufnehmen, ergebnisSchreiben, messzeile } from "../../tools/obsidian-cdp/sequenz-aufnahme.js";
 
 const PLUGIN_ID = "neurovim";
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));

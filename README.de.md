@@ -172,7 +172,7 @@ Vor einem Pull Request bitte [`CONTRIBUTING.md`](https://github.com/johannes-kai
 
 ## Release
 
-`npm run release <version>` folgt dem Dual-Push-Ablauf des Ökosystems (Forgejo als origin + GitHub-Spiegel; der Tag auf GitHub stößt den Community-Store-Release an). Das Release-Werkzeug selbst liegt zentral in `../../tools/release/`, ein Release verlangt also, dass das Repo im `obsidian-plugins/`-Arbeitsbereich liegt; Bauen und Testen funktionieren auch in einem alleinstehenden Clone. Einmalige Voraussetzungen: ein Forgejo-Repo als `origin`, ein `github`-Remote (`git remote add github git@github.com:<owner>/<repo>.git`) und `~/.forgejo-token`.
+`npm run release <version>` folgt dem Dual-Push-Ablauf des Ökosystems (Forgejo als origin + GitHub-Spiegel; der Tag auf GitHub stößt den Community-Store-Release an). Das Release-Werkzeug selbst liegt zentral in `../tools/release/`, ein Release verlangt also, dass das Repo im `obsidian-plugins/`-Arbeitsbereich liegt; Bauen und Testen funktionieren auch in einem alleinstehenden Clone. Einmalige Voraussetzungen: ein Forgejo-Repo als `origin`, ein `github`-Remote (`git remote add github git@github.com:<owner>/<repo>.git`) und `~/.forgejo-token`.
 
 ## Sicherheit
 

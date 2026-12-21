@@ -2,7 +2,7 @@
 
 > NeuroVim: Learn Vim by playing a cyberpunk spy-thriller, inside real Obsidian notes. Standalone, Community-Store-ready Obsidian plugin. Vendored game logic from `neurovim-standalone` monorepo.
 
-> **Workspace standards (maintainer-local):** The binding conventions live in `_docs/CONVENTIONS.md` in the maintainer's multi-project workspace, `../../../workspace/_docs` relative to this repo — not part of this repo, ignore if absent in your clone. Model: comply-or-explain.
+> **Workspace standards (maintainer-local):** The binding conventions live in `_docs/CONVENTIONS.md` in the maintainer's multi-project workspace, `../../workspace/_docs` relative to this repo — not part of this repo, ignore if absent in your clone. Model: comply-or-explain.
 
 ## Project character
 
@@ -14,7 +14,7 @@ Plugin ID `neurovim` (display name "NeuroVim"), AGPL-3.0-or-later. TypeScript (E
 - **The app lives in obsidian-kit.** Change it there, then pin and sync (`tools/kit-sync.json`, `npm run styles`); never edit `src/vendor/` by hand. Own code here carries the burden of proof.
 - **The monorepo owns the game logic.** Fix it there, then `npm run vendor`; never edit `src/vendor/neurovim/` by hand.
 - **CM6 packages are external** — never bundle `@codemirror/*`; Obsidian provides them at runtime.
-- **Kit first:** the LLM connection is the kit's `createLlmConnection`; UI follows `../../UI-STANDARD.md`.
+- **Kit first:** the LLM connection is the kit's `createLlmConnection`; UI follows `../UI-STANDARD.md`.
 
 ## Commands
 
@@ -34,7 +34,7 @@ Plugin ID `neurovim` (display name "NeuroVim"), AGPL-3.0-or-later. TypeScript (E
 | Version bump | `npm run version-bump <version>` | package.json + manifest.json + versions.json |
 | Release | `npm run release <version>` | Dual push (Forgejo + GitHub), changelog, tags — only the master session |
 
-> Release tooling lives centrally in `../../tools/release/` — this repo only delegates. A clone without the `obsidian-plugins/` parent directory can build and test, but not release.
+> Release tooling lives centrally in `../tools/release/` — this repo only delegates. A clone without the `obsidian-plugins/` parent directory can build and test, but not release.
 
 ## Conventions
 
@@ -59,15 +59,15 @@ The gotchas to one area live in `.claude/rules/` and load when a file there is r
 - Before you run `npm run vendor` or edit anything under `src/vendor/`: `.claude/rules/vendor.md`.
 - Before you change the module layout or the vendor model: `docs/internal/architecture.md`.
 - Before you take over a "decided on purpose" or a deviation from the guideline: `docs/internal/decisions.md`.
-- Before you run a GUI smoke against a second instance or build a driver: `docs/SMOKE.md`, `../../.claude/rules/gui-smoke-treiber.md`, `../../.claude/rules/obsidian-instanz.md`, `../../.claude/rules/cdp-lock.md`.
-- Before you record README images: `docs/images/README.md`, `../../.claude/rules/readme-shots.md`, skill `readme-shots`.
-- Before a release or a store submission: `../../.claude/rules/release-und-store.md`, skills `plugin-release-setup` and `store-rescan`.
-- Before you change a `styles.css` or UI: `../../.claude/rules/store-css.md`, `../../.claude/rules/ui-bausteine.md`, `../../UI-STANDARD.md`.
+- Before you run a GUI smoke against a second instance or build a driver: `docs/SMOKE.md`, `../.claude/rules/gui-smoke-treiber.md`, `../.claude/rules/obsidian-instanz.md`, `../.claude/rules/cdp-lock.md`.
+- Before you record README images: `docs/images/README.md`, `../.claude/rules/readme-shots.md`, skill `readme-shots`.
+- Before a release or a store submission: `../.claude/rules/release-und-store.md`, skills `plugin-release-setup` and `store-rescan`.
+- Before you change a `styles.css` or UI: `../.claude/rules/store-css.md`, `../.claude/rules/ui-bausteine.md`, `../UI-STANDARD.md`.
 
 ## Memory
 
-- **SDD artifacts live in the cockpit, not in the repo** (CORE-META-14): specs, plans and task reports under `$VAULT/25_Coding/obsidian-plugins/neurovim-obsidian/_SDD/` (maintainer-local). The repo keeps the design essence in `docs/internal/decisions.md` and `CHANGELOG.md`; `docs/superpowers/` does not exist in the repo — do not add anything there.
-- **Cockpit (SSOT for status, tasks, history):** `$VAULT/25_Coding/obsidian-plugins/neurovim-obsidian/neurovim-obsidian.md` (maintainer-local); read it at the start, update it at the end. Tasks in `_Tasks/`, logs in `_Log/<date>.md`.
+- **SDD artifacts live in the cockpit, not in the repo** (CORE-META-14): specs, plans and task reports under `$VAULT/25_Coding/neurovim-obsidian/_SDD/` (maintainer-local). The repo keeps the design essence in `docs/internal/decisions.md` and `CHANGELOG.md`; `docs/superpowers/` does not exist in the repo — do not add anything there.
+- **Cockpit (SSOT for status, tasks, history):** `$VAULT/25_Coding/neurovim-obsidian/neurovim-obsidian.md` (maintainer-local); read it at the start, update it at the end. Tasks in `_Tasks/`, logs in `_Log/<date>.md`.
 - **Never in the repo:** absolute paths outside the repo (`/Users/…`, vault paths) — use placeholders (`$VAULT/…`, `~/…`, repo-relative). Provenance as repo name + `file:line` is welcome. Gate: `scripts/check-no-abs-paths.mjs` (part of `npm test`).
 
 ## Abweichungen von der Leitkonvention
@@ -87,6 +87,6 @@ Reasoned deviations (comply-or-explain); wording and derivation in `docs/interna
 
 This repo lives under the coordination umbrella `<code-workspace>/obsidian-plugins/`.
 
-**Before solving a problem:** check `../../AGENTS.md` (kit-first rule) and `../../REGISTRY.md` (solution registry) — many problems are already solved in sister plugins or in `obsidian-kit`.
+**Before solving a problem:** check `../AGENTS.md` (kit-first rule) and `../REGISTRY.md` (solution registry) — many problems are already solved in sister plugins or in `obsidian-kit`.
 
-**Before any UI work** (views, modals, settings tabs, CSS): `../../UI-STANDARD.md` is binding (Obsidian-native first, one frontend per plugin, theme CSS variables only).
+**Before any UI work** (views, modals, settings tabs, CSS): `../UI-STANDARD.md` is binding (Obsidian-native first, one frontend per plugin, theme CSS variables only).

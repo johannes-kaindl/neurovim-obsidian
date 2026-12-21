@@ -25,11 +25,11 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
-import { Cdp, attachTo, bereiteInstanzVor, closeExtraLeaves, pollUntil, schliesseDialog, schliesseEinstellungen } from "../../../tools/obsidian-cdp/cdp.js";
-import { startLlmStub } from "../../../tools/obsidian-cdp/llm-stub.js";
-import { Vorbedingung } from "../../../tools/obsidian-cdp/bilanz.js";
-import { boxOf, capture, setWindowSize, writeShot, type Rect } from "../../../tools/obsidian-cdp/shot.js";
-import { buildVault, stagingVaultDir } from "../../../tools/obsidian-cdp/vault.js";
+import { Cdp, attachTo, bereiteInstanzVor, closeExtraLeaves, pollUntil, schliesseDialog, schliesseEinstellungen } from "../../tools/obsidian-cdp/cdp.js";
+import { startLlmStub } from "../../tools/obsidian-cdp/llm-stub.js";
+import { Vorbedingung } from "../../tools/obsidian-cdp/bilanz.js";
+import { boxOf, capture, setWindowSize, writeShot, type Rect } from "../../tools/obsidian-cdp/shot.js";
+import { buildVault, stagingVaultDir } from "../../tools/obsidian-cdp/vault.js";
 
 const PLUGIN_ID = "neurovim";
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
