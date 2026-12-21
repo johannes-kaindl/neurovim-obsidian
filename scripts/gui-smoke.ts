@@ -34,11 +34,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { fakeManagerAendereMit } from "../../tools/obsidian-cdp/fake-manager.js";
-import { Cdp, attachTo, beimAbbruch, bereiteInstanzVor, entferneFakeManager, installFakeManager, closeExtraLeaves, istAbgebrochen, ladePluginNeu, pollUntil, releaseAlwaysOnTop, requireVisible, schliesseDialog, schliesseEinstellungen, setAppConfig, setPluginSetting, warteAufFakeManagerHoerer } from "../../tools/obsidian-cdp/cdp.js";
-import { startLlmStub } from "../../tools/obsidian-cdp/llm-stub.js";
-import { createBilanz, parseArgs, runDriver, Vorbedingung } from "../../tools/obsidian-cdp/bilanz.js";
-import { buildHerkunft, buildVault, requireEigenerBuild, stagingVaultDir } from "../../tools/obsidian-cdp/vault.js";
+import { fakeManagerAendereMit } from "../../../tools/obsidian-cdp/fake-manager.js";
+import { Cdp, attachTo, beimAbbruch, bereiteInstanzVor, entferneFakeManager, installFakeManager, closeExtraLeaves, istAbgebrochen, ladePluginNeu, pollUntil, releaseAlwaysOnTop, requireVisible, schliesseDialog, schliesseEinstellungen, setAppConfig, setPluginSetting, warteAufFakeManagerHoerer } from "../../../tools/obsidian-cdp/cdp.js";
+import { startLlmStub } from "../../../tools/obsidian-cdp/llm-stub.js";
+import { createBilanz, parseArgs, runDriver, Vorbedingung } from "../../../tools/obsidian-cdp/bilanz.js";
+import { buildHerkunft, buildVault, requireEigenerBuild, stagingVaultDir } from "../../../tools/obsidian-cdp/vault.js";
 
 const PLUGIN_ID = "neurovim";
 /** R7c: ein Gemma-4-Modellname (die Familie liest der Kit aus dem Namen) und die gemma-förmige Antwort des Stubs. */
