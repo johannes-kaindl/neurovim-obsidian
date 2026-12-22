@@ -26,6 +26,7 @@ const ctx = await esbuild.context({
   format: 'cjs',
   target: 'es2018',
   logLevel: 'info',
+  minify: prod,
   sourcemap: prod ? false : 'inline',
   treeShaking: true,
   outfile: 'main.js',
