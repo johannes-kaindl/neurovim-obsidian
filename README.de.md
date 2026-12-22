@@ -85,21 +85,25 @@ M-02  unlocked  Basic Navigation — hjkl
 
 ## Konfiguration
 
-Einstellungen → NeuroVim, gegliedert in **Missions**, **Appearance** und **CIPHER uplink**; jede Gruppe merkt sich, ob du sie offen oder geschlossen gelassen hast.
+Einstellungen → NeuroVim, eine Seite mit den Abschnitten **Missionen**, **Ablage**, **Darstellung** und **Verbindung**.
 
 ### Missionen
 
-- **Mission folder** — wo Wegwerf-Missionsnotizen angelegt werden (Vorgabe `_neurovim/`).
-- **Hide mission folder** — blendet ihn im Datei-Explorer aus (nur die Anzeige; der Ordner existiert weiter und synct weiter). Standardmäßig aus.
 - **Auto Vim mode** — schaltet Obsidians Vim-Modus ein, solange eine Mission läuft, und stellt deine vorherige Einstellung danach wieder her. Beachte: das ändert für diese Dauer deine *globale* Editor-Einstellung.
-- **Open pane on startup** — standardmäßig aus; der Bereich öffnet sich nur auf Zuruf.
 - **Paused reminder after** — Minuten, die eine pausierte Mission ruhen darf, bevor die schwebende Erinnerung erscheint; `0` schaltet sie ab. In der Statusleiste erscheint eine pausierte Mission ohnehin immer.
 - **Record run traces** — siehe [Aufzeichnungen & Privatsphäre](#aufzeichnungen--privatsphäre).
 
+### Ablage
+
+- **Mission folder** — wo Wegwerf-Missionsnotizen angelegt werden (Vorgabe `_neurovim/`).
+- **Hide mission folder** — blendet ihn im Datei-Explorer aus (nur die Anzeige; der Ordner existiert weiter und synct weiter). Standardmäßig aus.
+
 ### Darstellung
 
+- **Open pane on startup** — standardmäßig aus; der Bereich öffnet sich nur auf Zuruf.
 - **HUD placement** — wo die Missionssteuerung (Uhr, Submit/Reset/Abort) während einer Mission erscheint. Der schwebende Kasten lässt sich pro Mission über sein ×-Symbol schließen.
 - **CRT color scheme** — an: ein fester Cyberpunk-Look (dunkler Hintergrund, Phosphorgrün), themenunabhängig und immer lesbar. Aus: adaptive Farben, die sich in dein helles oder dunkles Obsidian-Theme einfügen.
+- **Statusleiste** — zeigt den Missions-Timer in der Statusleiste; standardmäßig an.
 
 ### CIPHER-Uplink
 

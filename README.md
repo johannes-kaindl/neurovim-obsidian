@@ -92,21 +92,25 @@ $ obsidian vault=<vault> neurovim:lore id=LOOT-09 format=json
 
 ## Configuration
 
-Settings → NeuroVim, grouped into **Missions**, **Appearance**, and **CIPHER uplink**; each section remembers whether you left it open or closed.
+Settings → NeuroVim, one page with the sections **Missions**, **Storage**, **Appearance**, and **Connection**.
 
 ### Missions
 
-- **Mission folder** — where throwaway mission notes are created (default `_neurovim/`).
-- **Hide mission folder** — hides it in the file explorer (display only; the folder still exists and still syncs). Off by default.
 - **Auto Vim mode** — turn Obsidian's Vim mode on while a mission is active and restore your previous setting when it ends. Note that this changes your *global* editor Vim setting for the duration.
-- **Open pane on startup** — off by default; the pane opens only when you ask for it.
 - **Paused reminder after** — minutes a paused mission may sit before the floating reminder appears; `0` disables it. A paused mission always shows in the status bar either way.
 - **Record run traces** — see [Run traces & privacy](#run-traces--privacy).
 
+### Storage
+
+- **Mission folder** — where throwaway mission notes are created (default `_neurovim/`).
+- **Hide mission folder** — hides it in the file explorer (display only; the folder still exists and still syncs). Off by default.
+
 ### Appearance
 
+- **Open pane on startup** — off by default; the pane opens only when you ask for it.
 - **HUD placement** — where mission control (timer, submit/reset/abort) appears during a mission. The floating box can also be dismissed per mission via its × button.
 - **CRT color scheme** — on: a fixed cyberpunk look (dark background, phosphor green), theme-independent and always legible. Off: adaptive colors that blend into your light/dark Obsidian theme.
+- **Status bar** — shows the mission timer in the status bar; on by default.
 
 ### CIPHER uplink
 
