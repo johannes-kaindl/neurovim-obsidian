@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Changed
+
+- Smaller download: the release build is now minified.
+- README: settings screenshot updated to the current settings page.
+- Internal: updated the vendored obsidian-kit and code-kit modules.
+
 ## [0.22.1] — 2026-12-10
 
 ### Changed
