@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.159.6, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.160.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudPlacement } from './hudPlacement';
 import { normalizeVaultDir } from '../../../kit/vault-path';
 import { fillMissingRowModels, migrateEndpointList, type EndpointConfig } from '../../../kit/endpoint_config';

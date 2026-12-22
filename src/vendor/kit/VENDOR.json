@@ -1,11 +1,11 @@
 {
   "source": "code-kit",
-  "version": "0.129.2",
-  "sha": "4a23495",
-  "vendored": "clipboard.ts, anthropic-wire.ts, elapsed.ts, embed-prefix.ts, backend-probe.ts, capabilities.ts, embeddings-client.ts, endpoint.ts, endpoint_config.ts, endpoint_diagnostics.ts, error-message.ts, error_body.ts, i18n.ts, local-stamp.ts, model-choice.ts, model-context.ts, model-list-cache.ts, reasoning.ts, redact.ts, sampling-profiles.ts, secrets.ts, slug.ts, sse.ts, think-splitter.ts, timeout.ts, ensure-dir.ts, fold-case.ts, regexp-escape.ts, is-record.ts, cli-contract.ts, text-clip.ts, filename-template.ts, frontmatter-field.ts, iso-date.ts, list-summary.ts, llm-answer.ts, loopback.ts, string-list.ts, validate-input.ts",
+  "version": "0.131.0",
+  "sha": "bd1495a",
+  "vendored": "clipboard.ts, anthropic-wire.ts, elapsed.ts, embed-prefix.ts, backend-probe.ts, capabilities.ts, embeddings-client.ts, endpoint.ts, endpoint_config.ts, endpoint_diagnostics.ts, error-message.ts, error_body.ts, i18n.ts, local-stamp.ts, model-choice.ts, model-context.ts, model-list-cache.ts, reasoning.ts, redact.ts, sampling-profiles.ts, secrets.ts, slug.ts, sse.ts, think-splitter.ts, timeout.ts, ensure-dir.ts, fold-case.ts, regexp-escape.ts, is-record.ts, cli-contract.ts, text-clip.ts, filename-template.ts, frontmatter-field.ts, iso-date.ts, list-summary.ts, llm-answer.ts, loopback.ts, string-list.ts, validate-input.ts, race-abort.ts",
   "note": "Verbatim snapshot. Pins in tools/kit-sync.json, re-vendor via tools/sync-kit.sh (zentrales kit-sync im Dach). Never hand-edit. obsidian/clock.ts + obsidian/collapsible.ts + obsidian/endpoint-list.ts + obsidian/model-picker.ts liegen in ../kit-obsidian/, siehe dortige VENDOR.json.",
-  "obsidian_kit_version": "0.159.6",
-  "obsidian_kit_sha": "45115c7",
-  "obsidian_kit_vendored": "folder-hide.ts, endpoint-secret-hook.ts, endpoint-source.ts, override-guard.ts, link-target.ts, output-target.ts, shared-settings.ts, unknown-overrides.ts, vault-path.ts",
+  "obsidian_kit_version": "0.160.0",
+  "obsidian_kit_sha": "4e7ead8",
+  "obsidian_kit_vendored": "folder-hide.ts, endpoint-origin.ts, endpoint-secret-hook.ts, endpoint-source.ts, override-guard.ts, link-target.ts, output-target.ts, shared-settings.ts, unknown-overrides.ts, vault-path.ts",
   "license": "AGPL-3.0-or-later"
 }

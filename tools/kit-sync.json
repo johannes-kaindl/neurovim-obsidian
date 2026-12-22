@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.159.6"
+      "ref": "0.160.0"
     },
     "code-kit": {
-      "ref": "0.129.2"
+      "ref": "0.131.0"
     }
   },
   "targets": [
@@ -58,7 +58,8 @@
         "llm-answer",
         "loopback",
         "string-list",
-        "validate-input"
+        "validate-input",
+        "race-abort"
       ]
     },
     {
@@ -66,7 +67,8 @@
       "source": "obsidian-kit",
       "from": "src/pure",
       "modules": [
-        "folder-hide"
+        "folder-hide",
+        "endpoint-origin"
       ]
     },
     {
@@ -140,7 +142,8 @@
         "cli-actions",
         "settings-overview",
         "expose-seam",
-        "shared-settings"
+        "shared-settings",
+        "external-settings"
       ],
       "rewrite": [
         [

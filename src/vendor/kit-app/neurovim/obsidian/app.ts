@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.159.6, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.160.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote } from '../../../kit-obsidian/open-note';
 import { openSidebarView } from '../../../kit-obsidian/sidebar-view';
 import { Notice, MarkdownView, type Plugin } from 'obsidian';
@@ -152,6 +152,8 @@ export class NeuroVimApp {
   private hubTab: HubTab = 'nexus';
   private guideQuery = '';
 
+  private externalTab: NeuroVimSettingTab | null = null;
+
   async load(): Promise<void> {
     // FIRST: before any command, ribbon icon, view or settings tab resolves a text.
     initPluginLanguage();
@@ -227,6 +229,7 @@ export class NeuroVimApp {
     this.plugin.registerEvent(this.plugin.app.workspace.on('active-leaf-change', () => this.countKeystrokesIn(activeDocument)));
 
     const settingTab = new NeuroVimSettingTab(this.plugin.app, this.plugin as NeuroVimPlugin);
+    this.externalTab = settingTab;
     this.plugin.addSettingTab(settingTab);
     this.plugin.register(() => { settingTab.dispose(); });
     // Not before the layout is ready: the target document is the main window's (rootSplit.doc), and
@@ -395,6 +398,19 @@ export class NeuroVimApp {
    *  no handle yet; the install picks the settings up then. */
   applyMissionFolderVisibility(): void {
     this.folderHide?.update(this.settings.missionFolder, this.settings.hideMissionFolder);
+  }
+
+  /** data.json kam von außen (Sync): derselbe Prüfweg wie beim Start; abhängige Zustände und der Einstellungs-Tab ziehen nach. */
+  async reloadSettings(raw: Record<string, unknown>): Promise<void> {
+    // Aus dem übergebenen Stand, nie ein zweites Mal lesen: eine halbe Datei ergäbe Vorgaben statt XP und Missionen.
+    const data = await loadPluginData(new ObsidianStorage({ loadData: () => Promise.resolve(raw) } as unknown as Plugin));
+    Object.assign(this.settings, mergeStoredSettings((raw as StoredBlob).__settings));
+    this.data = data;
+    this.llm.invalidate();
+    this.statusBar.setVisible(this.settings.showStatusBar);
+    this.applyMissionFolderVisibility();
+    this.repaint();
+    this.externalTab?.update();
   }
 
   /** Persist PluginData + settings under one data.json blob. */
