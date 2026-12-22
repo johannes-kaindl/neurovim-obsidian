@@ -28,7 +28,7 @@ import { join } from "node:path";
 import { Cdp, attachTo, bereiteInstanzVor, closeExtraLeaves, pollUntil, schliesseDialog, schliesseEinstellungen } from "../../../tools/obsidian-cdp/cdp.js";
 import { startLlmStub } from "../../../tools/obsidian-cdp/llm-stub.js";
 import { Vorbedingung } from "../../../tools/obsidian-cdp/bilanz.js";
-import { boxOf, capture, setWindowSize, writeShot, type Rect } from "../../../tools/obsidian-cdp/shot.js";
+import { boxOf, capture, setWindowSize, withMetrics, writeShot, type Rect } from "../../../tools/obsidian-cdp/shot.js";
 import { buildVault, stagingVaultDir } from "../../../tools/obsidian-cdp/vault.js";
 
 const PLUGIN_ID = "neurovim";
@@ -282,22 +282,26 @@ const SHOTS: Shot[] = [
           await setWindowSize(win, 1000, 1300);
           await sleep(800);
         }
-        // The tab is taller than any screen: start at the "Record run traces" card (then Appearance: HUD placement,
-        // colour scheme) so the CIPHER uplink section with its endpoint list follows below.
-        await win.evaluate(`
-          const h = [...document.querySelectorAll('.setting-item-name')].find((e) => /^\\s*Record run traces\\s*$/.test(e.textContent || ''));
-          if (h) { const row = h.closest('.setting-item'); (row || h).scrollIntoView({ block: 'start' }); const c = document.querySelector('.vertical-tab-content'); if (c) c.scrollTop += 16; }
-          await new Promise((r) => setTimeout(r, 500));
-          return true;
-        `);
+        // The overview fits one page since 0.22.0 (sections Missions, Storage, Appearance, Connection): measure the tab and simulate that height, then cut after the last child.
         // The context line of the endpoint row arrives after the probe — wait for it, or the picture is early.
         // Bewusst weiches Warten: ohne Kontextzeile (Sonde ohne Kontext) ist das Bild trotzdem richtig, nur frueher. Darum `pollUntil` mit
         // ausgewertetem Ergebnis statt `requireUntil`, und die Wartezeit steht im Log, wenn sie ablief.
         const kontextZeile = await pollUntil<boolean>(win, "return document.querySelector('.okit-ep-context') ? true : null;", 10_000, 300).catch(() => null);
         if (kontextZeile === null) console.log("  ! settings.png: die Kontextzeile der Endpunkt-Zeile erschien in 10 s nicht — Bild ohne sie aufgenommen");
-        await sleep(300);
-        const box = await visibleBox(win, asModal ? ".modal.mod-settings" : ".vertical-tab-content", 0);
-        return await capture(win, box ?? undefined);
+        const hoehe = await win.evaluate<number>("return Math.ceil(document.querySelector('.vertical-tab-content').scrollHeight);");
+        return await withMetrics(win, 1000, hoehe + 120, async () => {
+          await sleep(900);
+          const box = await win.evaluate<Rect | null>(`
+            const c = document.querySelector('.vertical-tab-content');
+            if (!c) return null;
+            c.scrollTop = 0;
+            const kinder = [...c.children].filter((k) => k.getBoundingClientRect().height > 0);
+            const r = c.getBoundingClientRect();
+            const l = kinder[kinder.length - 1].getBoundingClientRect();
+            return { x: Math.floor(r.left), y: Math.floor(r.top), width: Math.ceil(r.width), height: Math.ceil(l.bottom - r.top) + 16 };
+          `);
+          return await capture(win, box ?? undefined, 2);
+        });
       } finally {
         if (asModal) await schliesseEinstellungen(cdp);
         else { await win.evaluate("window.close(); return true;").catch(() => undefined); win.close(); }
@@ -422,6 +426,7 @@ async function main(): Promise<void> {
           outDir: OUT_DIR,
           captureWidth: CAPTURE_WIDTH,
           thumbWidth: THUMB_WIDTH,
+          thumb: shot.name === "settings.png",
         });
         console.log(`✅ ${info}`);
       } catch (err) {

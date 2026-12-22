@@ -124,7 +124,9 @@ If the **LLM Endpoint Manager** plugin is installed, the endpoints (and their ke
 - **Request** — what CIPHER sends with each question: sampling values (temperature, top_p, top_k, …) and the thinking level. The defaults come from a profile table per model family (Qwen, Gemma, gpt-oss) and backend, so a model gets the settings its vendor recommends instead of one fixed set for all. The section (collapsed by default) shows what is sent and what has an effect, lets you override a value per model family, and lists the last request and any deviations seen this session. Thinking is off by default, which is the faster path: CIPHER answers straight away instead of deliberating; set a level to let the model reason first. gpt-oss cannot be switched off entirely, so its lowest level is sent.
 - **API key** — optional, for endpoints that require one. It is kept in Obsidian's keychain, not in the plugin's `data.json`; a key from an earlier version moves there the first time CIPHER connects (or when you open these settings).
 
-<img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/settings.png" width="820" alt="The NeuroVim settings: the Appearance section with HUD placement and the CRT colour scheme, followed by the CIPHER uplink section with an active endpoint and its model">
+<a href="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/settings.png"><img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/thumbs/settings.png" width="380" alt="NeuroVim settings on one page: the help row and the sections Missions, Storage, Appearance (with the Status bar row) and Connection with an active CIPHER endpoint"></a>
+
+<sub>Click the preview for the full page.</sub>
 
 <img src="https://raw.githubusercontent.com/johannes-kaindl/neurovim-obsidian/main/docs/images/archive.png" width="412" alt="The ARCHIVE tab: a recovered loot artifact next to locked ones, each showing the level needed to unlock it">
 
