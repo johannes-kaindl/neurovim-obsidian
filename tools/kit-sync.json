@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.145.0"
+      "ref": "0.159.6"
     },
     "code-kit": {
-      "ref": "0.120.0"
+      "ref": "0.129.2"
     }
   },
   "targets": [
@@ -50,7 +50,15 @@
         "regexp-escape",
         "is-record",
         "cli-contract",
-        "text-clip"
+        "text-clip",
+        "filename-template",
+        "frontmatter-field",
+        "iso-date",
+        "list-summary",
+        "llm-answer",
+        "loopback",
+        "string-list",
+        "validate-input"
       ]
     },
     {
@@ -69,7 +77,11 @@
         "endpoint-secret-hook",
         "endpoint-source",
         "override-guard",
-        "link-target"
+        "link-target",
+        "output-target",
+        "shared-settings",
+        "unknown-overrides",
+        "vault-path"
       ],
       "rewrite": [
         [
@@ -126,7 +138,9 @@
         "resolve-link",
         "sidebar-view",
         "cli-actions",
-        "settings-overview"
+        "settings-overview",
+        "expose-seam",
+        "shared-settings"
       ],
       "rewrite": [
         [

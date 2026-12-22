@@ -1,4 +1,5 @@
-// vendored from obsidian-kit@0.145.0, src/apps/neurovim/core/paths.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/apps/neurovim/core/paths.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+import { joinVaultPath } from '../../../kit/vault-path';
 import { slugify } from '../../../kit/slug';
 
 /** Filesystem-/vault-safe slug: "M-01" + "The Three Modes" → "M-01-The-Three-Modes".
@@ -12,7 +13,5 @@ export function missionNoteSlug(id: string, title: string): string {
 
 /** Full vault-relative note path for a mission's throwaway working copy. */
 export function missionNotePath(folder: string, id: string, title: string): string {
-  const dir = folder.replace(/\/+$/, '');
-  const slug = missionNoteSlug(id, title);
-  return `${dir}/${slug}.md`.replace(/\/+/g, '/').replace(/^\//, '');
+  return joinVaultPath(folder, `${missionNoteSlug(id, title)}.md`);
 }

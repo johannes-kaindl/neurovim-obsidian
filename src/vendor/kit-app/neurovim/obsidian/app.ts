@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.145.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote } from '../../../kit-obsidian/open-note';
 import { openSidebarView } from '../../../kit-obsidian/sidebar-view';
 import { Notice, MarkdownView, type Plugin } from 'obsidian';

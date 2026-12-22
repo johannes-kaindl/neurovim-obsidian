@@ -1,10 +1,11 @@
-// vendored from obsidian-kit@0.145.0, src/apps/neurovim/index.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/apps/neurovim/index.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** NeuroVim als App im Kit (Welle 42, reiner Umzug): der Einstieg `mountNeuroVim(plugin)`. Das Plugin trägt nur noch Manifest, `main.ts` (`extends Plugin`, ruft `mountNeuroVim`), `styles.css` (Kopie von `NEUROVIM_CSS` aus `./styles`, nicht aus diesem Index),
  *  den eigenen Abzug des Spielkerns (`src/vendor/neurovim`, aus neurovim-standalone; `@neurovim/core` und `@neurovim/content` sind nackte Bezeichner, die der Konsument per Alias auflöst), Doku, GUI-Smoke und Aufnahme-Treiber.
  *  Vendort wird `src/apps/neurovim/` über `tools/kit-sync` nach `src/vendor/kit-app/neurovim/`. Kein Export über das Haupt-Barrel.
  *
  *  Die Naht für Treiber und Tests bleibt, wie sie am Plugin war ({@link SEAM}). Muster: vault-crews. */
 import type { Plugin } from "obsidian";
+import { exposeSeam } from "../../kit-obsidian/expose-seam";
 import { NeuroVimApp } from "./obsidian/app";
 
 export { NeuroVimApp } from "./obsidian/app";
@@ -22,28 +23,12 @@ export const SEAM = [
 /** Das Plugin, wie der Einstellungs-Tab und die Treiber es sehen: ein Obsidian-Plugin mit der Naht. */
 export type NeuroVimPlugin = Plugin & Pick<NeuroVimApp, "settings" | "llm" | "saveSettings" | "applyMissionFolderVisibility">;
 
-function exposeSeam(plugin: Plugin, app: NeuroVimApp): void {
-  const target = app as unknown as Record<string, unknown>;
-  const props: PropertyDescriptorMap = {};
-  for (const name of SEAM) {
-    props[name] = {
-      get: (): unknown => {
-        const value = target[name];
-        return typeof value === "function" ? (value as (...args: unknown[]) => unknown).bind(app) : value;
-      },
-      set: (value: unknown): void => { target[name] = value; },
-      configurable: true,
-    };
-  }
-  Object.defineProperties(plugin, props);
-}
-
 /** Baut die App und legt die Naht ans Plugin; geladen ist damit noch nichts (die mitgezogenen Tests bauen das Plugin ohne `onload`, wie vorher). Das Entladen der App hängt als ERSTE Abmeldung am Plugin:
  *  Obsidian 1.15.1 ruft die `register`-Rückrufe beim Entladen von hinten (`e.pop()()`, gelesen in `app.js` der 1.15.1), danach `onunload` — so läuft es wie das alte `onunload` nach allen anderen. */
 export function attachNeuroVim(plugin: Plugin): NeuroVimApp {
   const app = new NeuroVimApp(plugin);
   plugin.register(() => { app.unload(); });
-  exposeSeam(plugin, app);
+  exposeSeam(plugin, app, SEAM);
   return app;
 }
 

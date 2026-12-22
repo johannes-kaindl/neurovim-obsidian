@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.145.0, src/apps/neurovim/core/BundledContent.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/apps/neurovim/core/BundledContent.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { listMissions, getMission, getLore } from '@neurovim/content';
 import type { ContentPort, MissionSummary, MissionDoc, LoreDoc } from '@neurovim/core';
 

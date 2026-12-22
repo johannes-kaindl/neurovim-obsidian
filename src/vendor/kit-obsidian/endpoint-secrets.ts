@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.145.0, src/obsidian/endpoint-secrets.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/obsidian/endpoint-secrets.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** Schlüsselbund für die LOKALE Endpunkt-Liste eines Plugins ohne Endpoint-Manager.
  *
  *  Die Liste persistiert `secretId` statt `apiKey`; der Schlüssel lebt im Obsidian-Schlüsselbund
@@ -8,9 +8,15 @@
  *  Namensraum: jeder Schlüssel einer Zeile heißt `<pluginId>-ep-<uuid>`. Eine `secretId`, die in
  *  `data.json` steht (und über Vault-Sync von außen kommen kann), wird nur gelesen oder
  *  geschrieben, wenn sie in diesem Namensraum liegt — sonst könnte eine präparierte Zeile das
- *  Geheimnis eines anderen Plugins als Bearer an eine fremde URL schicken. */
+ *  Geheimnis eines anderen Plugins als Bearer an eine fremde URL schicken.
+ *
+ *  Der Namensraum gilt je Plugin, nicht je Liste. Wer zwei Listen führt, gibt jedem Weg dieses Moduls, der den Schlüsselbund
+ *  schreibt oder löscht, die jeweils andere als `other` mit, damit eine kopierte oder präparierte Zeile den Schlüssel der
+ *  Nachbarliste weder überschreibt noch löscht. */
 import type { App } from "obsidian";
 import { secretIdFor, type SecretStore } from "../kit/secrets";
+import { errorMessage } from "../kit/error-message";
+import { isRecord } from "../kit/is-record";
 import { obsidianSecretStore, secretStorageAvailable } from "./secrets";
 import { ensureEndpointIds, hydrateEndpointSecrets, migrateEndpointSecrets, type EndpointConfig } from "../kit/endpoint_config";
 import type { EndpointSecretHook } from "../kit/endpoint-secret-hook";
@@ -63,6 +69,9 @@ export interface LocalEndpointSecretsOptions<T extends EndpointConfig> {
   getList(): T[];
   /** Übernimmt die geänderte Liste in die Settings; gespeichert wird danach von der Liste. */
   setList(eps: T[]): void;
+  /** Die übrigen Endpunkt-Listen desselben Plugins. Einen Eintrag, den dort (oder in einer anderen Zeile dieser Liste) eine
+   *  `secretId` belegt, überschreibt `set` nicht (die Zeile bekommt eine neue `id`), und `clear`/`release` löschen ihn nicht. */
+  other?(): readonly EndpointConfig[];
 }
 
 /** Default-Hook für `buildEndpointList`: Schlüssel über `app.secretStorage`, Liste trägt nur
@@ -74,6 +83,9 @@ export function localEndpointSecrets<T extends EndpointConfig = EndpointConfig>(
   const available = secretStorageAvailable(o.app);
   const store = available ? scopedSecretStore(obsidianSecretStore(o.app), o.pluginId) : null;
   const prefix = endpointSecretPrefix(o.pluginId);
+  const inOtherList = (secretId: string): boolean => (o.other?.() ?? []).some((e) => e.secretId === secretId);
+  const inOtherRow = (list: readonly T[], index: number, secretId: string): boolean =>
+    list.some((e, i) => i !== index && e.secretId === secretId) || inOtherList(secretId);
 
   return {
     available,
@@ -88,10 +100,12 @@ export function localEndpointSecrets<T extends EndpointConfig = EndpointConfig>(
       const list = ensureEndpointIds(dropForeignIds(o.getList()), newId) as T[];
       const e = list[index];
       if (!e?.id) { resolve(); return; }
-      const secretId = e.secretId && inScope(o.pluginId, e.secretId) ? e.secretId : secretIdFor(prefix, e.id);
+      let id = e.id;
+      let secretId = e.secretId && inScope(o.pluginId, e.secretId) ? e.secretId : secretIdFor(prefix, id);
+      if (inOtherRow(list, index, secretId)) { id = newId(); secretId = secretIdFor(prefix, id); }
       store.set(secretId, value);
       const { apiKey: _drop, ...rest } = e;
-      list[index] = { ...rest, secretId } as T;
+      list[index] = { ...rest, id, secretId } as T;
       o.setList(list);
       resolve();
     }),
@@ -99,27 +113,127 @@ export function localEndpointSecrets<T extends EndpointConfig = EndpointConfig>(
       const list = [...o.getList()];
       const e = list[index];
       if (e) {
-        if (store && e.secretId) store.delete(e.secretId);
+        if (store && e.secretId && !inOtherRow(list, index, e.secretId)) store.delete(e.secretId);
         const { apiKey: _a, secretId: _s, ...rest } = e;
         list[index] = rest as T;
         o.setList(list);
       }
       resolve();
     }),
+    // Gerufen, solange die Zeile noch in der Liste steht: erst ein ZWEITER Treffer ist eine fremde Zeile.
     release(cfg) {
-      if (store && cfg.secretId) store.delete(cfg.secretId);
+      const id = cfg.secretId;
+      if (!store || !id) return;
+      if (o.getList().filter((e) => e.secretId === id).length > 1 || inOtherList(id)) return;
+      store.delete(id);
     },
   };
 }
 
+/** Zwei Zeilen, die auf denselben Schlüsselbund-Eintrag zielen (doppelte `id`, kopierte `secretId`), überschrieben sich beim
+ *  Migrieren: der zweite Schlüssel ersetzte den ersten, dessen Klartext schon weg war. Eine Zeile mit Klartext, deren Ziel belegt
+ *  ist, bekommt deshalb eine neue `id`. Belegt ist zuerst jeder Eintrag einer Zeile OHNE Klartext (ihr Schlüssel liegt nur dort),
+ *  dann in Listenreihenfolge der jeder früheren Zeile mit Klartext. Eine `secretId` außerhalb des Namensraums verliert eine Zeile
+ *  mit Klartext: code-kit übernähme jede mit passendem Präfix, der Store wiese sie ab, und der Klartext bliebe für immer stehen. */
+function separateSharedSecrets<T extends EndpointConfig>(pluginId: string, list: T[], other: readonly EndpointConfig[]): T[] {
+  const prefix = endpointSecretPrefix(pluginId);
+  const claimed = new Set([...list, ...other].filter((e) => !e.apiKey?.trim()).map((e) => e.secretId));
+  return list.map((row) => {
+    if (!row.apiKey?.trim()) return row;
+    let e = row;
+    if (e.secretId && !inScope(pluginId, e.secretId)) {
+      const { secretId: _unusable, ...rest } = e;
+      e = rest as T;
+    }
+    const target = e.secretId || (e.id ? secretIdFor(prefix, e.id) : undefined);
+    if (target === undefined) return e;
+    if (!claimed.has(target)) { claimed.add(target); return e; }
+    const { secretId: _drop, ...rest } = e;
+    return { ...rest, id: newId() } as T;
+  });
+}
+
 /** Verschiebt Klartext-Schlüssel der lokalen Liste in den Schlüsselbund. Ohne Schlüsselbund
- *  bleibt alles, wie es ist — es wird nie ein Schlüssel verworfen, der nicht gespeichert wurde. */
+ *  bleibt alles, wie es ist — es wird nie ein Schlüssel verworfen, der nicht gespeichert wurde.
+ *  `other`: die übrigen Listen desselben Plugins; deren Schlüsselbund-Einträge gelten als belegt. */
 export function migrateLocalEndpoints<T extends EndpointConfig>(
-  app: App, pluginId: string, list: T[],
+  app: App, pluginId: string, list: T[], opts: { other?: readonly EndpointConfig[] } = {},
 ): { list: T[]; changed: boolean } {
   if (!secretStorageAvailable(app)) return { list, changed: false };
   const store = scopedSecretStore(obsidianSecretStore(app), pluginId);
-  return migrateEndpointSecrets(dropForeignIds(list), store, endpointSecretPrefix(pluginId), newId) as { list: T[]; changed: boolean };
+  const rows = separateSharedSecrets(pluginId, dropForeignIds(list), opts.other ?? []);
+  return migrateEndpointSecrets(rows, store, endpointSecretPrefix(pluginId), newId) as { list: T[]; changed: boolean };
+}
+
+/** Nur die Migration, ohne Hydrierung: für den Fall, dass die lokale Liste ruht (Endpoint-Manager aktiv, `managerOnly`) oder
+ *  beim Laden niemand sie auflöst. Liest die Liste über `list`, speichert die bereinigte über `persist` — nur wenn sich ein
+ *  Schlüssel bewegt hat. Wirft nie: scheitert Lesen oder Speichern, bleibt der Klartext in `data.json`, die Konsole nennt es,
+ *  und der nächste Start versucht es erneut. `createLlmConnection` ruft das selbst; ein Plugin ohne die Verbindung ruft es am
+ *  Ende seines `onload`. */
+export function migrateStoredEndpoints<T extends EndpointConfig>(o: {
+  app: App; pluginId: string; list(): T[]; persist(list: T[]): void | Promise<void>; other?(): readonly EndpointConfig[];
+}): void {
+  const warn = (e: unknown): void => {
+    console.warn(`${o.pluginId}: could not move endpoint API keys out of data.json, trying again later: ${errorMessage(e)}`);
+  };
+  try {
+    const list = o.list();
+    if (!list.some((e) => e.apiKey?.trim())) return;
+    const m = migrateLocalEndpoints(o.app, o.pluginId, list, { other: o.other?.() ?? [] });
+    if (m.changed) void Promise.resolve(o.persist(m.list)).catch(warn);
+  } catch (e) {
+    warn(e);
+  }
+}
+
+/** Wie {@link migrateStoredEndpoints}, aber auf den Zeilen, wie sie in `data.json` stehen, vor jeder Prüfung: für den Fall, dass beim Laden Zeilen verworfen werden und das
+ *  Speichern der geprüften Liste sie aus `data.json` entfernte. Angefasst wird nur ein Objekt mit nicht leerem String-`apiKey` und einer `id`, die ein Text ist oder fehlt (eine
+ *  fehlende oder fremde bekommt wie bei {@link migrateLocalEndpoints} eine neue); es verliert `apiKey` und bekommt `id` und `secretId`. Jede andere Zeile, auch eine ungültige,
+ *  geht als dasselbe Objekt an `persist`. Ohne Schlüsselbund, der den Wert nachweislich zurückgibt, bleibt die Zeile. Wirft nie.
+ *
+ *  Vor dem Prüfen der Einstellungen rufen und mit den zurückgegebenen `rows` weiterladen: wer danach den alten Stand speichert, schreibt den Klartext wieder hin. */
+export function migrateRawEndpointKeys(o: {
+  app: App; pluginId: string; rows: unknown[]; persist(rows: unknown[]): void | Promise<void>; other?: readonly EndpointConfig[];
+}): { rows: unknown[]; changed: boolean } {
+  const warn = (e: unknown): void => {
+    console.warn(`${o.pluginId}: could not move endpoint API keys out of data.json, trying again later: ${errorMessage(e)}`);
+  };
+  const unchanged = { rows: o.rows, changed: false };
+  let rows: unknown[];
+  try {
+    if (!Array.isArray(o.rows)) return unchanged;
+    // Je Zeile ein Stellvertreter in derselben Reihenfolge, nur mit dem, was die Migration braucht. Auch eine Zeile ohne Klartext belegt ihren Schlüsselbund-Eintrag.
+    const moving = new Set<number>();
+    const stubs = o.rows.map((row, i): EndpointConfig => {
+      if (!isRecord(row)) return { url: "" };
+      const { apiKey, id, secretId } = row;
+      const claim = typeof secretId === "string" ? { secretId } : {};
+      if (typeof apiKey !== "string" || !apiKey.trim() || !(id === undefined || id === null || typeof id === "string")) return { url: "", ...claim };
+      moving.add(i);
+      return { url: "", apiKey, ...(id ? { id } : {}), ...claim };
+    });
+    if (moving.size === 0) return unchanged;
+    const moved = migrateLocalEndpoints(o.app, o.pluginId, stubs, { other: o.other ?? [] }).list;
+    let changed = false;
+    rows = o.rows.map((row, i) => {
+      const stub = moved[i];
+      if (!moving.has(i) || stub === undefined || stub.apiKey !== undefined || !stub.secretId) return row;
+      changed = true;
+      const { apiKey: _drop, ...rest } = row as Record<string, unknown>;
+      return { ...rest, id: stub.id, secretId: stub.secretId };
+    });
+    if (!changed) return unchanged;
+  } catch (e) {
+    warn(e);
+    return unchanged;
+  }
+  // Eigener Block: die Schlüssel liegen jetzt im Schlüsselbund, auch wenn das Speichern wirft.
+  try {
+    void Promise.resolve(o.persist(rows)).catch(warn);
+  } catch (e) {
+    warn(e);
+  }
+  return { rows, changed: true };
 }
 
 /** Kopien der Liste mit `apiKey` aus dem Schlüsselbund — für `authHeaders` und Clients. */
@@ -131,9 +245,9 @@ export function hydrateLocalEndpoints<T extends EndpointConfig>(app: App, plugin
 /** Ein Aufruf vor dem Auflösen: migriert (wer den Settings-Tab nie öffnet, migriert trotzdem),
  *  meldet die bereinigte Liste über `persist` zum Speichern und liefert hydrierte Kopien. */
 export function prepareLocalEndpoints<T extends EndpointConfig>(o: {
-  app: App; pluginId: string; list: T[]; persist?(list: T[]): void | Promise<void>;
+  app: App; pluginId: string; list: T[]; persist?(list: T[]): void | Promise<void>; other?: readonly EndpointConfig[];
 }): T[] {
-  const m = migrateLocalEndpoints(o.app, o.pluginId, o.list);
+  const m = migrateLocalEndpoints(o.app, o.pluginId, o.list, { other: o.other ?? [] });
   if (m.changed && o.persist) void Promise.resolve(o.persist(m.list)).catch(() => { /* Klartext ist weg, Schlüssel ist im Schlüsselbund; nächster Lauf speichert erneut */ });
   return hydrateLocalEndpoints(o.app, o.pluginId, m.list);
 }

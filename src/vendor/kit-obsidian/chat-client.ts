@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.145.0, src/obsidian/chat-client.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/obsidian/chat-client.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** Ein Chat-Aufruf gegen `/v1/chat/completions` (OpenAI-kompatibel) — Streaming, Tool-Calls,
  *  Abbruch, Idle-Timeout, Fehlerbody, Fallback ohne Stream. Kein `obsidian`-Import: der Transport
  *  wird injiziert (`chat-transport.ts` liefert XHR und `requestUrl`), die Uhr ebenso. Damit ist
@@ -16,9 +16,10 @@
  *  `resolveRequestParams(...).params` (`code-kit` `sampling-profiles`), übergangsweise aus
  *  `suppressParams`. Nur das Plugin kennt seinen Modus; ein Client mit festem `temperature`
  *  überstimmte die Tabelle still.
- *  **Kein Gesamt-Timeout.** Die Frist misst Stille, nicht Dauer (REGISTRY „Der Timeout eines
+ *  **Kein Gesamt-Timeout als Vorgabe.** Die Frist misst Stille, nicht Dauer (REGISTRY „Der Timeout eines
  *  LLM-Streams muss ein IDLE-Timeout sein"). Wer ein Gesamtbudget braucht (unbeaufsichtigte
- *  Läufe), bricht über sein eigenes `signal` ab — das Ergebnis heißt dann `aborted`.
+ *  Läufe), setzt `totalTimeoutMs`: die Frist läuft ab Aufruf und deckt den Fallback ohne Stream mit ab,
+ *  das Ergebnis heißt dann `deadline` (Welle 48, E10, nach vault-crews `local-llm-client`).
  *  **Keine Anzeigetexte.** `detail` ist die Servermeldung bzw. ein technischer Kurztext; den Satz
  *  für die Nutzerin baut der Konsument aus `kind` in seiner Sprache.
  *
@@ -72,12 +73,13 @@ import { parseSSE, type SseUsage, type ToolCallDelta } from "../kit/sse";
 import { familyFromName, isTruncated } from "../kit/sampling-profiles";
 import { ThinkSplitter, type ThinkSplitResult } from "../kit/think-splitter";
 import { normalizeEndpoint } from "../kit/endpoint";
-import { authHeaders, type EndpointConfig } from "../kit/endpoint_config";
+import { authHeaders, EndpointInsecureError, type EndpointConfig } from "../kit/endpoint_config";
 import { errorMessageFromText } from "../kit/error_body";
 import { createRedactionSession, DEFAULT_REDACT_RULES, type RedactionSession, type RedactRules } from "../kit/redact";
 import { realClock, type ClockPort } from "./clock";
 import { isRecord } from "../kit/is-record";
 import { capText } from "../kit/text-clip";
+import { normalizeModelChars } from "../kit/llm-answer";
 
 /** Der Transport-Vertrag der Koda-Linie (koda-agent, kuro-gamification, neurovim-obsidian):
  *  schickt `body` als JSON, reicht jeden neuen Rohtext-Abschnitt an `onChunk` und löst mit dem
@@ -144,6 +146,10 @@ export interface ChatRequest {
    *  Ergebnis; `onToken` und `onReasoning` liefern weiter Anzeigetext, `content` ist bei `"json"` also NICHT die
    *  Verkettung der Token. */
   restoreContent?: "text" | "json";
+  /** Ersetzt in der Antwort geschützte Bindestriche (U+2011) und schmale geschützte Leerzeichen (U+202F) durch `-` und Leerzeichen (code-kit `normalizeModelChars`).
+   *  Für Antworten, die gelesen werden. Schreibt die App ein vorhandenes Dokument aus der Antwort zurück (Reparatur, Umschreiben, Patch), muss sie aus sein: sonst
+   *  ändern sich Zeichen des Nutzers still. Default: an, außer bei `restoreContent: "json"`. Wer aus JSON neuen Text schreibt (Tags, Pfade), setzt `true`. */
+  normalizeChars?: boolean;
 }
 
 export interface ToolCall { id: string; name: string; arguments: string }
@@ -183,6 +189,8 @@ export type ChatResult =
     partial: string;
     reasoning: string;
     status?: number;
+    /** Nur bei `timeout` und `deadline`: die abgelaufene Frist in Sekunden (auch gebrochen). */
+    timeoutSeconds?: number;
     /** Roher Fehlerkörper, gekürzt auf 2048 Zeichen. */
     body?: string;
     /** Wie im Erfolgszweig, soweit bis zum Fehler angekommen (`truncated`: was das Denken verbraucht hat). */
@@ -405,7 +413,16 @@ function readCompletion(body: string): { content: string; reasoning: string; too
   };
 }
 
-export function createChatClient(opts: ChatClientOptions): ChatClient {
+/** Mit harter Gesamtfrist je `complete()`, zusätzlich zu den Stille-Fristen. Ein eigener Typ, damit die Ergebnis-Art `deadline` nur dort auftaucht, wo die Frist gesetzt ist
+ *  (ein Konsument ohne sie behält seine erschöpfenden `switch` über `ChatErrorKind`). */
+export interface DeadlineChatClientOptions extends ChatClientOptions { totalTimeoutMs: number }
+type ChatFailure = Extract<ChatResult, { ok: false }>;
+export type DeadlineChatResult = ChatResult | (Omit<ChatFailure, "kind"> & { kind: "deadline" });
+export interface DeadlineChatClient { complete(req: ChatRequest): Promise<DeadlineChatResult> }
+
+export function createChatClient(opts: DeadlineChatClientOptions): DeadlineChatClient;
+export function createChatClient(opts: ChatClientOptions): ChatClient;
+export function createChatClient(opts: ChatClientOptions & { totalTimeoutMs?: number }): DeadlineChatClient {
   const clock = opts.clock ?? realClock;
   const idleMs = opts.idleTimeoutMs ?? DEFAULT_IDLE_TIMEOUT_MS;
   const firstMs = opts.firstChunkTimeoutMs ?? idleMs;
@@ -424,7 +441,7 @@ export function createChatClient(opts: ChatClientOptions): ChatClient {
     const back = (t: string): string => (session ? session.restore(t) : t);
     const backContent = (t: string): string => (session && req.restoreContent === "json" ? restoreInJson(session, t) : back(t));
     const redactions = session?.count ?? 0;
-    const fail = (kind: ChatErrorKind, detail: string, extra: { status?: number; body?: string } = {}): ChatResult =>
+    const fail = (kind: ChatErrorKind, detail: string, extra: { status?: number; body?: string; timeoutSeconds?: number } = {}): ChatResult =>
       ({ ok: false, kind, detail, partial: backContent(content), reasoning: back(reasoning), ...extra, ...(usage ? { usage } : {}), timing: timing(), redactions });
 
     if (req.signal?.aborted) return fail("aborted", "aborted before start");
@@ -439,7 +456,14 @@ export function createChatClient(opts: ChatClientOptions): ChatClient {
       body.stream_options = { ...(isRecord(body.stream_options) ? body.stream_options : {}), include_usage: true };
     }
     const url = `${normalizeEndpoint(req.endpoint.url)}/v1/chat/completions`;
-    const headers = authHeaders(req.endpoint.apiKey);
+    // Der Schlüssel geht nur über https, an diese Maschine oder mit der Freigabe des Endpunkts (`allowInsecureHttp`); sonst keine Anfrage.
+    let headers: Record<string, string>;
+    try {
+      headers = authHeaders(req.endpoint.apiKey, { url: req.endpoint.url, allowInsecureHttp: req.endpoint.allowInsecureHttp });
+    } catch (e) {
+      if (!(e instanceof EndpointInsecureError)) throw e;
+      return fail("network", "the key of this endpoint is not sent unencrypted; allow it for this endpoint in the LLM Endpoint Manager");
+    }
 
     const ctrl = new AbortController();
     const onCallerAbort = (): void => ctrl.abort();
@@ -472,7 +496,9 @@ export function createChatClient(opts: ChatClientOptions): ChatClient {
     // `content`/`reasoning` bleiben der Rohstrom und werden erst am Ende restauriert.
     let contentBack = session?.restorer();
     const reasoningBack = session?.restorer();
-    const emitContent = (c: string): void => { if (c !== "") { content += c; const o = contentBack ? contentBack.push(c) : c; if (o !== "") req.onToken?.(o); } };
+    // gpt-oss streut geschützte Bindestriche und schmale Leerzeichen ein; ersetzt wird je Chunk, vor der Rückwandlung der Platzhalter (der eigene Text bleibt unberührt).
+    const normalize = req.normalizeChars ?? req.restoreContent !== "json";
+    const emitContent = (fromModel: string): void => { const c = normalize ? normalizeModelChars(fromModel) : fromModel; if (c !== "") { content += c; const o = contentBack ? contentBack.push(c) : c; if (o !== "") req.onToken?.(o); } };
     const emitReasoning = (r: string): void => { if (r !== "") { reasoning += r; const o = reasoningBack ? reasoningBack.push(r) : r; if (o !== "") req.onReasoning?.(o); } };
     const emit = (s: ThinkSplitResult): void => {
       if (s.resetContent) {
@@ -528,7 +554,7 @@ export function createChatClient(opts: ChatClientOptions): ChatClient {
       drainSplitter();
       if (namedErrorName(e) === "AbortError") {
         return timedOutAfter !== null
-          ? fail("timeout", `no data for ${timedOutAfter / 1000}s`)
+          ? fail("timeout", `no data for ${timedOutAfter / 1000}s`, { timeoutSeconds: timedOutAfter / 1000 })
           : fail("aborted", "aborted");
       }
       if (namedErrorName(e) === "StreamNetworkError" && opts.fallbackTransport && stream && raw === "") {
@@ -601,14 +627,32 @@ export function createChatClient(opts: ChatClientOptions): ChatClient {
     };
   }
 
+  /** Die Gesamtfrist sitzt außen um den ganzen Aufruf: sie bricht über das Signal ab, das `run` (samt Fallback) ohnehin beachtet, und benennt danach nur das
+   *  `aborted` um, das sie selbst ausgelöst hat. Ein Abbruch des Aufrufers, der früher kommt, bleibt `aborted`. */
+  async function withDeadline(req: ChatRequest, ms: number, send: (r: ChatRequest) => Promise<ChatResult>): Promise<DeadlineChatResult> {
+    const ctrl = new AbortController();
+    let expired = false;
+    const onCallerAbort = (): void => ctrl.abort();
+    if (req.signal?.aborted) ctrl.abort(); else req.signal?.addEventListener("abort", onCallerAbort, { once: true });
+    const timer = clock.setTimeout(() => { if (!ctrl.signal.aborted) { expired = true; ctrl.abort(); } }, ms);
+    try {
+      const res = await send({ ...req, signal: ctrl.signal });
+      return expired && !res.ok && res.kind === "aborted" ? { ...res, kind: "deadline", detail: `no result within ${ms / 1000}s`, timeoutSeconds: ms / 1000 } : res;
+    } finally {
+      clock.clearTimeout(timer);
+      req.signal?.removeEventListener("abort", onCallerAbort);
+    }
+  }
+
   return {
-    complete(req: ChatRequest): Promise<ChatResult> {
+    complete(req: ChatRequest): Promise<DeadlineChatResult> {
       const stream = req.stream ?? true;
       // EINE Session je Aufruf: sie schwärzt eine Kopie, der Fallback und die Rückwandlung teilen sie.
       const session = opts.redact === false ? null : createRedactionSession(opts.redact?.rules ?? DEFAULT_REDACT_RULES);
       const wire: ChatRequest = session ? { ...req, messages: redactWith(req.messages, session) } : req;
-      if (stream && streamRefused && opts.fallbackTransport) return run(wire, opts.fallbackTransport, false, session);
-      return run(wire, opts.transport, stream, session);
+      const send = (r: ChatRequest): Promise<ChatResult> =>
+        stream && streamRefused && opts.fallbackTransport ? run(r, opts.fallbackTransport, false, session) : run(r, opts.transport, stream, session);
+      return opts.totalTimeoutMs === undefined ? send(wire) : withDeadline(wire, opts.totalTimeoutMs, send);
     },
   };
 }

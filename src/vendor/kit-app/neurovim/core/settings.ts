@@ -1,5 +1,6 @@
-// vendored from obsidian-kit@0.145.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudPlacement } from './hudPlacement';
+import { normalizeVaultDir } from '../../../kit/vault-path';
 import { fillMissingRowModels, migrateEndpointList, type EndpointConfig } from '../../../kit/endpoint_config';
 import { sanitizeChoice, type EndpointChoice } from '../../../kit/endpoint-source';
 import {
@@ -88,7 +89,7 @@ export const REQUEST_MIGRATIONS: readonly LegacyRequestMigration[] = [
 
 /** The mission folder as stored: no trailing slash (the folder control hands back none), never empty (that would put the notes at the vault root). Older data.json files hold `_neurovim/`. */
 export function normalizeMissionFolder(raw: unknown): string {
-  const folder = typeof raw === 'string' ? raw.trim().replace(/\/+$/, '') : '';
+  const folder = typeof raw === 'string' ? normalizeVaultDir(raw.trim()) : '';
   return folder === '' ? DEFAULT_SETTINGS.missionFolder : folder;
 }
 

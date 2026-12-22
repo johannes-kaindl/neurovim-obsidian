@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.145.0, src/obsidian/embedding-connection.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.159.6, src/obsidian/embedding-connection.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** Die Embedding-Anbindung eines Fachplugins (`createLlmConnection({ capability: "embedding" })`): Endpunkt-Quelle (Manager oder
  *  lokale Liste mit Schlüsselbund), gemerkte Auflösung mit Index-Passung, Modellliste, ein `Embedder` (code-kit) und der
  *  Settings-Abschnitt für Quelle und Liste. Schmaler als die Chat-Verbindung: kein Modus, kein Anfrage-Abschnitt, kein Streaming,
@@ -58,6 +58,9 @@ export interface EmbeddingConnectionOptions {
   capability: "embedding";
   getSettings(): EmbeddingConnectionSettings;
   persist(patch: Partial<EmbeddingConnectionSettings>): Promise<void>;
+  /** Führt das Plugin mehr als eine lokale Endpunkt-Liste (etwa Chat und Embedding), liefert dies die jeweils übrigen. Ohne sie kann eine
+   *  kopierte `secretId` den Schlüssel der Nachbarliste überschreiben oder löschen. */
+  otherEndpoints?(): readonly EndpointConfig[];
   /** Erreichbarkeit einer lokalen Zeile (Default: `GET /v1/models`, 5 s). Wird nur ohne Manager gerufen. */
   probe?: (cfg: EndpointConfig) => Promise<boolean>;
   /** Modell-Ids einer lokalen Zeile (Default: `GET /v1/models`). */
@@ -127,10 +130,12 @@ const NEUTRAL_SOURCE = (): EndpointSourceResult => ({
 export function createEmbeddingConnection(o: EmbeddingConnectionOptions): EmbeddingConnection {
   const clock = o.clock ?? realClock;
   const plumbing = createEndpointPlumbing<EmbeddingConnectionSettings>({
+    ...(o.otherEndpoints ? { otherEndpoints: () => o.otherEndpoints?.() ?? [] } : {}),
     app: o.app, pluginId: o.pluginId, clock, getSettings: () => o.getSettings(), persist: (patch) => o.persist(patch),
     ...(o.probe ? { probe: o.probe } : {}), ...(o.listModels ? { listModels: o.listModels } : {}),
   });
   const { persist, probeOf, listOf, clientFor } = plumbing;
+  plumbing.migrateOnLoad();   // Klartext-Schlüssel beim Laden in den Schlüsselbund, wie bei der Chat-Verbindung
   const modelCache = createModelListCache();
   const settingsCache = createModelListCache();
   const modelOfRow = (cfg: EndpointConfig): string => cfg.model?.trim() ?? "";
@@ -198,7 +203,8 @@ export function createEmbeddingConnection(o: EmbeddingConnectionOptions): Embedd
 
   async function resolveLocal(s: EmbeddingConnectionSettings): Promise<EmbeddingResolution> {
     const local = o.managerOnly ? [] : prepareLocalEndpoints({
-      app: o.app, pluginId: o.pluginId, list: s.endpoints, persist: (list) => persist({ endpoints: list }),
+      app: o.app, pluginId: o.pluginId, list: s.endpoints, other: o.otherEndpoints?.() ?? [],
+      persist: (list) => persist({ endpoints: list }),
     });
     // Je Auflösung einmal sondieren, auch über die Durchgänge hinweg.
     const probed = new Map<string, Promise<boolean>>();
@@ -236,6 +242,8 @@ export function createEmbeddingConnection(o: EmbeddingConnectionOptions): Embedd
   async function resolveNow(): Promise<EmbeddingResolution> {
     const s = o.getSettings();
     const manager = findEndpointManager(o.app);
+    // Ruht die lokale Liste (Manager, `managerOnly`): nicht hydrieren, einen Klartext-Schlüssel aber trotzdem verschieben.
+    if (manager || o.managerOnly) plumbing.migrateStored();
     return manager ? resolveManager(manager, s) : resolveLocal(s);
   }
 
@@ -355,6 +363,7 @@ export function createEmbeddingConnection(o: EmbeddingConnectionOptions): Embedd
           save: () => saved,
           reconnect: async () => { invalidate(); await resolve().catch(() => undefined); },
           rerender, app: o.app, pluginId: o.pluginId,
+          ...(o.otherEndpoints ? { other: () => o.otherEndpoints?.() ?? [] } : {}),
           allowEmptyModel: false,   // ein Index braucht ein benanntes Modell: ohne Modell ist die Anbindung `no-model`
           ...(o.contextLength === false ? {} : { modelContext: plumbing.modelContext }),
           ...(o.isSearchOnly ? { isSearchOnly: o.isSearchOnly } : {}),

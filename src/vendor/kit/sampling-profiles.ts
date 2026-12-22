@@ -1,4 +1,4 @@
-// vendored from code-kit@0.120.0, src/ts/pure/sampling-profiles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from code-kit@0.129.2, src/ts/pure/sampling-profiles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** Request profiles for local and hosted LLM backends: which sampling values, which
  *  reasoning_effort and which minimum token budget a plugin sends, per model family × mode,
  *  and which of those fields a backend actually honours.
@@ -17,7 +17,7 @@ import { reasoningHappened } from "./reasoning";
 import { stripThinkBlocks } from "./think-splitter";
 import { isRecord } from "./is-record";
 
-export const FAMILY_IDS = ["qwen3.8", "qwen3.6", "gemma4", "gpt-oss", "claude"] as const;
+export const FAMILY_IDS = ["qwen4", "qwen3.8", "qwen3.6", "gemma4", "gpt-oss", "claude"] as const;
 export type FamilyId = (typeof FAMILY_IDS)[number];
 /** Override key: a known family, or "unknown" for models the kit cannot place. */
 export type FamilyKey = FamilyId | "unknown";
@@ -115,16 +115,38 @@ function withAbove<V>(base: Record<"off" | "low" | "medium" | "high", Sourced<V>
   const minimal: Sourced<V> = base.minimal ?? { value: base.low.value, source: "not offered (thinkingLevels): same as low", evidence: "unmeasured" };
   return { ...base, minimal, xhigh: above(), max: above() };
 }
+const QWEN4_CARD = "model card Qwen/Qwen4-35B-A3B, revision 849378c (llm-setup research/qwen4, 2026-12-05)";
+const QWEN4_GENERIC = "not measured: the generic value, thinking fields stay at the default for this family (decision 2026-12-11)";
+const QWEN4_LMS = "llm-setup 2026-12-04/06, qwen4-35b-a3b on LM Studio (GGUF): none gives 0 reasoning tokens; the template maps medium to its default high and minimal to low";
 const QWEN38_CARD = "model card Qwen/Qwen3.8-27B (retrieved 2026-09-20)";
 const QWEN_GREEDY = "Qwen docs quickstart (Qwen3): no greedy decoding while thinking; transferred, supported by harness night run 2026-09-19";
 const HARNESS = "llm-benchmark-harness night run 2026-09-19, max reasoning tokens per level, rounded up";
-const GEMMA_LMS = "kitcc-w22 2026-10-14, google/gemma-4-e4b on LM Studio (one model size): none ignored, thought in content; low/minimal/medium/high/no field think into reasoning_content";
+const GEMMA_LMS = "kitcc-w22 2026-10-14, google/gemma-4-e4b on LM Studio (one model size): none ignored, thought in content; low/minimal/medium/high/no field think into reasoning_content; google/gemma-4-e2b writes the thought into content at none as well (kit round W40 2026-12-02)";
 const LMS_EFFORT = "llm-setup 2026-09-18, reasoning tokens none 0 / low 226 / medium 251 / xhigh 930";
 const QWEN36_LMS = "koda-w30 2026-11-03 (one run per level) and kit round 2026-11-14 (three runs per level, one longer question, no tool), qwen/qwen3.6-35b-a3b on LM Studio (MLX 4bit), characters of reasoning_content: none 0/0/0 · low 14132/9673/11649 · medium 4864/7613/4667 · high 8338/16423/5656";
 const QWEN36_LMS_OFF = `${QWEN36_LMS}; none switches thinking off (0 characters in 3 of 3 runs)`;
+const QWEN36_TOKENS = "kit round W40 2026-12-02, qwen/qwen3.6-35b-a3b on LM Studio, one arithmetic question, usage.completion_tokens per run";
+const QWEN36_LOOP = "in single runs qwen3.6 on LM Studio never reaches the answer (thinking loop), no reserve catches that";
+const QWEN36_RESERVE_LOW = `${QWEN36_TOKENS}: 10097/5598/3691/1438/32768, the last one ended after 884 s with finish_reason length and no answer; 12288 covers every run that ended with an answer; ${QWEN36_LOOP}`;
+const QWEN36_RESERVE_MEDIUM = `${QWEN36_TOKENS}: 5514/7743 (two runs, both with an answer); 12288 covers both; ${QWEN36_LOOP}`;
+const QWEN36_RESERVE_HIGH = `transferred from qwen3.8; ${QWEN36_TOKENS}: one run used all of max_tokens 16384 without an answer (389 s), 32768 itself not run; ${QWEN36_LOOP}`;
 const QWEN36_LMS_LEVEL = `${QWEN36_LMS}; the word is accepted and the model thinks, but the length shows no order low < medium < high (effect of the level on length unproven; measured on LM Studio only, one model size)`;
 
 export const FAMILIES: Record<FamilyId, FamilyProfile> = {
+  qwen4: {
+    label: "Qwen 4",
+    thinking: { top_p: u(0.95, QWEN4_CARD), top_k: u(20, QWEN4_CARD), min_p: u(0, QWEN4_CARD) },
+    noThinking: {
+      top_p: u(0.8, QWEN4_CARD), top_k: u(20, QWEN4_CARD), min_p: u(0, QWEN4_CARD),
+      presence_penalty: u(1.5, QWEN4_CARD),
+    },
+    effort: withAbove({
+      off: ms("none", QWEN4_LMS), low: us("low", QWEN4_LMS), medium: us("medium", QWEN4_LMS), high: us("high", QWEN4_LMS),
+    }),
+    canTurnOff: true,
+    thinkingTemperatureFloor: u(0.6, QWEN_GREEDY),
+    reserve: withAbove({ off: u(0, "no thinking"), low: u(0, QWEN4_GENERIC), medium: u(0, QWEN4_GENERIC), high: u(0, QWEN4_GENERIC) }),
+  },
   "qwen3.8": {
     label: "Qwen 3.8",
     thinking: { top_p: u(0.95, QWEN38_CARD), top_k: u(20, QWEN38_CARD), min_p: u(0, QWEN38_CARD) },
@@ -150,7 +172,7 @@ export const FAMILIES: Record<FamilyId, FamilyProfile> = {
     }),
     canTurnOff: true,
     thinkingTemperatureFloor: u(0.6, QWEN_GREEDY),
-    reserve: withAbove({ off: u(0, "no thinking"), low: u(1024, "transferred from qwen3.8"), medium: u(2048, "transferred from qwen3.8"), high: u(32768, "transferred from qwen3.8") }),
+    reserve: withAbove({ off: u(0, "no thinking"), low: m(12288, QWEN36_RESERVE_LOW), medium: m(12288, QWEN36_RESERVE_MEDIUM), high: u(32768, QWEN36_RESERVE_HIGH) }),
   },
   gemma4: {
     label: "Gemma 4",
@@ -271,6 +293,7 @@ export const BACKENDS: Record<BackendId, BackendProfile> = {
 };
 
 export const FAMILY_PATTERNS: readonly [RegExp, FamilyId][] = [
+  [/qwen4/i, "qwen4"],
   [/qwen3\.8/i, "qwen3.8"],
   [/qwen3\.6/i, "qwen3.6"],
   [/gemma[-_]?4/i, "gemma4"],
@@ -304,6 +327,7 @@ export type ModelFamilyId = (typeof MODEL_FAMILY_IDS)[number];
 export interface ModelFamilyInfo { label: string; sampling: FamilyId | null }
 
 export const MODEL_FAMILIES: Record<ModelFamilyId, ModelFamilyInfo> = {
+  "qwen4": { label: FAMILIES["qwen4"].label, sampling: "qwen4" },
   "qwen3.8": { label: FAMILIES["qwen3.8"].label, sampling: "qwen3.8" },
   "qwen3.6": { label: FAMILIES["qwen3.6"].label, sampling: "qwen3.6" },
   "gemma4": { label: FAMILIES["gemma4"].label, sampling: "gemma4" },
