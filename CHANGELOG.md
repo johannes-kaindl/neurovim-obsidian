@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.22.2] — 2026-12-22
+
 ### Changed
 
 - Smaller download: the release build is now minified.
