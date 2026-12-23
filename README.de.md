@@ -2,7 +2,7 @@
 
 > [🇬🇧 English](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/README.md) · 🇩🇪 Deutsch
 
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE) [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE-DOCS) [![Release](https://img.shields.io/github/v/release/johannes-kaindl/neurovim-obsidian?label=release)](https://github.com/johannes-kaindl/neurovim-obsidian/releases) [![Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22neurovim%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=neurovim) ![Platform](https://img.shields.io/badge/platform-Obsidian%201.15.1%2B%20·%20desktop%20%26%20mobile-7c3aed)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE) [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey.svg)](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/LICENSE-DOCS) [![Release](https://img.shields.io/github/v/release/johannes-kaindl/neurovim-obsidian?label=release)](https://github.com/johannes-kaindl/neurovim-obsidian/releases) [![Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22neurovim%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=neurovim) ![Platform](https://img.shields.io/badge/platform-Obsidian%201.16.2%2B%20·%20desktop%20%26%20mobile-7c3aed)
 
 > Lerne Vim, indem du einen Cyberpunk-Agententhriller spielst — mitten in Obsidian.
 
@@ -31,7 +31,7 @@ NeuroVim begann als Obsidian-Plugin, wuchs dann zu einem Multi-Target-Spiel hera
 
 ## Voraussetzungen
 
-- **Obsidian 1.15.1 oder neuer**, Desktop oder Mobil.
+- **Obsidian 1.16.2 oder neuer**, Desktop oder Mobil.
 - **Obsidians Vim-Modus** (Einstellungen → Editor → Vim-Tastenbelegung) für das gedachte Erlebnis. Ohne ihn funktioniert das Spiel zwar weiterhin — du reparierst Transmissionen dann nur ohne Vim-Tastenbelegung, was den Sinn der Sache verfehlt.
 - **Optional, nur für CIPHER:** ein OpenAI-kompatibler Endpunkt (LM Studio, Ollama, OpenRouter, …). Ist die Endpunktliste leer und kein LLM Endpoint Manager installiert, bleibt die Funktion vollständig aus. Wie du einen lokalen LLM-Server aufsetzt, steht zentral im [Setup-Guide für lokale LLMs](https://jkaindl.de/uplink/llm-setup/) — inklusive der `/v1`-Falle und dem Zugriff vom Handy auf den Rechner.
 - **Optional, für Claude:** das Plugin **LLM Endpoint Manager** mit einem Claude-Eintrag (API-Schlüssel im Schlüsselbund des Managers). CIPHER schickt seine Fragen dann an die API von Anthropic statt an ein lokales Modell, sobald dieser Eintrag der benutzte ist — die Wahlregel steht unten unter [CIPHER-Uplink](#cipher-uplink).
@@ -64,7 +64,7 @@ Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Hu
 
 ## Kommandozeile
 
-Das Plugin bringt Befehle für das Command Line Interface von Obsidian mit (in den allgemeinen Einstellungen von Obsidian einzuschalten). Die Befehle brauchen Obsidian 1.12.2 oder neuer (das Plugin verlangt ohnehin 1.15.1), laufen gegen die laufende Desktop-App und antworten auf Englisch. In einem Vault, der nicht der Standard-Vault ist, erreicht sie nur `vault=<name>` **an erster Stelle**; ohne antwortet das CLI `Error: Command … not found`. Der Exit-Code des CLI ist auch bei Fehlern 0 und stderr bleibt leer, deshalb `ok` in der Antwort mit `format=json` lesen; `obsidian-shell run` macht daraus Exit 20.
+Das Plugin bringt Befehle für das Command Line Interface von Obsidian mit (in den allgemeinen Einstellungen von Obsidian einzuschalten). Die Befehle brauchen Obsidian 1.12.2 oder neuer (das Plugin verlangt ohnehin 1.16.2), laufen gegen die laufende Desktop-App und antworten auf Englisch. In einem Vault, der nicht der Standard-Vault ist, erreicht sie nur `vault=<name>` **an erster Stelle**; ohne antwortet das CLI `Error: Command … not found`. Der Exit-Code des CLI ist auch bei Fehlern 0 und stderr bleibt leer, deshalb `ok` in der Antwort mit `format=json` lesen; `obsidian-shell run` macht daraus Exit 20.
 
 | Befehl | Parameter | Wirkung |
 |---|---|---|

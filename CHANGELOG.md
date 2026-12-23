@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Changed
+
+- Requires Obsidian 1.16.2 or later.
+
+### Fixed
+
+- Docs: the plugin also keeps data in its own plugin folder, and with the LLM Endpoint Manager installed CIPHER is available even with an empty local endpoint list.
+
 ## [0.22.2] — 2026-12-22
 
 ### Changed
