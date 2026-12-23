@@ -132,7 +132,7 @@ const GRUPPEN = {
   ],
   modellgruppen: [
     "M-i Mit Manager zeigt die Zeile je Endpunkt eine Gruppe, der nicht erreichbare ist gesperrt, und die Wahl unter dem zweiten Endpunkt bindet Endpunkt und Modell",
-    "M-j Verwaiste Wahl: ist der Endpunkt abgeschaltet, zeigt die Zeile Automatic mit Warnzeichen und die gespeicherte Wahl bleibt (Gegenprobe: wieder an, Wahl zeigt wieder)",
+    "M-j Verwaiste Wahl: ist der Endpunkt abgeschaltet, nennt die Zeile ihn als abgeschaltet, kein anderer springt ein und die gespeicherte Wahl bleibt (Gegenprobe: wieder an, Wahl zeigt wieder)",
     "M-k Eine Wahl von außen (Verbindung, nicht die Zeile) erscheint ohne Bedienung im Dropdown",
     "M-l Gegenprobe: ohne Manager zeigt dieselbe Zeile keine Gruppen",
   ],
@@ -1865,7 +1865,7 @@ async function checkModelGroups(cdp: Cdp): Promise<void> {
 
     // --- M-j: Endpunkt abschalten → verwaist; wieder an → Wahl zeigt wieder ---
     const aus = await fakeManagerAendereMit(cdp, { enabled: { zwei: false } });
-    const orphan = await warte(`z.warn !== null && /automatic/i.test(z.text)`);
+    const orphan = await warte(`z.warn !== null && /switched off|abgeschaltet/i.test(z.text)`);
     const diag = await cdp.evaluate<string>(`
       const p = app.plugins.plugins[${P}]; const s = ${SELECT}; const w = document.querySelector('.nv-uplink-model .okit-model-bar-warn');
       return JSON.stringify({ reason: p.llm.source().reason ?? null, aktiv: p.llm.activeEndpointId() ?? null, wahl: p.llm.choice(), text: s?.selectedOptions[0]?.textContent ?? null, warnKlasse: w?.className ?? null });`);
@@ -1873,8 +1873,9 @@ async function checkModelGroups(cdp: Cdp): Promise<void> {
     const bleibt = JSON.stringify(nachAus) === JSON.stringify({ endpointId: "zwei", model: "z-zwei" });
     const an = await fakeManagerAendereMit(cdp, { enabled: { zwei: true } });
     const zurueck = await warte(`z.warn === null && z.text === 'z-zwei'`);
-    record(MJ, orphan !== null && bleibt && zurueck !== null,
-      `abgeschaltet (Hörer gemeldet: ${"gemeldet" in aus ? aus.gemeldet : "?"}): ${orphan ? `Zeile „${orphan.text}“, Warnzeichen „${orphan.warn}“` : `kein Automatic mit Warnzeichen (Stand: ${diag})`} · Wahl blieb ${bleibt} (${JSON.stringify(nachAus)}) · wieder an (${"gemeldet" in an ? an.gemeldet : "?"}): ${zurueck ? `Zeile „${zurueck.text}“, kein Warnzeichen` : "Wahl kam NICHT zurück"}`);
+    const keinErsatz = (JSON.parse(diag) as { aktiv: string | null }).aktiv === null;
+    record(MJ, orphan !== null && keinErsatz && bleibt && zurueck !== null,
+      `abgeschaltet (Hörer gemeldet: ${"gemeldet" in aus ? aus.gemeldet : "?"}): ${orphan ? `Zeile „${orphan.text}“, Warnzeichen „${orphan.warn}“` : `kein Hinweis „abgeschaltet“ mit Warnzeichen (Stand: ${diag})`} · Wahl blieb ${bleibt} (${JSON.stringify(nachAus)}) · wieder an (${"gemeldet" in an ? an.gemeldet : "?"}): ${zurueck ? `Zeile „${zurueck.text}“, kein Warnzeichen` : "Wahl kam NICHT zurück"}`);
 
     // --- M-k: Wahl von außen ---
     await cdp.evaluate(`await app.plugins.plugins[${P}].llm.setChoice({ endpointId: 'lm', model: 'nv-zwei' }); return true;`);
