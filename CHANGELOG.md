@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.22.4] — 2026-12-23
+
 ### Changed
 
 - The command "Open hub" is now called "Open sidebar".
