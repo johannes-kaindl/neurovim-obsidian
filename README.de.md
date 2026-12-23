@@ -60,7 +60,7 @@ Eine Mission läuft so ab:
 2. Repariere die korrumpierten Zeilen in der Notiz mit Vim. Das HUD verfolgt Fortschritt, Zeit und Tastenanschläge; **HINT** zeigt auf die erste noch abweichende Zeile.
 3. **SUBMIT**, sobald der Text stimmt. Du erhältst XP, Zeit und Tastenanschläge werden festgehalten — sie später zu unterbieten, ist das eigentliche Spiel.
 
-Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Seitenleiste öffnen**, **NeuroVim: Mission abgeben**, **NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
+Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Seitenleiste öffnen**, **NeuroVim: Mission abgeben**, **NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open sidebar**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
 
 ## Kommandozeile
 
