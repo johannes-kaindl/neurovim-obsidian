@@ -33,7 +33,7 @@ NeuroVim originally started life as an Obsidian plugin, then grew into a multi-t
 
 - **Obsidian 1.15.1 or newer**, desktop or mobile.
 - **Obsidian's Vim mode** (Settings → Editor → Vim key bindings) for the intended experience. Without it the game still works — you just fix transmissions without Vim keybindings, which rather misses the point.
-- **Optional, for CIPHER only:** an OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …). Leave the endpoint list empty and the whole feature stays off. Setting up a local LLM server is covered once, centrally, in the [local LLM setup guide](https://jkaindl.de/uplink/llm-setup/) — including the `/v1` pitfall and reaching your desktop server from a phone.
+- **Optional, for CIPHER only:** an OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …). With an empty endpoint list and no LLM Endpoint Manager installed, the whole feature stays off. Setting up a local LLM server is covered once, centrally, in the [local LLM setup guide](https://jkaindl.de/uplink/llm-setup/) — including the `/v1` pitfall and reaching your desktop server from a phone.
 - **Optional, for Claude:** the **LLM Endpoint Manager** plugin with a Claude entry (API key in the manager's keychain). CIPHER then sends its questions to Anthropic's API instead of a local model whenever that entry is the one in use — see the choice rule under [CIPHER uplink](#cipher-uplink) below.
 
 ## Install
@@ -140,11 +140,11 @@ If the **LLM Endpoint Manager** plugin is installed, the endpoints (and their ke
 - **Menus, story, and progression live in a plugin pane** (NEXUS). XP and best times are stored by the plugin (`data.json`).
 - **Missions materialize as throwaway notes** in a folder you configure (default `_neurovim/`). You fix the transmission in a **real Obsidian note with real Vim mode**. Deleting a mission note — or the whole folder — loses no progress; the next mission re-creates it. (Fits the lore: transmissions are ephemeral.)
 
-The plugin **never touches files outside the configured mission folder.**
+Among your notes, the plugin **only writes into the configured mission folder**; its own data (`data.json`, `traces.jsonl`) stays in its plugin folder.
 
 ## CIPHER uplink (experimental, optional)
 
-Ask CIPHER for Vim advice — in character, powered by any OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …) or by Claude through the LLM Endpoint Manager. Configure endpoint + model under Settings → NeuroVim → CIPHER uplink; leave the endpoint list empty and the feature stays fully off. During a mission, the HUD gains a CIPHER button that opens the uplink with the mission's context attached.
+Ask CIPHER for Vim advice — in character, powered by any OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …) or by Claude through the LLM Endpoint Manager. Configure endpoint + model under Settings → NeuroVim → CIPHER uplink; with an empty list and no LLM Endpoint Manager installed, the feature stays fully off. During a mission, the HUD gains a CIPHER button that opens the uplink with the mission's context attached.
 
 A model row at the top of the UPLINK tab shows which model CIPHER is using and lets you switch without leaving the pane: the dropdown lists the models of the active endpoint ("Automatic" lets the endpoint decide), "Reload models" asks the endpoint again, "Other endpoint …" opens the LLM Endpoint Manager when it is installed, and the thinking toggle sits in the same row ("Thinking: off" switches it on at your last level; a level picker instead of the toggle is a setting under Request). The row is locked while CIPHER is answering.
 
@@ -189,7 +189,7 @@ Before opening a pull request, please read [`CONTRIBUTING.md`](https://github.co
 
 ## Security
 
-The plugin never touches files outside the configured mission folder, and makes no network requests until you configure a CIPHER endpoint. What gets recorded, what gets sent where, and how to report a vulnerability privately: [`SECURITY.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/SECURITY.md).
+Among your notes, the plugin writes only into the configured mission folder, and it makes no network requests unless a CIPHER endpoint is configured, in the plugin or through the LLM Endpoint Manager. What gets recorded, what gets sent where, and how to report a vulnerability privately: [`SECURITY.md`](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/SECURITY.md).
 
 ## License
 
