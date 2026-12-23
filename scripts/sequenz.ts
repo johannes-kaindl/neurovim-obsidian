@@ -7,7 +7,7 @@
  * ## Ablauf (Zweitinstanz, eigener Port, Lock je Port — Dach-AGENTS.md § Staging-Vaults)
  *
  * ```bash
- * npm run sequenz -- --setup                      # Vault bauen (mit Theme Birds of Yore, Schrift 20 px)
+ * npm run sequenz -- --setup                      # Vault bauen (mit Theme Plutonian Shore, Schrift 20 px)
  * # Zweitinstanz starten (Profil, .asar, obsidian.json, Lock) — siehe docs/images/README.md § Reproduktion
  * npm run sequenz -- --vault neurovim-obsidian --port 9360 --sequenz m08-hero     # --port ist Pflicht, kein Standardport
  * npm run sequenz -- --vault neurovim-obsidian --port 9360 --sequenz m08-voll --ohne-video
@@ -37,7 +37,7 @@ const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms
 const REPO_ROOT = process.cwd();
 const FIXTURE_DIR = join(REPO_ROOT, "docs/images/fixture");
 const IMAGES_DIR = join(REPO_ROOT, "docs/images");
-const THEME_NAME = "Birds of Yore";
+const THEME_NAME = "Plutonian Shore";
 const BASE_FONT_SIZE = 20;
 /** Schriftgröße der vollen Sequenz: klein genug, dass alle 45 Zeilen ins Fenster passen. */
 const SCHRIFT_VOLL = 15;
