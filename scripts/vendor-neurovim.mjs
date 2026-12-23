@@ -5,6 +5,9 @@ import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 
+// Warnung: Wer hier je eine Herkunftszeile auf den vendorten Baum stempelt, muss im selben Zug in apps/neurovim/consumers.json beim
+// Konsumenten `neurovim-obsidian` "provenanceHeader": { "lines": 1, "mustMatch": "^// vendored from neurovim-standalone@" } deklarieren.
+// Sonst meldet dort `check-consumers` jede Kopie als `violated`. Die Deklaration gilt alles-oder-nichts und erst, wenn der Stempel steht.
 const MONO = process.env.NEUROVIM_MONOREPO ?? join(homedir(), 'Projects/jkaindl/apps/neurovim');
 const OUT = 'src/vendor/neurovim';
 
