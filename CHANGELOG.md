@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Changed
+
+- The command "Open hub" is now called "Open sidebar".
+
+### Fixed
+
+- With an endpoint chosen in the settings, CIPHER sends text only to that endpoint instead of falling back to another one.
+- Settings are checked field by field when loading, and an emptied banner field no longer counts as 0.
+- Dialog titles no longer run under the close button on phones.
+
 ## [0.22.3] — 2026-12-23
 
 ### Changed
