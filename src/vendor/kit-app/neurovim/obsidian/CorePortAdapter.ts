@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.160.0, src/apps/neurovim/obsidian/CorePortAdapter.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.164.0, src/apps/neurovim/obsidian/CorePortAdapter.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /**
  * Fulfils the core's LlmPort with the kit's LLM connection (`createLlmConnection`).
  *
@@ -10,6 +10,8 @@
  */
 import type { LlmPort, LlmMessage, LlmResult } from '@neurovim/core';
 import type { LlmConnection, LlmResult as KitResult } from '../../../kit-obsidian/llm-connection';
+import { managerErrorText, resolveLlmConnectionStrings } from '../../../kit-obsidian/llm-connection-strings';
+import { getLang } from '../../../kit/i18n';
 
 /** The part of the connection this adapter needs (a fake stands in for it in tests). */
 export type CipherConnection = Pick<LlmConnection, 'resolve' | 'invalidate' | 'complete'>;
@@ -52,7 +54,11 @@ export class CorePortAdapter implements LlmPort {
     };
 
     const src = await this.llm.resolve();
-    if (src.config === null) return UNAVAILABLE('no endpoint reachable');
+    if (src.config === null) {
+      // `strictChoice`: der gewählte Endpunkt fällt aus, die Meldung nennt den Grund des Managers.
+      return UNAVAILABLE(src.kind === 'manager' && src.reason !== undefined && src.reason !== 'no-endpoint'
+        ? managerErrorText(resolveLlmConnectionStrings({ lang: getLang() }), src.reason) : 'no endpoint reachable');
+    }
     // The manager may hand out an endpoint without a default model, and none was chosen — an
     // empty model would be sent as-is and answered with an opaque HTTP error.
     if (src.sentModel.trim() === '') return UNAVAILABLE('no model set for the endpoint');

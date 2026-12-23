@@ -1,6 +1,6 @@
-// vendored from obsidian-kit@0.160.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.164.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote } from '../../../kit-obsidian/open-note';
-import { openSidebarView } from '../../../kit-obsidian/sidebar-view';
+import { addOpenSidebarCommand, openSidebarView } from '../../../kit-obsidian/sidebar-view';
 import { Notice, MarkdownView, type Plugin } from 'obsidian';
 import type { EditorView } from '@codemirror/view';
 import { loadPluginData } from '../core/loadPluginData';
@@ -59,6 +59,8 @@ export class NeuroVimApp {
       pluginId: this.plugin.manifest.id,
       caller: ENDPOINT_CALLER,
       capability: 'chat',
+      // Zusage: Text geht nur an den gewählten Endpunkt. Fällt er aus (abgeschaltet, gelöscht, ohne Schlüssel), springt keiner ein (`strictChoice`).
+      strictChoice: true,
       mode: CIPHER_MODE,
       maxTokens: CIPHER_MAX_TOKENS,
       truncated: 'error',
@@ -201,7 +203,7 @@ export class NeuroVimApp {
     this.plugin.registerView(VIEW_TYPE_NEUROVIM, (leaf) => new HubView(leaf));
     this.plugin.addRibbonIcon('terminal', 'NeuroVim', () => void this.activateView());
 
-    this.plugin.addCommand({ id: 'open', name: t('cmd.open'), callback: () => void this.activateView() });
+    addOpenSidebarCommand(this.plugin, { id: 'open', lang: getLang(), open: () => void this.activateView() });
     this.plugin.addCommand({ id: 'submit', name: t('cmd.submit'), callback: () => void this.handleSubmit() });
     this.plugin.addCommand({ id: 'reset', name: t('cmd.reset'), callback: () => void this.handleReset() });
 

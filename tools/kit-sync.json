@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.160.0"
+      "ref": "0.164.0"
     },
     "code-kit": {
-      "ref": "0.131.0"
+      "ref": "0.133.0"
     }
   },
   "targets": [
@@ -59,7 +59,9 @@
         "loopback",
         "string-list",
         "validate-input",
-        "race-abort"
+        "race-abort",
+        "num",
+        "settings_schema"
       ]
     },
     {
@@ -143,7 +145,8 @@
         "settings-overview",
         "expose-seam",
         "shared-settings",
-        "external-settings"
+        "external-settings",
+        "dropdown-measure"
       ],
       "rewrite": [
         [

@@ -210,7 +210,7 @@ export class MissionGenerator {
     if (problem) return fail('schema', problem);
     const answer = parsed as unknown as RawAnswer;
 
-    const allowed: GlitchType[] = CATEGORY_GLITCHES[spec.category];
+    const allowed: GlitchType[] = CATEGORY_GLITCHES[spec.category]!;
     const stray = answer.glitches.find(g => !allowed.includes(g.type));
     if (stray) {
       return fail('skill-mismatch',

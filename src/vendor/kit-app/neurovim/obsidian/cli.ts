@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.160.0, src/apps/neurovim/obsidian/cli.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.164.0, src/apps/neurovim/obsidian/cli.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // The plugin's actions at the Obsidian CLI (`neurovim:<name>`), under the contract of the kit (`cli-actions`).
 // All of them read. Each one translates parameters into the call the hub makes and the result into an answer. The answers are
 // English and do not go through the plugin's i18n.
@@ -13,7 +13,7 @@ import { missionRows, type MissionRow } from '../core/missionRows';
 import type { MissionSession } from '../core/MissionSession';
 import type { VimDojoSettings } from '../core/settings';
 import type { CliAction, CliCall } from '../../../kit-obsidian/cli-actions';
-import { CliActionError, cliNumberParam, cliStateText, type CliOutcome } from '../../../kit/cli-contract';
+import { CliActionError, cliLimit, cliStateText, type CliOutcome } from '../../../kit/cli-contract';
 
 /** What the actions read from the running plugin. Every member is read at the time of a call. */
 export interface NeuroVimCliDeps {
@@ -49,8 +49,10 @@ export function cliState(deps: NeuroVimCliDeps): Record<string, unknown> {
   };
 }
 
-const limitOf = (call: CliCall, fallback: number): number =>
-  cliNumberParam(call.values, 'limit', { fallback, min: 1, max: 1000, whole: true });
+const entries = (fallback: number) => cliLimit('entries', { fallback, max: 1000 });
+const MISSIONS = entries(100);
+const GUIDE = entries(50);
+const ARCHIVE = entries(100);
 
 const shownOf = (shown: number, total: number): string =>
   shown < total ? `; showing ${shown} (raise it with limit=)` : '';
@@ -79,7 +81,7 @@ async function listMissions(deps: NeuroVimCliDeps, call: CliCall): Promise<CliOu
   if (arc !== undefined && arc !== 'I' && arc !== 'II') {
     throw new CliActionError('usage', `arc is I or II, got "${cliStateText(arc).slice(0, 40)}"`);
   }
-  const limit = limitOf(call, 100);
+  const limit = MISSIONS.read(call.values);
   const rows = missionRows(await deps.content.listMissions(arc), deps.data());
   const shown = rows.slice(0, limit);
   const done = rows.filter((r) => r.done).length;
@@ -97,7 +99,7 @@ async function listMissions(deps: NeuroVimCliDeps, call: CliCall): Promise<CliOu
 
 function searchGuide(call: CliCall): CliOutcome {
   const query = call.values.query ?? '';
-  const limit = limitOf(call, 50);
+  const limit = GUIDE.read(call.values);
   const entries = filterCheatsheet(CHEATSHEET, query).flatMap((category) =>
     category.groups.flatMap((group) =>
       group.keys.map((k) => ({ category: category.label, group: group.label, key: k.key, description: k.description })),
@@ -121,7 +123,7 @@ function artifacts(data: PluginData) {
 }
 
 function listArchive(deps: NeuroVimCliDeps, call: CliCall): CliOutcome {
-  const limit = limitOf(call, 100);
+  const limit = ARCHIVE.read(call.values);
   const all = artifacts(deps.data());
   const shown = all.slice(0, limit);
   const open = all.filter((a) => !a.locked).length;
@@ -160,29 +162,27 @@ async function readArtifact(deps: NeuroVimCliDeps, call: CliCall): Promise<CliOu
   };
 }
 
-const LIMIT = (fallback: number) => ({ name: 'limit', value: '<number>', description: `How many entries to list (default ${fallback}).` });
-
 export function neurovimCliActions(deps: NeuroVimCliDeps): CliAction[] {
   return [
     {
       name: 'missions',
       description: 'List the missions with their state (locked, unlocked, completed), XP reward and your bests.',
       writes: false,
-      params: [{ name: 'arc', value: '<I|II>', description: 'Only the missions of this arc.' }, LIMIT(100)],
+      params: [{ name: 'arc', value: '<I|II>', description: 'Only the missions of this arc.' }, MISSIONS.param],
       run: (call) => listMissions(deps, call),
     },
     {
       name: 'guide',
       description: 'Search the Vim guide of the hub by key or description; without query= every entry.',
       writes: false,
-      params: [{ name: 'query', value: '<text>', description: 'Text to look for in a key or its description.' }, LIMIT(50)],
+      params: [{ name: 'query', value: '<text>', description: 'Text to look for in a key or its description.' }, GUIDE.param],
       run: (call) => searchGuide(call),
     },
     {
       name: 'archive',
       description: 'List the lore artifacts of the archive and which of them are still locked.',
       writes: false,
-      params: [LIMIT(100)],
+      params: [ARCHIVE.param],
       run: (call) => listArchive(deps, call),
     },
     {

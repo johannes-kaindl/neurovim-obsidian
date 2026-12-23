@@ -1,4 +1,5 @@
-// vendored from obsidian-kit@0.160.0, src/apps/neurovim/obsidian/SettingsTab.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.164.0, src/apps/neurovim/obsidian/SettingsTab.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+import { parseNumberControl } from "../../../kit/num";
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import type { SettingDefinitionItem } from 'obsidian';
 import type { NeuroVimPlugin } from '../index';
@@ -47,8 +48,8 @@ export class NeuroVimSettingTab extends PluginSettingTab {
     // The number control hands back a number (or, from an old caller, a string); store a non-negative
     // whole number and fall back to the default on anything unparseable rather than writing NaN into data.json.
     else if (key === 'pausedBannerMinutes') {
-      const n = Math.trunc(Number(String(value).trim()));
-      s.pausedBannerMinutes = Number.isFinite(n) && n >= 0 ? n : DEFAULT_SETTINGS.pausedBannerMinutes;
+      // Ein geleertes Feld ist keine 0 (die den Hinweis abschaltete), sondern die Vorgabe.
+      s.pausedBannerMinutes = Math.trunc(parseNumberControl(String(value).trim(), { min: 0 }) ?? DEFAULT_SETTINGS.pausedBannerMinutes);
     }
     else s[key] = value;
     await this.plugin.saveSettings();

@@ -209,7 +209,7 @@ const QUOTES: Record<string, Record<string, string[]>> = {
 };
 
 function pick(arr: string[]): string {
-  return arr[Math.floor(Math.random() * arr.length)];
+  return arr[Math.floor(Math.random() * arr.length)]!;
 }
 
 export function getCipherQuote(
@@ -236,7 +236,7 @@ export function guideWhyFor(category: string | null): string {
   const cat = category ?? 'universal';
   return (
     QUOTES[cat]?.guide_why?.[0] ??
-    QUOTES.universal.guide_why?.[0] ??
+    QUOTES.universal!.guide_why?.[0] ??
     'Master the tool. The story needs operatives who can.'
   );
 }

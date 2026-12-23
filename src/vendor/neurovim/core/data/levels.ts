@@ -28,7 +28,7 @@ export const UNLOCK_MAP: Record<number, { missions: string[]; loot: string[] }> 
 /** The level whose UNLOCK_MAP first lists `id` (mission or loot), or null if not gated. */
 export function unlockLevelFor(id: string): number | null {
   for (const lvl of Object.keys(UNLOCK_MAP).map(Number).sort((a, b) => a - b)) {
-    const u = UNLOCK_MAP[lvl];
+    const u = UNLOCK_MAP[lvl]!;
     if (u.missions.includes(id) || u.loot.includes(id)) return lvl;
   }
   return null;

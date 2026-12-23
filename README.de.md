@@ -46,7 +46,7 @@ Das Bauen aus dem Quelltext ist unter [Entwickeln / aus dem Quelltext bauen](#en
 
 ## Verwendung
 
-Öffne den Bereich über das Terminal-Symbol in der Seitenleiste oder den Befehl **NeuroVim: Hub öffnen** (englisch: Open hub). Er ist in Reiter gegliedert:
+Öffne den Bereich über das Terminal-Symbol in der Seitenleiste oder den Befehl **NeuroVim: Seitenleiste öffnen** (englisch: Open sidebar). Er ist in Reiter gegliedert:
 
 - **NEXUS** — dein Status (Level/XP), die Willkommens-Transmission und ein Knopf für die nächste Mission.
 - **MISSIONS** — die vollständige Missionsliste.
@@ -60,7 +60,7 @@ Eine Mission läuft so ab:
 2. Repariere die korrumpierten Zeilen in der Notiz mit Vim. Das HUD verfolgt Fortschritt, Zeit und Tastenanschläge; **HINT** zeigt auf die erste noch abweichende Zeile.
 3. **SUBMIT**, sobald der Text stimmt. Du erhältst XP, Zeit und Tastenanschläge werden festgehalten — sie später zu unterbieten, ist das eigentliche Spiel.
 
-Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Hub öffnen**, **NeuroVim: Mission abgeben**, **NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
+Verfügbare Befehle in der Palette (in einem deutschen Obsidian): **NeuroVim: Seitenleiste öffnen**, **NeuroVim: Mission abgeben**, **NeuroVim: Mission zurücksetzen**; in einem englischen **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
 
 ## Kommandozeile
 

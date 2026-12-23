@@ -34,18 +34,18 @@ export class GlitchEngine {
         }
         case 'caps_word':
         case 'corp_word_replace': {
-          result[idx] = result[idx].replace(g.target_word!, g.replacement!);
+          result[idx] = result[idx]!.replace(g.target_word!, g.replacement!);
           applied.push({ definition: g, line_number: idx + 1 });
           break;
         }
         case 'tag_append': {
-          result[idx] = result[idx].replace(g.target_word!, g.target_word! + g.tag!);
+          result[idx] = result[idx]!.replace(g.target_word!, g.target_word! + g.tag!);
           applied.push({ definition: g, line_number: idx + 1 });
           break;
         }
         case 'join_lines': {
           if (idx + 1 < result.length) {
-            result.splice(idx, 2, result[idx] + result[idx + 1]);
+            result.splice(idx, 2, result[idx]! + result[idx + 1]!);
             // Shift all previously recorded line_numbers above the removed line
             for (const prev of applied) {
               if (prev.line_number > idx + 1) prev.line_number--;

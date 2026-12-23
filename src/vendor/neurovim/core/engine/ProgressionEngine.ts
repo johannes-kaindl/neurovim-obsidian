@@ -76,7 +76,7 @@ export class ProgressionEngine {
   }
 
   static getLevelData(level: number) {
-    return LEVELS.find(l => l.level === level) ?? LEVELS[0];
+    return LEVELS.find(l => l.level === level) ?? LEVELS[0]!;
   }
 
   /**

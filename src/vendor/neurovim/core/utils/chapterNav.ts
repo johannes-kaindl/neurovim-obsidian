@@ -5,7 +5,7 @@ export function isChapterUnlocked(chapter: Chapter, unlocked: string[]): boolean
 }
 
 export function getChapterTarget(chapter: Chapter, completed: string[]): string {
-  const mission = chapter.missions.find(m => !completed.includes(m.id)) ?? chapter.missions[0];
+  const mission = chapter.missions.find(m => !completed.includes(m.id)) ?? chapter.missions[0]!;
   return mission.briefing_path;
 }
 

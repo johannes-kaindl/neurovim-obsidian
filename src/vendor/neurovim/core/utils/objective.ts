@@ -17,7 +17,7 @@ export function splitInlineCode(step: string): ObjectiveSegment[] {
   let m: RegExpExecArray | null;
   while ((m = re.exec(step)) !== null) {
     if (m.index > last) out.push({ code: false, text: step.slice(last, m.index) });
-    out.push({ code: true, text: m[1] });
+    out.push({ code: true, text: m[1]! });
     last = m.index + m[0].length;
   }
   if (last < step.length) out.push({ code: false, text: step.slice(last) });

@@ -46,7 +46,7 @@ Building from source is described under [Develop / build from source](#develop--
 
 ## Usage
 
-Open the pane via the ribbon's terminal icon or the command **NeuroVim: Open hub**. It is organized in tabs:
+Open the pane via the ribbon's terminal icon or the command **NeuroVim: Open sidebar**. It is organized in tabs:
 
 - **NEXUS** — your status (level/XP), the welcome transmission, and a one-click "next mission" button.
 - **MISSIONS** — the full mission list.
@@ -60,7 +60,7 @@ A mission runs like this:
 2. Fix the corrupted lines in the note using Vim. The HUD tracks progress, time and keystrokes; **HINT** points at the first line that still diverges.
 3. **SUBMIT** when the text matches. You earn XP, and your time and keystroke count are recorded — beating them later is the actual game.
 
-Commands available in the palette: **NeuroVim: Open hub**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
+Commands available in the palette: **NeuroVim: Open sidebar**, **NeuroVim: Submit mission**, **NeuroVim: Reset mission**.
 
 ## Command line
 

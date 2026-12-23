@@ -71,7 +71,7 @@ function alignLines(a: string[], b: string[]): { ops: AlignOp[]; common: number 
   const L: number[][] = Array.from({ length: useTable ? n + 1 : 0 }, () => new Array<number>(m + 1).fill(0));
   for (let i = n - 1; useTable && i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
-      L[i][j] = a[p + i] === b[p + j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      L[i]![j] = a[p + i] === b[p + j] ? L[i + 1]![j + 1]! + 1 : Math.max(L[i + 1]![j]!, L[i]![j + 1]!);
     }
   }
   const ops: AlignOp[] = [];
@@ -83,7 +83,7 @@ function alignLines(a: string[], b: string[]): { ops: AlignOp[]; common: number 
       ops.push({ kind: 'keep', at: p + i });
       i++;
       j++;
-    } else if (L[i + 1][j] >= L[i][j + 1]) {
+    } else if (L[i + 1]![j]! >= L[i]![j + 1]!) {
       ops.push({ kind: 'drop', at: p + i });
       i++;
     } else {
@@ -94,7 +94,7 @@ function alignLines(a: string[], b: string[]): { ops: AlignOp[]; common: number 
   for (; i < n; i++) ops.push({ kind: 'drop', at: p + i });
   for (; j < m; j++) ops.push({ kind: 'add', at: p + n });
   for (let k = 0; k < q; k++) ops.push({ kind: 'keep', at: p + n + k });
-  return { ops, common: p + q + (useTable ? L[0][0] : 0) };
+  return { ops, common: p + q + (useTable ? L[0]![0]! : 0) };
 }
 
 export function getDiff(current: string, solution: string): DiffResult {
@@ -120,12 +120,12 @@ export function getDivergentLines(current: string, solution: string): number[] {
   const { ops } = alignLines(cur.lines, normalizeMissionText(solution).lines);
   const marked = new Set<number>();
   for (let k = 0; k < ops.length; k++) {
-    const op = ops[k];
+    const op = ops[k]!;
     if (op.kind === 'drop') marked.add(op.at);
-    if (op.kind !== 'add' || (k > 0 && ops[k - 1].kind === 'add')) continue;
+    if (op.kind !== 'add' || (k > 0 && ops[k - 1]!.kind === 'add')) continue;
     let end = k;
-    while (end + 1 < ops.length && ops[end + 1].kind === 'add') end++;
-    const bordersDrop = (k > 0 && ops[k - 1].kind === 'drop') || (end + 1 < ops.length && ops[end + 1].kind === 'drop');
+    while (end + 1 < ops.length && ops[end + 1]!.kind === 'add') end++;
+    const bordersDrop = (k > 0 && ops[k - 1]!.kind === 'drop') || (end + 1 < ops.length && ops[end + 1]!.kind === 'drop');
     if (!bordersDrop && cur.lines.length > 0) marked.add(Math.min(op.at, cur.lines.length - 1));
   }
   return [...marked].sort((x, y) => x - y).map((i) => i + cur.offset);

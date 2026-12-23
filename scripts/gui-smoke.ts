@@ -726,7 +726,7 @@ async function checkMasteryTier(cdp: Cdp, vault: string | undefined): Promise<vo
           }
           return out;
         `);
-        const minHere = Math.min(r.gold, r.silver, r.bronze);
+        const minHere = Math.min(r.gold!, r.silver!, r.bronze!);
         worst = Math.min(worst, minHere);
         combos.push(`${theme === "moonstone" ? "hell" : "dunkel"}/${scheme}: Au ${r.gold} · Ag ${r.silver} · Cu ${r.bronze}`);
       }

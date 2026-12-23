@@ -1,5 +1,6 @@
-// vendored from obsidian-kit@0.160.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.164.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudPlacement } from './hudPlacement';
+import { check, oneOf, validateSettings } from '../../../kit/settings_schema';
 import { normalizeVaultDir } from '../../../kit/vault-path';
 import { fillMissingRowModels, migrateEndpointList, type EndpointConfig } from '../../../kit/endpoint_config';
 import { sanitizeChoice, type EndpointChoice } from '../../../kit/endpoint-source';
@@ -114,7 +115,7 @@ export function mergeStoredSettings(raw: unknown): VimDojoSettings {
   // untrusted-input boundary, rather than editing the vendored file.
   const safeList = Array.isArray(llmEndpoints) ? llmEndpoints : undefined;
   const migrated = migrateEndpointList(llmEndpoint, safeList);
-  return {
+  const merged: VimDojoSettings = {
     ...DEFAULT_SETTINGS,
     ...rest,
     llmEndpoints: fillMissingRowModels(foldLegacyApiKey(migrated, llmApiKey), llmModel),
@@ -122,7 +123,14 @@ export function mergeStoredSettings(raw: unknown): VimDojoSettings {
     request: loadRequestSettings(raw, REQUEST_MIGRATIONS).request,
     uiCollapsed: { ...DEFAULT_SETTINGS.uiCollapsed, ...rest.uiCollapsed },
     missionFolder: normalizeMissionFolder(rest.missionFolder),
-    // A boolean counts, anything else (key missing in an old data.json, junk) falls back to ON — same rule as the kit's statusBarEnabled().
-    showStatusBar: typeof rest.showStatusBar === 'boolean' ? rest.showStatusBar : DEFAULT_SETTINGS.showStatusBar,
+  };
+  // Each scalar checks itself (a broken value in data.json resets only itself); keys the plugin does not know stay, so a newer version loses nothing.
+  return {
+    ...merged,
+    ...validateSettings(DEFAULT_SETTINGS, merged, {
+      hudPlacement: oneOf(['sidebar', 'box', 'auto']),
+      colorScheme: oneOf(['crt', 'native']),
+      pausedBannerMinutes: check((v) => typeof v === 'number' && Number.isInteger(v) && v >= 0),
+    }),
   };
 }
