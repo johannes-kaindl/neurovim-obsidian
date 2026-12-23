@@ -1,3 +1,9 @@
+---
+plugin: neurovim
+bereich: internal
+summary: "Prüfpunkte, die gegen ein laufendes Obsidian gefahren werden, nicht gegen einen Mock."
+---
+
 # GUI-Smoke — NeuroVim
 
 Prüfpunkte, die gegen ein **laufendes** Obsidian gefahren werden, nicht gegen einen Mock. Was hier steht, kann die vitest-Suite strukturell nicht sehen: echtes Theme-CSS, Obsidians eigene `<button>`-Defaults, echte Panel-Breiten, echtes Markdown-Rendering.

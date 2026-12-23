@@ -1,3 +1,9 @@
+---
+plugin: neurovim
+bereich: internal
+summary: "The why of neurovim-obsidian: design decisions and reasoned deviations."
+---
+
 # Decisions
 
 The why of `neurovim-obsidian`: design decisions and reasoned deviations. Never loads on its own; the core of `AGENTS.md` points here. The derivation stays in the maintainer's cockpit.

@@ -1,3 +1,9 @@
+---
+plugin: neurovim
+bereich: internal
+summary: "Layout of neurovim-obsidian and how the vendored game logic gets into it."
+---
+
 # Architecture
 
 Layout of `neurovim-obsidian` and how the vendored game logic gets into it. Never loads on its own; the core of `AGENTS.md` points here.
