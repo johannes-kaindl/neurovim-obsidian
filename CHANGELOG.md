@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Fixed
+
+- The mission code in the HUD no longer wraps onto two lines.
+
+### Security
+
+- Requests to a model server no longer follow a redirect to another address. Before, your text and the API key could be sent on to that address. A server entered as `http://` that redirects to `https://` is now refused: enter the `https://` address.
+- On phones and tablets, a server that needs an API key must now allow CORS. Without a key nothing changes there.
+
 ## [0.22.4] — 2026-12-23
 
 ### Changed
