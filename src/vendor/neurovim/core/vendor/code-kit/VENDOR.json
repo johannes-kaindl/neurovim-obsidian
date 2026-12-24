@@ -1,0 +1,10 @@
+{
+  "source": "code-kit",
+  "tag": "0.133.0",
+  "sha": "24067eaaa56962441aa242e2594198d8983fc264",
+  "version": "0.133.0",
+  "vendored": "2026-12-23",
+  "files": ["pure/llm-json.ts", "pure/think-splitter.ts", "pure/error-message.ts"],
+  "license": "AGPL-3.0-or-later",
+  "note": "Verbatim copies of code-kit/src/ts/pure. Never edit here — re-vendor from the pinned sha."
+}

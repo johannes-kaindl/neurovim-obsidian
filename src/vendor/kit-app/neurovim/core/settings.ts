@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.164.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.167.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudPlacement } from './hudPlacement';
 import { check, oneOf, validateSettings } from '../../../kit/settings_schema';
 import { normalizeVaultDir } from '../../../kit/vault-path';

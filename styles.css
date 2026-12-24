@@ -1,4 +1,4 @@
-/* NeuroVim — styles. Kopie der Kit-Konstante NEUROVIM_CSS (obsidian-kit 0.164.0, src/apps/neurovim/styles.ts); nicht hier ändern, sondern im Kit, dann `npm run styles`. */
+/* NeuroVim — styles. Kopie der Kit-Konstante NEUROVIM_CSS (obsidian-kit 0.167.0, src/apps/neurovim/styles.ts); nicht hier ändern, sondern im Kit, dann `npm run styles`. */
 .setting-item .dropdown.is-measuring {
   left: -10000px;
   top: 0;
@@ -98,7 +98,7 @@
 /* ── Mission-control HUD (shared by floating box + sidebar block) ───── */
 .nv-hud { font-family: var(--font-monospace); color: var(--nv-text); }
 .nv-hud-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.nv-hud-mission { color: var(--nv-accent); font-weight: 600; letter-spacing: 0.06em; }
+.nv-hud-mission { color: var(--nv-accent); font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
 .nv-hud-timer { color: var(--nv-accent); font-variant-numeric: tabular-nums; }
 .nv-hud-keystrokes { color: var(--nv-text-dim); font-size: 0.8em; }
 .nv-hud-progress { color: var(--nv-text-dim); font-size: 0.8em; font-variant-numeric: tabular-nums; }

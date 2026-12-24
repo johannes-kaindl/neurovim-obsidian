@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.164.0, src/apps/neurovim/core/MissionSession.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.167.0, src/apps/neurovim/core/MissionSession.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { localDate } from '../../../kit/local-stamp';
 import { t } from './i18n';
 import {

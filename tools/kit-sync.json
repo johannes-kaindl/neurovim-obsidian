@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.164.0"
+      "ref": "0.167.0"
     },
     "code-kit": {
-      "ref": "0.133.0"
+      "ref": "0.145.0"
     }
   },
   "targets": [
@@ -14,6 +14,12 @@
       "from": "src/ts/web",
       "modules": [
         "clipboard"
+      ],
+      "rewrite": [
+        [
+          "../pure/",
+          "./"
+        ]
       ]
     },
     {
@@ -61,7 +67,8 @@
         "validate-input",
         "race-abort",
         "num",
-        "settings_schema"
+        "settings_schema",
+        "data-url"
       ]
     },
     {
@@ -71,6 +78,16 @@
       "modules": [
         "folder-hide",
         "endpoint-origin"
+      ],
+      "rewrite": [
+        [
+          "../vendor/code-kit/pure/",
+          "./"
+        ],
+        [
+          "../vendor/code-kit/web/",
+          "./"
+        ]
       ]
     },
     {
@@ -146,7 +163,9 @@
         "expose-seam",
         "shared-settings",
         "external-settings",
-        "dropdown-measure"
+        "dropdown-measure",
+        "desktop-require",
+        "safe-redirect-request"
       ],
       "rewrite": [
         [

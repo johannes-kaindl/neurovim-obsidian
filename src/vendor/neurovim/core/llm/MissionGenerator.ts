@@ -23,6 +23,7 @@ import type { LlmPort } from '../ports/LlmPort';
 import {
   buildKataMessages, CATEGORY_GLITCHES, isGeneratableCategory, type GlitchType, type KataSpec,
 } from './kataPrompt';
+import { extractJsonCandidates } from '../vendor/code-kit/pure/llm-json';
 
 /** Stamped into every generated draft's frontmatter. Bump with the contract. */
 export const GENERATOR_ID = 'MissionGenerator/1';
@@ -73,54 +74,15 @@ const fail = (reason: GenerationFailure, detail: string): GenerationResult =>
 const isStr = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
 
 /** Find the JSON object in an answer that may carry prose, a markdown fence or
- *  a reasoning model's narration around it.
- *
- *  Not "first { to last }": a model that *talks about* JSON writes braces in
- *  its prose, and that cut then spans two unrelated objects. Instead every
- *  brace is tried as a start, the balanced span from it is parsed, and the
- *  longest one that actually parses wins — the answer is reliably longer than
- *  anything the narration sketches. */
+ *  a reasoning model's narration around it. Reading is code-kit's `llm-json`
+ *  (think blocks dropped, fences and the whole text searched); picking is ours:
+ *  the longest object wins, because the answer is reliably longer than anything
+ *  the narration sketches. */
 function extractJson(content: string): unknown {
-  let best: unknown = null;
-  let bestLen = 0;
-
-  for (let i = 0; i < content.length; i++) {
-    if (content[i] !== '{') continue;
-    const span = balancedSpan(content, i);
-    if (span === null || span.length <= bestLen) continue;
-    try {
-      const parsed: unknown = JSON.parse(span);
-      if (typeof parsed === 'object' && parsed !== null) {
-        best = parsed;
-        bestLen = span.length;
-      }
-    } catch {
-      /* not this one */
-    }
-  }
-  return best;
-}
-
-/** The substring from `start` to its matching brace, string- and escape-aware,
- *  or null if it never closes. */
-function balancedSpan(s: string, start: number): string | null {
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-
-  for (let i = start; i < s.length; i++) {
-    const c = s[i];
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (c === '\\') escaped = true;
-      else if (c === '"') inString = false;
-      continue;
-    }
-    if (c === '"') inString = true;
-    else if (c === '{') depth++;
-    else if (c === '}' && --depth === 0) return s.slice(start, i + 1);
-  }
-  return null;
+  const found = extractJsonCandidates(content, { allowArray: false });
+  if (!found.ok) return null;
+  const size = (v: unknown): number => JSON.stringify(v).length;
+  return found.values.reduce((best, v) => (size(v) > size(best) ? v : best));
 }
 
 interface RawAnswer {

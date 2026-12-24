@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.164.0, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.167.0, src/apps/neurovim/styles.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // NeuroVim — das CSS des Plugins (Welle 42, reiner Umzug aus neurovim-obsidian/styles.css 0.21.0). Das Kit injiziert kein CSS: das Plugin kopiert NEUROVIM_CSS mit Kopf in seine
 // styles.css (`npm run styles`), sein Verdrahtungstest vergleicht beide. Die Kit-Konstanten (COLLAPSIBLE_CSS, REQUEST_SECTION_CSS, ENDPOINT_LIST_CSS, MODEL_BAR_CSS, THINKING_CONTROL_CSS,
 // STATUS_INDICATOR_CSS, SETTING_BODY_HOST_CSS) stehen als Text an ihrer Stelle in der Kaskade, zwischen eigenen Regeln; tests/apps/neurovim/css.test.ts hält sie wortgleich.
@@ -99,7 +99,7 @@ export const NEUROVIM_CSS = DROPDOWN_MEASURE_CSS + `/* ── Color schemes ─�
 /* ── Mission-control HUD (shared by floating box + sidebar block) ───── */
 .nv-hud { font-family: var(--font-monospace); color: var(--nv-text); }
 .nv-hud-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.nv-hud-mission { color: var(--nv-accent); font-weight: 600; letter-spacing: 0.06em; }
+.nv-hud-mission { color: var(--nv-accent); font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
 .nv-hud-timer { color: var(--nv-accent); font-variant-numeric: tabular-nums; }
 .nv-hud-keystrokes { color: var(--nv-text-dim); font-size: 0.8em; }
 .nv-hud-progress { color: var(--nv-text-dim); font-size: 0.8em; font-variant-numeric: tabular-nums; }

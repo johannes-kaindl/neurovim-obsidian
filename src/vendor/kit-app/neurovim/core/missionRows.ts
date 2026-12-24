@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.164.0, src/apps/neurovim/core/missionRows.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.167.0, src/apps/neurovim/core/missionRows.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { MissionRecord, MissionSummary, PluginData, Tier } from '@neurovim/core';
 import { bestTier } from './masteryTier';
 
