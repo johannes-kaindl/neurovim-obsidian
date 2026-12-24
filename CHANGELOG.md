@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.22.5] — 2026-12-24
+
 ### Fixed
 
 - The mission code in the HUD no longer wraps onto two lines.
