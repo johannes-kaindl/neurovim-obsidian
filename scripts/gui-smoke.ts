@@ -141,6 +141,15 @@ const GRUPPEN = {
     "S-b Der Schalter „Status bar“ in den Einstellungen hängt den Eintrag ab, die Mission läuft weiter und die Wahl wird gespeichert",
     "S-c Der Schalter wieder an: der Eintrag steht wieder da, mit dem Zählerstand der laufenden Mission",
   ],
+  pause: [
+    "P-a Missionsstart über die Oberfläche: Vim an, Statusleiste läuft, Tasten im Missionseditor zählen",
+    "P-b Verlassen der Missionsnotiz: Pause mit Hinweis, Vim wieder aus, die Uhr steht",
+    "P-c Tasten in der anderen Notiz zählen während der Pause nicht",
+    "P-d Nach der Schwelle steht das Banner mit RETURN und ABORT",
+    "P-e RETURN: Missionsnotiz aktiv, Banner weg, Uhr läuft, Vim an",
+    "P-f ABORT aus dem Banner: Zustand idle, Banner weg, Vim wie vor dem Start (aus)",
+    "P-g Gegenprobe: war Vim vor dem Start an, schaltet das Verlassen es nicht ab",
+  ],
   echt: ["R7 Kit-Chat-Client streamt gegen den echten Endpunkt", "R7b Anzeigetext des Streams enthält keinen Denktext"],
 } as const satisfies Record<string, readonly string[]>;
 type Gruppe = keyof typeof GRUPPEN;
@@ -1968,6 +1977,121 @@ async function checkStatusBar(cdp: Cdp, port: number, vault: string | undefined)
   }
 }
 
+/** P-a … P-g: Pause-Lifecycle der Mission am echten Obsidian (Notizwechsel, Statusleiste, Banner, Vim-Option).
+ *  Die Banner-Schwelle ist die kleinste, die die Einstellung zulässt (1 Minute; 0 schaltet das Banner ab), der Lauf wartet sie ab. */
+async function checkPauseLifecycle(cdp: Cdp): Promise<void> {
+  console.log("\nP-a … P-g · Pause-Lifecycle (wartet die Banner-Schwelle von 1 min ab)");
+  const [PA, PB, PC, PD, PE, PF, PG] = GRUPPEN.pause;
+  const P = JSON.stringify(PLUGIN_ID);
+  const ANDERE = "Smoke-Pause.md";
+  interface Lage { vim: boolean; datei: string | null; zustand: string; mission: string | null; uhr: number; tasten: number; leiste: string; banner: boolean; knoepfe: string[] }
+  const lage = () => cdp.evaluate<Lage>(`
+    const p = app.plugins.plugins[${P}];
+    const b = document.querySelector('.nv-paused-banner');
+    return {
+      vim: Boolean(app.vault.getConfig('vimMode')),
+      datei: app.workspace.getActiveFile()?.path ?? null,
+      zustand: p.session.state,
+      mission: p.session.notePath ?? null,
+      uhr: p.session.state === 'idle' ? 0 : p.session.elapsedMs(),
+      tasten: p.session.state === 'idle' ? 0 : p.session.metrics.getKeystrokes(),
+      leiste: document.querySelector('.status-bar .nv-statusbar')?.textContent?.trim() ?? '',
+      banner: Boolean(b) && b.getClientRects().length > 0,
+      knoepfe: b ? [...b.querySelectorAll('.nv-btn-return, .nv-btn-abort')].map((x) => x.textContent) : [],
+    };`);
+  const taste = () => cdp.evaluate(`
+    const cm = app.workspace.activeLeaf?.view?.editor?.cm;
+    if (!cm) return false;
+    cm.contentDOM.dispatchEvent(new KeyboardEvent('keydown', { key: 'j', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 200));
+    return true;`);
+  const verlasse = () => cdp.evaluate(`
+    await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath(${JSON.stringify(ANDERE)}));
+    await new Promise((r) => setTimeout(r, 1500));
+    return true;`);
+  const starte = async (vimVorher: boolean): Promise<void> => {
+    await cdp.evaluate(`
+      const p = app.plugins.plugins[${P}];
+      if (p.session.activeMissionId) { p.session.end(); p.restoreVim(); p.repaint(); }
+      app.vault.setConfig('vimMode', ${vimVorher}); app.workspace.updateOptions();
+      return true;`);
+    await openHub(cdp);
+    if (!(await selectTab(cdp, "MISSIONS"))) throw new Vorbedingung("Reiter MISSIONS nicht gefunden");
+    const geklickt = await cdp.evaluate<boolean>(`
+      const row = [...document.querySelectorAll('.nv-mission')].find((r) => r.querySelector('.nv-mission-id')?.textContent.trim() === ${JSON.stringify(PAR_MISSION)});
+      if (!row) return false;
+      row.click();
+      await new Promise((r) => setTimeout(r, 1200));
+      document.querySelector('.nv-btn-begin')?.click();
+      return true;`);
+    if (!geklickt) throw new Vorbedingung(`Missionszeile ${PAR_MISSION} nicht gefunden`);
+    const laeuft = await pollUntil<boolean>(cdp, `const p = app.plugins.plugins[${P}]; return p.session.state === 'active' && app.workspace.getActiveFile()?.path === p.session.notePath && p.missionEditorView() ? true : null;`, 15_000, 250);
+    if (laeuft !== true) throw new Vorbedingung("Mission startete nicht (Zustand nicht active oder Missionsnotiz nicht aktiv)");
+    await new Promise((r) => setTimeout(r, 1000));
+  };
+
+  await cdp.evaluate(`
+    const p = app.plugins.plugins[${P}];
+    window.__nvVorherPause = { vim: app.vault.getConfig('vimMode'), autoVim: p.settings.autoVim, minuten: p.settings.pausedBannerMinutes };
+    p.settings.autoVim = true; p.settings.pausedBannerMinutes = 1; await p.saveSettings();
+    if (!app.vault.getAbstractFileByPath(${JSON.stringify(ANDERE)})) await app.vault.create(${JSON.stringify(ANDERE)}, 'x\\n');
+    return true;`);
+  try {
+    await starte(false);
+    const a0 = await lage();
+    await taste();
+    const a1 = await lage();
+    record(PA, a1.vim && /^▸ /.test(a1.leiste) && !/PAUSED/.test(a1.leiste) && a1.tasten > a0.tasten,
+      `Vim ${a1.vim} (vorher aus), Leiste „${a1.leiste}“, Tasten ${a0.tasten} → ${a1.tasten}`);
+
+    await verlasse();
+    const b1 = await lage();
+    const hinweis = await cdp.evaluate<boolean>(`return [...document.querySelectorAll('.notice')].some((n) => n.textContent.includes('Mission paused'));`);
+    await new Promise((r) => setTimeout(r, 2500));
+    const b2 = await lage();
+    record(PB, b1.zustand === "paused" && /PAUSED/.test(b1.leiste) && hinweis && !b1.vim && b2.uhr === b1.uhr,
+      `Zustand ${b1.zustand}, Leiste „${b1.leiste}“, Hinweis ${hinweis}, Vim ${b1.vim}, Uhr ${b1.uhr} → ${b2.uhr} ms`);
+
+    const gesendet = await taste();
+    const c = await lage();
+    record(PC, gesendet === true && c.datei === ANDERE && c.tasten === b2.tasten,
+      `Taste an ${c.datei} ${gesendet ? "gesendet" : "NICHT gesendet (kein Editor)"}, Zähler ${b2.tasten} → ${c.tasten}`);
+
+    await pollUntil<boolean>(cdp, "return document.querySelector('.nv-paused-banner') ? true : null;", 75_000, 1_000);
+    const d = await lage();
+    record(PD, d.banner && d.knoepfe.length === 2, `Banner ${d.banner ? "sichtbar" : "fehlt"}, Knöpfe ${JSON.stringify(d.knoepfe)}`);
+
+    await cdp.evaluate(`document.querySelector('.nv-paused-banner .nv-btn-return')?.click(); await new Promise((r) => setTimeout(r, 2000)); return true;`);
+    const e1 = await lage();
+    await new Promise((r) => setTimeout(r, 1500));
+    const e2 = await lage();
+    record(PE, e1.zustand === "active" && e1.datei === e1.mission && !e1.banner && e2.uhr > e1.uhr && e1.vim,
+      `Zustand ${e1.zustand}, aktiv ${e1.datei} (Mission ${e1.mission}), Banner ${e1.banner}, Uhr ${e1.uhr} → ${e2.uhr} ms, Vim ${e1.vim}`);
+
+    await verlasse();
+    await pollUntil<boolean>(cdp, "return document.querySelector('.nv-paused-banner') ? true : null;", 75_000, 1_000);
+    const vorAbbruch = await lage();
+    await cdp.evaluate(`document.querySelector('.nv-paused-banner .nv-btn-abort')?.click(); await new Promise((r) => setTimeout(r, 2000)); return true;`);
+    const f = await lage();
+    record(PF, vorAbbruch.banner && f.zustand === "idle" && !f.banner && !f.vim,
+      `vor dem Klick Banner ${vorAbbruch.banner}; danach Zustand ${f.zustand}, Banner ${f.banner}, Vim ${f.vim}`);
+
+    await starte(true);
+    await verlasse();
+    const g = await lage();
+    record(PG, g.zustand === "paused" && g.vim, `Zustand ${g.zustand}, Vim ${g.vim} (vor dem Start an)`);
+  } finally {
+    await cdp.evaluate(`
+      const p = app.plugins.plugins[${P}];
+      if (p.session.activeMissionId) { p.session.end(); p.restoreVim(); p.repaint(); }
+      const v = window.__nvVorherPause;
+      if (v) { p.settings.autoVim = v.autoVim; p.settings.pausedBannerMinutes = v.minuten; app.vault.setConfig('vimMode', v.vim); app.workspace.updateOptions(); delete window.__nvVorherPause; await p.saveSettings(); }
+      const andere = app.vault.getAbstractFileByPath(${JSON.stringify(ANDERE)});
+      if (andere) await app.vault.delete(andere);
+      return true;`).catch(() => undefined);
+  }
+}
+
 /** W1–W3 (Welle 15, Verbindungs-Tausch): was der Tausch dem Spieler zusagt, am echten Plugin gemessen.
  *  W1 Schlüssel verlässt `data.json` (Klartext-Schlüssel gesetzt, `resolve({ force: true })`, Datei gelesen —
  *  ohne vorher gesetzten Schlüssel misst der Punkt nichts), W2 der Schlüssel kommt als Bearer-Header am Draht an,
@@ -2395,6 +2519,8 @@ async function main(): Promise<void> {
           else app.plugins.plugins["llm-endpoint-manager"] = window.__nvVorherMgr;
           delete window.__nvVorherMgr;
         }
+        const vp = window.__nvVorherPause;
+        if (p && vp) { p.settings.autoVim = vp.autoVim; p.settings.pausedBannerMinutes = vp.minuten; app.vault.setConfig('vimMode', vp.vim); delete window.__nvVorherPause; await p.saveSettings?.(); }
         const cb = window.__nvSmokeCollapsedBefore;
         if (p && cb) { p.settings.uiCollapsed = cb; await p.saveSettings?.(); }
         app.workspace.detachLeavesOfType(${JSON.stringify(HUB_VIEW)});
@@ -2489,6 +2615,7 @@ async function main(): Promise<void> {
     await gruppe("modellzeile", () => checkModelRow(live));
     await gruppe("modellgruppen", () => checkModelGroups(live));
     await gruppe("statusleiste", () => checkStatusBar(live, port, vault));
+    await gruppe("pause", () => checkPauseLifecycle(live));
     await gruppe("echt", () => checkCipherReal(live));
   } catch (err) {
     if (err instanceof Vorbedingung) {
