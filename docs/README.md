@@ -9,7 +9,7 @@ Organised after [Diátaxis](https://diataxis.fr/): learning something and fixing
 | | |
 |---|---|
 | **[Getting started](getting-started.md)** | Learning-oriented. Turn on Vim mode, start mission M-01, fix the transmission, submit. |
-| **[Troubleshooting](troubleshooting.md)** | Task-oriented. "Mission paused — Vim restored.", "Signal lost. Check your uplink.", the missing UPLINK tab. |
+| **[Troubleshooting](troubleshooting.md)** | Task-oriented. "Mission paused — Vim restored.", "Signal lost. Check your uplink.", the missing UPLINK tab, a settings file that cannot be read. |
 
 The [README](https://github.com/johannes-kaindl/neurovim-obsidian/blob/main/README.md) covers what the plugin does, every setting, the CIPHER uplink and what is recorded.
 
