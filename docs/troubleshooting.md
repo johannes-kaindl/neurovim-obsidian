@@ -46,7 +46,7 @@ Each entry starts with what you see — the wording is the plugin's own text —
 
 **Fix:** if another program is using the file, let it finish. Otherwise restore the file from a backup or from the version history of Obsidian Sync. NeuroVim then starts by itself. The same file holds your XP, level and best scores, so try this first.
 
-If there is no good version, press **Start over with default settings** in the notice. This also resets your progress. Your synced devices get the new settings and the reset progress too. The damaged file stays in the plugin folder as `data-unreadable-….json`. It can contain passwords or tokens, so delete it when you no longer need it.
+If there is no good version, press **Start over with default settings** in the notice. Your XP, completed missions, best results and unlocked lore are stored in the same file and start again from zero, also on your synced devices. The damaged file stays in the plugin folder as `data-unreadable-….json`. It can contain passwords or tokens, so delete it when you no longer need it.
 
 > NeuroVim: The damaged settings file could not be renamed, so nothing was changed (…).
 

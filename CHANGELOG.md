@@ -7,6 +7,7 @@ All notable changes to this project are documented here. Format loosely follows 
 ### Changed
 
 - The privacy text in the settings names everything CIPHER sends: also the earlier questions and answers of the chat, and for a debrief the keys you pressed in that run.
+- The notice about a settings file that cannot be read says what starting over costs: your XP, completed missions, best results and unlocked lore start again from zero.
 - The button that closes the result window says “CLOSE”, and the settings name the command “Open sidebar” as it is called.
 
 ### Fixed
