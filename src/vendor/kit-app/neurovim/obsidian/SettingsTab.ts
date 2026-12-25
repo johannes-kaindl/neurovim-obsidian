@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.167.0, src/apps/neurovim/obsidian/SettingsTab.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.171.0, src/apps/neurovim/obsidian/SettingsTab.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { parseNumberControl } from "../../../kit/num";
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import type { SettingDefinitionItem } from 'obsidian';
@@ -7,8 +7,9 @@ import { getLang, t } from '../core/i18n';
 import { statusBarSettingDefinition } from '../../../kit-obsidian/status-bar-item';
 import { folderHideSettingDefinition } from '../../../kit-obsidian/folder-hide';
 import { installSettingsOverviewRefresh, settingsOverviewDefinitions, type SettingsArea } from '../../../kit-obsidian/settings-overview';
-import { DEFAULT_SETTINGS, normalizeMissionFolder } from '../core/settings';
+import { DEFAULT_SETTINGS, FUNCTION_DEBRIEF, normalizeMissionFolder } from '../core/settings';
 import { installUpdateOnShow, settingBodyHost } from '../../../kit-obsidian/settings_walker';
+import { functionChoiceStore, renderFunctionModelPicker } from '../../../kit-obsidian/function-models-setting';
 
 export class NeuroVimSettingTab extends PluginSettingTab {
   private readonly uninstallRefresh: () => void;
@@ -111,6 +112,7 @@ export class NeuroVimSettingTab extends PluginSettingTab {
       { kind: 'connection', items: [
         { name: t('set.cipher.name'), desc: t('set.cipher.desc'), render: this.renderCipherIntro },
         { name: t('set.connection.name'), desc: t('set.connection.desc'), render: this.renderConnection },
+        { name: t('set.debriefModel.name'), desc: t('set.debriefModel.desc'), render: this.renderDebriefModel },
       ] },
     ];
   }
@@ -129,6 +131,19 @@ export class NeuroVimSettingTab extends PluginSettingTab {
    *  container when it redraws, so it gets a host of its own — never the tab. */
   private renderConnection = (setting: Setting): void => {
     this.plugin.llm.renderSettings(settingBodyHost(setting).createDiv(), { lang: getLang() });
+  };
+
+  private renderDebriefModel = (setting: Setting): void => {
+    const { plugin } = this;
+    renderFunctionModelPicker(new Setting(settingBodyHost(setting)).setName(t('set.debriefModel.name')), {
+      llm: plugin.llm,
+      id: FUNCTION_DEBRIEF,
+      choices: functionChoiceStore(() => plugin.settings, () => plugin.saveSettings()),
+      name: t('set.debriefModel.name'),
+      desc: t('set.debriefModel.desc'),
+      emptyLabel: t('set.debriefModel.empty'),
+      lang: getLang(),
+    });
   };
 
   hide(): void {

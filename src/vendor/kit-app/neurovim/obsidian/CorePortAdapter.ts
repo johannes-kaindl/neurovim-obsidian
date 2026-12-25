@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.167.0, src/apps/neurovim/obsidian/CorePortAdapter.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.171.0, src/apps/neurovim/obsidian/CorePortAdapter.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /**
  * Fulfils the core's LlmPort with the kit's LLM connection (`createLlmConnection`).
  *
@@ -8,6 +8,7 @@
  * endpoint without a model is not asked, a network failure is retried once on a fresh
  * resolution, and the kit's result is mapped onto the core's four failure kinds.
  */
+import type { EndpointSourceResult } from '../../../kit/endpoint-source';
 import type { LlmPort, LlmMessage, LlmResult } from '@neurovim/core';
 import type { LlmConnection, LlmResult as KitResult } from '../../../kit-obsidian/llm-connection';
 import { managerErrorText, resolveLlmConnectionStrings } from '../../../kit-obsidian/llm-connection-strings';
@@ -34,6 +35,8 @@ export class CorePortAdapter implements LlmPort {
     private readonly llm: CipherConnection,
     /** Is the uplink usable at all? (manager installed, or every local endpoint has a model) */
     private readonly configured: () => boolean,
+    /** An own model for this function at the endpoint that answers; empty = the model of that endpoint. Asked per resolution. */
+    private readonly model: (source: EndpointSourceResult) => string = () => '',
   ) {}
 
   /** The core's port has no channel for "the answer so far was thinking, drop it" (Gemma 4 writes its
@@ -47,11 +50,12 @@ export class CorePortAdapter implements LlmPort {
   ): Promise<LlmResult> {
     if (!this.configured()) return UNAVAILABLE('CIPHER uplink not configured');
 
-    const handlers = {
+    const handlers = (own: string) => ({
+      ...(own !== '' ? { model: own } : {}),
       ...(opts?.onToken ? { onToken: opts.onToken } : {}),
       ...(opts?.signal ? { signal: opts.signal } : {}),
       onContentReset: () => this.onContentReset?.(),
-    };
+    });
 
     const src = await this.llm.resolve();
     if (src.config === null) {
@@ -61,9 +65,10 @@ export class CorePortAdapter implements LlmPort {
     }
     // The manager may hand out an endpoint without a default model, and none was chosen — an
     // empty model would be sent as-is and answered with an opaque HTTP error.
-    if (src.sentModel.trim() === '') return UNAVAILABLE('no model set for the endpoint');
+    const own = this.model(src);
+    if (own === '' && src.sentModel.trim() === '') return UNAVAILABLE('no model set for the endpoint');
 
-    let r = await this.llm.complete({ messages }, handlers);
+    let r = await this.llm.complete({ messages }, handlers(own));
 
     // A network failure may just mean the remembered endpoint moved (host slept, network
     // changed). Re-resolve once and retry — never twice, or a dead uplink stalls the turn.
@@ -73,7 +78,7 @@ export class CorePortAdapter implements LlmPort {
     if (!r.ok && r.kind === 'network') {
       this.llm.invalidate();
       const fresh = await this.llm.resolve();
-      if (fresh.config !== null) r = await this.llm.complete({ messages }, handlers);
+      if (fresh.config !== null) r = await this.llm.complete({ messages }, handlers(this.model(fresh)));
     }
 
     return toResult(r);

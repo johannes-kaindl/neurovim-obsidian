@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.167.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.171.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote } from '../../../kit-obsidian/open-note';
 import { addOpenSidebarCommand, openSidebarView } from '../../../kit-obsidian/sidebar-view';
 import { Notice, MarkdownView, type Plugin } from 'obsidian';
@@ -32,9 +32,11 @@ import { thinkingStrings, type ModelBarHostOptions } from './modelBarHost';
 import { CorePortAdapter } from './CorePortAdapter';
 import { createLlmConnection, type LlmConnection } from '../../../kit-obsidian/llm-connection';
 import { findEndpointManager, onEndpointManagerChanged } from '../../../kit-obsidian/endpoint-source';
+import { endpointKeyOf } from '../../../kit/endpoint-source';
+import { functionModelAt } from '../../../kit/llm-settings';
 import { getLang, t } from '../core/i18n';
 import { initPluginLanguage } from '../../../kit-obsidian/plugin-language';
-import { DEFAULT_SETTINGS, isLlmConfigured, mergeStoredSettings, REQUEST_MIGRATIONS, type VimDojoSettings } from '../core/settings';
+import { DEFAULT_SETTINGS, FUNCTION_DEBRIEF, isLlmConfigured, mergeStoredSettings, REQUEST_MIGRATIONS, type VimDojoSettings } from '../core/settings';
 import { loadRequestSettings, onLevelFor, thinkingFor } from '../../../kit/sampling-profiles';
 import {
   buildRunTrace, TraceStore, CipherUplink, ChatSession, buildKnowledge, quickReference,
@@ -81,6 +83,7 @@ export class NeuroVimApp {
       },
     });
     this.port = new CorePortAdapter(this.llm, () => this.llmConfigured());
+    this.debriefPort = new CorePortAdapter(this.llm, () => this.llmConfigured(), (src) => functionModelAt(this.settings.functions, FUNCTION_DEBRIEF, endpointKeyOf(src)));
   }
 
   settings: VimDojoSettings = { ...DEFAULT_SETTINGS };
@@ -89,9 +92,9 @@ export class NeuroVimApp {
   private content = new BundledContent();
   private missions: MissionSummary[] = [];
   private session!: MissionSession;
-  private hud!: HudMount;
+  private hud: HudMount | undefined;
   private statusBar!: StatusBarItemHandle;
-  private banner!: PausedBanner;
+  private banner: PausedBanner | undefined;
   /** Lines reported divergent by the last failed submit. The live highlight is the
    *  intersection of these with the currently divergent ones, so a corrected line clears
    *  immediately while never revealing a line the player has not submitted against yet. */
@@ -234,11 +237,10 @@ export class NeuroVimApp {
     this.externalTab = settingTab;
     this.plugin.addSettingTab(settingTab);
     this.plugin.register(() => { settingTab.dispose(); });
-    // Not before the layout is ready: the target document is the main window's (rootSplit.doc), and
-    // a restored pop-out may be the ACTIVE document while loading.
+    // Not before the layout is ready: the kit reads the documents of the workspace (main window, sidebars).
     this.plugin.app.workspace.onLayoutReady(() => {
       this.folderHide = installFolderHide(
-        this.plugin.app.workspace.rootSplit.doc,
+        this.plugin.app,
         this.settings.missionFolder,
         this.settings.hideMissionFolder,
         (e) => console.error('[neurovim] folder hide failed', e),
@@ -278,10 +280,11 @@ export class NeuroVimApp {
     }, { capture: true });
   }
 
+  /** Läuft auch, wenn `load()` nie kam (`data.json` beim Start nicht lesbar, Kit `external-settings`). */
   unload(): void {
     if (this.tick !== null) window.clearInterval(this.tick);
-    this.hud.detach();
-    this.banner.hide();
+    this.hud?.detach();
+    this.banner?.hide();
     // reset() disowns the turn, so a resumed continuation fails the uplink's identity
     // check instead of calling repaint() and re-creating the HUD after teardown.
     this.cipherUplink?.reset(this.cipherSession);
@@ -394,7 +397,7 @@ export class NeuroVimApp {
   }
 
   /** Re-derives the hide rule from the CURRENT settings — safe to call after either the toggle or
-   *  the folder path changes. The handle targets the MAIN window's document (`rootSplit.doc`), not
+   *  the folder path changes. The handle targets the documents of the workspace, never
    *  `activeDocument`: since Obsidian 1.13 the settings window is a separate document, so a toggle
    *  flipped there would otherwise target the wrong window. Before the layout is ready there is
    *  no handle yet; the install picks the settings up then. */
@@ -415,8 +418,10 @@ export class NeuroVimApp {
     this.externalTab?.update();
   }
 
-  /** Persist PluginData + settings under one data.json blob. */
+  /** Persist PluginData + settings under one data.json blob. Before the progress is loaded nothing is written: the key
+   *  migration of the LLM connection runs on its own timer and would replace the file with the settings alone. */
   private async persist(): Promise<void> {
+    if ((this.data as PluginData | undefined) === undefined) return;
     const blob: StoredBlob = { ...this.data, __settings: this.settings };
     await this.plugin.saveData(blob);
   }
@@ -535,16 +540,19 @@ export class NeuroVimApp {
   }
 
   private readonly port: CorePortAdapter;
+  /** The debrief's own port: its own model, and its own "drop what you showed" signal next to a running chat. */
+  private readonly debriefPort: CorePortAdapter;
 
   /** The uplink, built on first use. Knowledge assembly walks the whole cheatsheet
    *  and the quick-reference note — not worth doing at load. */
   private uplink(): CipherUplink {
-    this.cipherUplink ??= new CipherUplink(
-      this.port,
-      buildKnowledge(quickReference(ENTRIES)),
-      () => this.repaint(),
-    );
+    this.cipherUplink ??= new CipherUplink(this.port, this.knowledge(), () => this.repaint());
     return this.cipherUplink;
+  }
+
+  private cipherKnowledge: ReturnType<typeof buildKnowledge> | null = null;
+  private knowledge(): ReturnType<typeof buildKnowledge> {
+    return this.cipherKnowledge ??= buildKnowledge(quickReference(ENTRIES));
   }
 
   /** One-shot CIPHER debrief for a completed run. The Result modal renders tokens
@@ -562,11 +570,11 @@ export class NeuroVimApp {
           why: m.why, parKeystrokes: m.par_keystrokes,
         }
       : null;
-    this.port.onContentReset = onReset;
+    this.debriefPort.onContentReset = onReset;
     try {
-      return await this.uplink().debrief(trace, mission, onToken, signal);
+      return await new CipherUplink(this.debriefPort, this.knowledge()).debrief(trace, mission, onToken, signal);
     } finally {
-      this.port.onContentReset = null;
+      this.debriefPort.onContentReset = null;
     }
   }
 
@@ -640,7 +648,7 @@ export class NeuroVimApp {
           props: { ...control, onDismiss: () => { this.boxDismissed = true; this.repaint(); } },
         }
       : null;
-    this.hud.sync(boxActive);
+    this.hud?.sync(boxActive);
 
     // Sidebar pane: NEXUS list, with the control block on top when targeted there.
     const view = this.plugin.app.workspace.getLeavesOfType(VIEW_TYPE_NEUROVIM)[0]?.view;
@@ -694,14 +702,14 @@ export class NeuroVimApp {
     // Banner: only once a pause has outlasted the configured threshold.
     if (id && paused
       && shouldShowPausedBanner(this.session.pausedMs(), this.settings.pausedBannerMinutes)) {
-      this.banner.show({
+      this.banner?.show({
         missionId: id,
         scheme: this.settings.colorScheme,
         onReturn: () => void this.returnToMission(),
         onAbort: () => this.handleAbandon(),
       });
     } else {
-      this.banner.hide();
+      this.banner?.hide();
     }
   }
 }

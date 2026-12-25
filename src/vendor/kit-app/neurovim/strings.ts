@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.167.0, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.171.0, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // UI texts of the plugin, English (canonical) and German (PROF-OBS-07, UI-STANDARD §11).
 // Pure: no obsidian or DOM import, so the pure layers (resultView, loreIndex) can use `t()` and stay testable in Node.
 // What is NOT here: the game content (missions, briefings, lore, cheatsheet, welcome text) and CIPHER's prompts and
@@ -135,6 +135,9 @@ export const STRINGS = {
     'set.cipher.desc': 'Ask CIPHER for Vim advice via any OpenAI-compatible endpoint.',
     'set.cipher.intro':
       "Ask CIPHER for Vim advice via any OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …). Privacy: your questions plus the active mission's metadata (title, category, goal) are sent to the endpoint you configure — never any other vault content. Leave endpoint or model empty to disable the feature. The same server can sit in the list twice — localhost at your desk, a LAN IP on the road.",
+    'set.debriefModel.name': 'Debrief model',
+    'set.debriefModel.desc': 'Model for the debrief after a mission. It goes to the same endpoint as the chat and applies only there: if another endpoint answers, the debrief uses the model of the chat. Choose again after you change the address of a row in the local list.',
+    'set.debriefModel.empty': 'Same as the chat',
     'set.connection.name': 'Endpoints and request',
     'set.connection.desc':
       'Ordered fallback list — the first reachable one is used; each row sets its own model and optionally its own API key. Below it: what CIPHER sends with each question (sampling values and thinking level, per model family).',
@@ -255,6 +258,9 @@ export const STRINGS = {
     'set.cipher.desc': 'Frage CIPHER über einen beliebigen OpenAI-kompatiblen Endpunkt nach Vim-Rat.',
     'set.cipher.intro':
       'Frage CIPHER über einen beliebigen OpenAI-kompatiblen Endpunkt (LM Studio, Ollama, OpenRouter, …) nach Vim-Rat. Datenschutz: Deine Fragen und die Metadaten der aktiven Mission (Titel, Kategorie, Ziel) gehen an den Endpunkt, den du einrichtest — nie anderer Inhalt deines Vaults. Lässt du Endpunkt oder Modell leer, bleibt die Funktion aus. Derselbe Server darf zweimal in der Liste stehen — localhost am Schreibtisch, eine LAN-Adresse unterwegs.',
+    'set.debriefModel.name': 'Debrief-Modell',
+    'set.debriefModel.desc': 'Modell für das Debrief nach einer Mission. Es geht an denselben Endpunkt wie der Chat und gilt nur dort: Antwortet ein anderer, nimmt das Debrief das Modell des Chats. Änderst du die Adresse einer Zeile der lokalen Liste, wähle neu.',
+    'set.debriefModel.empty': 'Wie der Chat',
     'set.connection.name': 'Endpunkte und Anfrage',
     'set.connection.desc':
       'Geordnete Rückfallliste — der erste erreichbare Eintrag wird benutzt; jede Zeile hat ihr eigenes Modell und optional einen eigenen API-Schlüssel. Darunter: was CIPHER mit jeder Frage mitschickt (Sampling-Werte und Denkstufe, je Modellfamilie).',

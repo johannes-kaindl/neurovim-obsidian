@@ -1,4 +1,4 @@
-/* NeuroVim — styles. Kopie der Kit-Konstante NEUROVIM_CSS (obsidian-kit 0.167.0, src/apps/neurovim/styles.ts); nicht hier ändern, sondern im Kit, dann `npm run styles`. */
+/* NeuroVim — styles. Kopie der Kit-Konstante NEUROVIM_CSS (obsidian-kit 0.171.0, src/apps/neurovim/styles.ts); nicht hier ändern, sondern im Kit, dann `npm run styles`. */
 .setting-item .dropdown.is-measuring {
   left: -10000px;
   top: 0;

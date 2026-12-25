@@ -1,9 +1,10 @@
-// vendored from obsidian-kit@0.167.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.171.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudPlacement } from './hudPlacement';
 import { check, oneOf, validateSettings } from '../../../kit/settings_schema';
 import { normalizeVaultDir } from '../../../kit/vault-path';
 import { fillMissingRowModels, migrateEndpointList, type EndpointConfig } from '../../../kit/endpoint_config';
 import { sanitizeChoice, type EndpointChoice } from '../../../kit/endpoint-source';
+import { sanitizeFunctionChoices, type FunctionChoices } from '../../../kit/llm-settings';
 import {
   DEFAULT_REQUEST_SETTINGS, foldLegacyThinking, loadRequestSettings,
   type LegacyRequestMigration, type RequestSettings,
@@ -35,6 +36,8 @@ export interface VimDojoSettings {
    *  family plus the thinking level. Edited in the "Request" section; the defaults come from
    *  the kit's profile table. */
   request: RequestSettings;
+  /** Own model per function (`debrief`). Absent = the debrief asks the chat's model. */
+  functions?: FunctionChoices;
   recordTraces: boolean;
   pausedBannerMinutes: number;
   /** Mission timer in the status bar. On by default: an update must not make a display in use disappear (UI-STANDARD §8). */
@@ -78,6 +81,9 @@ function foldLegacyApiKey(eps: EndpointConfig[], legacyKey: string | undefined):
   return eps.map((cfg) => (cfg.apiKey ? cfg : { ...cfg, apiKey: key }));
 }
 
+/** The debrief in `functions`: it may use a model of its own at the chat's endpoint (`functionModelAt`). */
+export const FUNCTION_DEBRIEF = 'debrief';
+
 /** CIPHER's request mode in the kit's profile table (see `llm/cipherRequest.ts`). */
 const REQUEST_MODE = 'companion';
 
@@ -101,7 +107,7 @@ export function normalizeMissionFolder(raw: unknown): string {
  *  re-seeding dead fields on every save. Pure — no Obsidian dependency — so main.ts's onload
  *  can stay a thin wrapper around it and the migration is testable without a plugin mock. */
 export function mergeStoredSettings(raw: unknown): VimDojoSettings {
-  const { llmEndpoint, llmApiKey, llmModel, llmEndpoints, llmSuppressThinking: _legacySuppress, ...rest } = (raw ?? {}) as Partial<VimDojoSettings> & {
+  const { llmEndpoint, llmApiKey, llmModel, llmEndpoints, llmSuppressThinking: _legacySuppress, functions: rawFunctions, ...rest } = (raw ?? {}) as Partial<VimDojoSettings> & {
     llmEndpoint?: string;
     llmApiKey?: string;
     llmModel?: string;
@@ -115,6 +121,7 @@ export function mergeStoredSettings(raw: unknown): VimDojoSettings {
   // untrusted-input boundary, rather than editing the vendored file.
   const safeList = Array.isArray(llmEndpoints) ? llmEndpoints : undefined;
   const migrated = migrateEndpointList(llmEndpoint, safeList);
+  const functions = sanitizeFunctionChoices(rawFunctions);
   const merged: VimDojoSettings = {
     ...DEFAULT_SETTINGS,
     ...rest,
@@ -123,6 +130,7 @@ export function mergeStoredSettings(raw: unknown): VimDojoSettings {
     request: loadRequestSettings(raw, REQUEST_MIGRATIONS).request,
     uiCollapsed: { ...DEFAULT_SETTINGS.uiCollapsed, ...rest.uiCollapsed },
     missionFolder: normalizeMissionFolder(rest.missionFolder),
+    ...(functions ? { functions } : {}),
   };
   // Each scalar checks itself (a broken value in data.json resets only itself); keys the plugin does not know stay, so a newer version loses nothing.
   return {
