@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.23.0] — 2026-12-25
+
 ### Added
 
 - “Debrief model” in the connection settings: the debrief after a mission can use a model of its own. Without a choice it asks the chat's model, as before.
