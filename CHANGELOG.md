@@ -15,7 +15,7 @@ All notable changes to this project are documented here. Format loosely follows 
 ### Fixed
 
 - In rare cases, moving a key to the keychain right after the start left only the settings in `data.json`, without your progress. Nothing is saved any more before the progress is loaded.
-- On the iPhone, hiding the folder in the file explorer now works.
+- Hiding the folder in the file explorer now also works in pop-out windows.
 - A folder that is not text in `data.json`, for example `null` after an edit by hand, no longer keeps the plugin from starting.
 - If the chosen endpoint no longer exists, the line below the model says so instead of showing an internal ID.
 - While the LLM Endpoint Manager is turned on but cannot read its settings, nothing is sent to an older address stored in this plugin.
