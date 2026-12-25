@@ -4,6 +4,25 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Added
+
+- “Debrief model” in the connection settings: the debrief after a mission can use a model of its own. Without a choice it asks the chat's model, as before.
+
+### Changed
+
+- If `data.json` is there but cannot be read (damaged or half synced), the plugin does not start. Until now it started with default settings. The file stays as it is. A notice names it and offers “Start over with default settings”, which keeps the damaged file under another name. As soon as a readable version arrives, for example from Obsidian Sync, the plugin starts by itself.
+
+### Fixed
+
+- In rare cases, moving a key to the keychain right after the start left only the settings in `data.json`, without your progress. Nothing is saved any more before the progress is loaded.
+- On the iPhone, hiding the folder in the file explorer now works.
+- A folder that is not text in `data.json`, for example `null` after an edit by hand, no longer keeps the plugin from starting.
+- If the chosen endpoint no longer exists, the line below the model says so instead of showing an internal ID.
+- While the LLM Endpoint Manager is turned on but cannot read its settings, nothing is sent to an older address stored in this plugin.
+- A model server that accepts the connection but never answers no longer holds up the first request for minutes.
+- If a settings change cannot be saved, for example on a full disk, a notice says so. Until now it was lost without a message when Obsidian closed.
+- Command line: a control character in an answer can no longer clear the terminal or cover earlier lines.
+
 ## [0.22.5] — 2026-12-24
 
 ### Fixed

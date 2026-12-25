@@ -68,7 +68,9 @@
         "race-abort",
         "num",
         "settings_schema",
-        "data-url"
+        "data-url",
+        "read-value",
+        "sha256"
       ]
     },
     {
@@ -102,7 +104,8 @@
         "output-target",
         "shared-settings",
         "unknown-overrides",
-        "vault-path"
+        "vault-path",
+        "llm-settings"
       ],
       "rewrite": [
         [
@@ -165,7 +168,11 @@
         "external-settings",
         "dropdown-measure",
         "desktop-require",
-        "safe-redirect-request"
+        "safe-redirect-request",
+        "function-models-setting",
+        "plugin-dir",
+        "settings-file-notices",
+        "workspace-documents"
       ],
       "rewrite": [
         [
