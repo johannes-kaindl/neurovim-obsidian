@@ -23,6 +23,12 @@ All notable changes to this project are documented here. Format loosely follows 
 - If a settings change cannot be saved, for example on a full disk, a notice says so. Until now it was lost without a message when Obsidian closed.
 - Command line: a control character in an answer can no longer clear the terminal or cover earlier lines.
 
+### Known limits
+
+- Without the LLM Endpoint Manager, do not choose “Automatic” in the model row: it clears the model of that endpoint and switches CIPHER off, also for other endpoints, until you enter a model again in the settings.
+- The privacy text in the settings names only a part of what CIPHER sends. The README has the full list: the earlier questions and answers of the chat go along too, and a debrief sends the keys you pressed in that run.
+- Both are planned to be corrected in the next version.
+
 ## [0.22.5] — 2026-12-24
 
 ### Fixed
