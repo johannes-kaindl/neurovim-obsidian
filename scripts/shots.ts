@@ -312,6 +312,7 @@ const SHOTS: Shot[] = [
     name: "uplink.png",
     run: async (cdp, { fake }) => {
       await endMission(cdp);
+      await schliesseDialog(cdp, { escapeRueckfall: false });   // das Briefing aus briefing.png läge sonst über dem Panel
       await useFakeEndpoint(cdp, fake);
       await openHub(cdp);
       // UPLINK only exists with a configured endpoint; the tab bar repaints on the next tick.
@@ -337,6 +338,7 @@ const SHOTS: Shot[] = [
     name: "guide.png",
     run: async (cdp) => {
       await endMission(cdp);
+      await schliesseDialog(cdp, { escapeRueckfall: false });   // ein offenes Briefing oder Artefakt verdeckt sonst den Suchbegriff
       await openHub(cdp);
       await selectTab(cdp, "GUIDE");
       // Mit aktiver Suche: ein ungefiltertes Cheatsheet zeigt nicht, dass es eines ist.
