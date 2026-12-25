@@ -84,9 +84,9 @@ If there is no good version, press **Start over with default settings** in the n
 
 ## The UPLINK tab is missing
 
-**Cause:** CIPHER is off. Without the LLM Endpoint Manager it is on only when your list has at least one endpoint and every endpoint in it has a model. A single row without a model hides the tab. The **CIPHER** button in the mission HUD depends on it too.
+**Cause:** CIPHER is off. Without the LLM Endpoint Manager it is on only when at least one endpoint in your list has a model. The **CIPHER** button in the mission HUD depends on it too.
 
-**Fix:** add an address under **Settings → NeuroVim → Connection → Endpoints**, for example `http://localhost:1234` for LM Studio, and choose a model in the same row. Then choose a model in every other row, or remove the row. "— (server picks)" counts as no model, and so does **Automatic** in the model row of the UPLINK tab. Setting up a local server is covered in the [local LLM setup guide](https://jkaindl.de/uplink/llm-setup/).
+**Fix:** add an address under **Settings → NeuroVim → Connection → Endpoints**, for example `http://localhost:1234` for LM Studio, and choose a model in the same row. "— (server picks)" counts as no model. Setting up a local server is covered in the [local LLM setup guide](https://jkaindl.de/uplink/llm-setup/).
 
 ## CIPHER answers "Signal lost"
 
@@ -96,9 +96,9 @@ If there is no good version, press **Start over with default settings** in the n
 
 | Detail | Meaning |
 |---|---|
-| CIPHER uplink not configured | No endpoint is set, or one of them has no model. |
+| CIPHER uplink not configured | No endpoint is set, or none of them has a model. |
 | no endpoint reachable | None of the addresses answered. |
-| no model set for the endpoint | The endpoint has no default model and you chose none. |
+| no model set for the endpoint | The endpoint that would answer has no model: choose one in its row, or remove the row. |
 | A sentence about the LLM Endpoint Manager | The endpoint you chose is gone, switched off or has no key, or the manager did not answer. The sentence says what to do. |
 
 **Fix:** open **Settings → NeuroVim → Connection**. If your endpoints come from the LLM Endpoint Manager, press **Open manager settings** and check them there. Otherwise press **Test connection**. Every endpoint shows its own status:

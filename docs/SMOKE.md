@@ -129,20 +129,21 @@ Gegenstelle ist der zentrale LLM-Stub im Anthropic-Modus (`tools/obsidian-cdp/ll
 | CL2 CIPHER-Frage gegen den Claude-Stub | Frage im UPLINK-Chat | Antwort steht im Chat, der Denktext des Stubs nicht; am Draht `x-api-key` gleich dem Schlüssel, `anthropic-version`, `model`, `max_tokens` (2048, die Reserve der `claude`-Familie statt der 1024 aus `cipherRequest.ts`), `stream: true`, kein `temperature`/`top_p`/`top_k`; dass `truncated: 'error'` bei einer normalen Antwort mit Denken nicht anspringt, ist damit gemessen |
 | CL3 Fehler mitten im Strom | `overloaded_error` als `event: error` nach drei Deltas | Fehlerzeile „Signal lost. Check your uplink.“ mit der Meldung der API im Detail, Eingabe wieder frei, genau eine Anfrage am Stub (der Adapter wiederholt nicht) |
 
-### M-a bis M-h — die Modellzeile im UPLINK (Welle 27)
+### M-a bis M-h und M-m — die Modellzeile im UPLINK (Welle 27)
 
 Gegenstelle ist der zentrale LLM-Stub mit **zwei Modellen** (`qwen3.8-nv-a`, `qwen3.8-nv-b`) und einer Antwort, die erst nach 4 s kommt (damit „CIPHER antwortet“ messbar ist). Anders als R3 stubbt der Abschnitt nichts im Plugin: die Kette ist die echte (Uplink, Verbindung, Kit-Client, XHR), nur der Endpunkt ist ein Stub. Der Hub zeichnet alle 500 ms neu.
 
 | # | Prüft | Gemessener Effekt |
 |---|---|---|
 | M-a Die Modellzeile steht über dem Chat, genau einmal, und trägt ihren Namen | Host-Behälter `.nv-uplink-model` in `CipherChat.tsx` | eine Wurzel `.okit-model-bar`, vor `.nv-uplink-log`, `aria-label` „Model for CIPHER“ |
-| M-b Das Dropdown listet die Modelle des Stub-Endpunkts plus Automatisch | `llm.models()` am Stub | Werte `""`, `qwen3.8-nv-a`, `qwen3.8-nv-b` |
+| M-b Das Dropdown listet die Modelle des Stub-Endpunkts, ohne Manager kein „Automatisch“ (ab Kit 0.171.2) | `llm.models()` am Stub, `needsModel` | Werte `qwen3.8-nv-a`, `qwen3.8-nv-b`, kein leerer; bis 0.23.0 stand der leere dabei und löschte das Modell der Zeile |
 | M-c Ein Modellwechsel wirkt am Draht | `change` am Dropdown, dann eine Frage | `modelInUse`, gespeichertes Modell der Zeile und das `model` im Body der Frage am Stub sind das neue Modell |
 | M-d Während CIPHER antwortet, ist die Zeile gesperrt | `disabled: () => busy` | Dropdown, Neu-laden und Denk-Steuerung gesperrt, solange die Antwort aussteht; Gegenprobe: nach der Antwort alles wieder frei |
 | M-e Die Denk-Steuerung steht in der Zeile, kein zweiter Knopf | `thinking`-Option | genau ein `.okit-thinking-control`, in der Zeile |
 | M-f Bei 240 px Breite läuft die Zeile nicht über | `flex-wrap` der Kit-CSS | Zeile endet im Panel, kein Kind rechts über dem Rand, Dropdown nicht auf null gedrückt |
 | M-g Ein Wechsel außerhalb der Zeile erscheint ohne Bedienung | `llm.setModel` von außen, `saveSettings()` mit neuer Denkstufe | Dropdown zeigt das Modell, das Denk-Dropdown zeigt die Stufe ohne Klick (innerhalb weniger Takte) |
 | M-h Die Zeile übersteht den 500-ms-Takt | Effekt mit leerer Abhängigkeitsliste, `update()` nur bei Änderung | nach 1,8 s dieselbe Wurzel und derselbe erste Eintrag (ein markierter Knoten überlebt die Takte) |
+| M-m Eine zweite Zeile ohne Modell schaltet CIPHER nicht ab (ab Kit 0.171.2) | `isLlmConfigured` am Takt des Hubs | der Tab UPLINK bleibt bei [Modell, leer]; Gegenprobe im selben Lauf: bei [leer, leer] ist er weg, danach wieder da |
 
 **M-h misst den Mechanismus, nicht das native Popup:** ein geöffnetes `<select>` ist in Chromium kein DOM-Knoten, der Treiber kann es nicht aufklappen und nicht sehen, ob es offen bleibt. Gemessen wird, dass die Einträge, aus denen es besteht, nicht neu gebaut werden; das ist die Bedingung dafür, nicht der Beweis. Das Aussehen (CRT und `native`, hell und dunkel) prüft ein Bild, kein Punkt.
 

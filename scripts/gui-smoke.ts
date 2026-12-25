@@ -122,13 +122,14 @@ const GRUPPEN = {
   ],
   modellzeile: [
     "M-a Die Modellzeile steht über dem Chat, genau einmal, und trägt ihren Namen",
-    "M-b Das Dropdown listet die Modelle des Stub-Endpunkts plus Automatisch",
+    "M-b Das Dropdown listet die Modelle des Stub-Endpunkts, ohne Manager kein „Automatisch“",
     "M-c Ein Modellwechsel wirkt am Draht: die nächste Frage trägt das neue Modell",
     "M-d Während CIPHER antwortet, ist die Zeile gesperrt (Gegenprobe: danach frei)",
     "M-e Die Denk-Steuerung steht in der Zeile, kein zweiter Knopf",
     "M-f Bei 240 px Breite läuft die Zeile nicht über",
     "M-g Ein Modell- oder Denkstufenwechsel außerhalb der Zeile erscheint ohne Bedienung",
     "M-h Die Zeile übersteht den 500-ms-Takt: dieselbe Wurzel, dieselben Einträge",
+    "M-m Eine zweite Zeile ohne Modell schaltet CIPHER nicht ab (Gegenprobe: ganz ohne Modell verschwindet der Tab)",
   ],
   modellgruppen: [
     "M-i Mit Manager zeigt die Zeile je Endpunkt eine Gruppe, der nicht erreichbare ist gesperrt, und die Wahl unter dem zweiten Endpunkt bindet Endpunkt und Modell",
@@ -1647,8 +1648,8 @@ async function checkModelRow(cdp: Cdp): Promise<void> {
     // --- M-b ---
     const werte = await cdp.evaluate<string[]>(`return [...document.querySelectorAll('.nv-uplink-model .okit-model-bar-select option')].map((o) => o.value);`);
     record(
-      "M-b Das Dropdown listet die Modelle des Stub-Endpunkts plus Automatisch",
-      werte.includes(A) && werte.includes(B) && werte.includes(""),
+      "M-b Das Dropdown listet die Modelle des Stub-Endpunkts, ohne Manager kein „Automatisch“",
+      werte.includes(A) && werte.includes(B) && !werte.includes(""),
       `Einträge: ${JSON.stringify(werte)} (Stub nennt ${A}, ${B})`,
     );
 
@@ -1756,6 +1757,28 @@ async function checkModelRow(cdp: Cdp): Promise<void> {
       modellZeigt && denkZeigt,
       `Modell von außen auf ${A}: Zeile zeigt es ${modellZeigt}; Denkstufe von außen auf high: Denk-Dropdown zeigt high ${denkZeigt}`,
     );
+
+    // --- M-m: eine Zeile ohne Modell neben einer vollständigen, danach nur Zeilen ohne Modell; der Hub zeichnet alle 500 ms ---
+    const tabMit = async (modelle: string[]): Promise<boolean> => {
+      await cdp.evaluate(`
+        const p = app.plugins.plugins[${P}];
+        p.settings.llmEndpoints = ${JSON.stringify(modelle)}.map((model) => ({ url: ${JSON.stringify(stub.url)}, model }));
+        p.llm.invalidate();
+        return true;
+      `);
+      await new Promise((r) => setTimeout(r, 1_800));
+      return cdp.evaluate<boolean>("return [...document.querySelectorAll('.nv-tabs .nv-tab')].some((b) => b.textContent.trim() === 'UPLINK');");
+    };
+    const mitLuecke = await tabMit([A, ""]);
+    const ohneModell = await tabMit(["", ""]);
+    const wiederDa = await tabMit([A]);
+    record(
+      "M-m Eine zweite Zeile ohne Modell schaltet CIPHER nicht ab (Gegenprobe: ganz ohne Modell verschwindet der Tab)",
+      mitLuecke && !ohneModell && wiederDa,
+      `Tab UPLINK bei [Modell, leer] ${mitLuecke}, bei [leer, leer] ${ohneModell}, danach bei [Modell] ${wiederDa}`,
+    );
+    if (!(await selectTab(cdp, "UPLINK"))) throw new Vorbedingung("UPLINK-Tab ließ sich nach M-m nicht wieder öffnen");
+    await pollUntil<boolean>(cdp, `return Boolean(${ROW});`, 5_000, 250);
 
     // --- M-f: schmale Seitenleiste ---
     const f = await cdp.evaluate<{ ok: boolean; zeileBreite: number; ueber: number; selectBreite: number } | null>(`

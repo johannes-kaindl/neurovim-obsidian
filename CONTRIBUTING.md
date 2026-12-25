@@ -4,8 +4,8 @@ Thanks for considering a contribution. This document covers bug reports, pull re
 
 ## Where to file things
 
-- **Bugs and feature requests:** [Forgejo issues](https://git.jkaindl.de/jkaindl/neurovim-obsidian/issues) (primary). The GitHub mirror exists for the Obsidian Community Plugin Directory and is not actively monitored for issues.
-- **Pull requests:** Forgejo. PRs against the GitHub mirror will be politely redirected.
+- **Bugs and feature requests:** [GitHub issues](https://github.com/johannes-kaindl/neurovim-obsidian/issues).
+- **Pull requests:** GitHub. The canonical repository is on [Forgejo](https://git.jkaindl.de/jkaindl/neurovim-obsidian); accepted changes are applied there and reach GitHub with the next release.
 - **Security issues:** see [`SECURITY.md`](SECURITY.md) — please do not file these as public issues.
 
 ## Which repo does your change belong in?
@@ -16,7 +16,8 @@ This plugin is the Obsidian delivery of NeuroVim. The game logic and all mission
 |---|---|
 | Mission text, story, a mission that is wrong or unsolvable | `neurovim-standalone` → `packages/content` |
 | Scoring, progression, XP curve, mission verification | `neurovim-standalone` → `packages/core` |
-| HUD, settings, pane, CIPHER uplink, Obsidian integration | **here** |
+| HUD, settings, pane, CIPHER uplink, Obsidian integration | [`obsidian-kit`](https://git.jkaindl.de/jkaindl/obsidian-kit) → `src/apps/neurovim` |
+| Plugin entry (`src/main.ts`), docs, GUI smoke, release | **here** |
 
 Anything under `src/vendor/` is a pinned snapshot — editing it directly is a change that the next `npm run vendor` silently overwrites. Fix it upstream, then re-vendor:
 

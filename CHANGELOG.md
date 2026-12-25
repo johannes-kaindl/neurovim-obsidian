@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Changed
+
+- The privacy text in the settings names everything CIPHER sends: also the earlier questions and answers of the chat, and for a debrief the keys you pressed in that run.
+- The button that closes the result window says “CLOSE”, and the settings name the command “Open sidebar” as it is called.
+
+### Fixed
+
+- Without the LLM Endpoint Manager the model row no longer offers “Automatic”, which cleared the model of the endpoint and switched CIPHER off.
+- An endpoint without a model no longer switches CIPHER off for the others, and it gets no questions, not even when the endpoint before it fails.
+
 ## [0.23.0] — 2026-12-25
 
 ### Added
