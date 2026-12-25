@@ -19,10 +19,13 @@ describe('Token-Migration beim Laden', () => {
     const plugin = { app, manifest: { id: 'neurovim' }, loadData: () => Promise.resolve(null), saveData: (d: unknown) => { saved = d; return Promise.resolve(); } };
     const nv = new NeuroVimApp(plugin as never) as unknown as { settings: ReturnType<typeof mergeStoredSettings>; data: unknown };
     nv.settings = mergeStoredSettings({ llmEndpoints: [{ id: 'eins', name: 'a', url: 'https://llm.example.org/v1', apiKey: 'platzhalter-klartext' }] });
+    // Der Spielstand ist geladen: vorher sichert das Plugin nichts (ab obsidian-kit 0.171.0), sonst stünden nur die Einstellungen in data.json.
+    nv.data = { total_xp: 777 };
     ready.forEach((fn) => fn());
     await vi.advanceTimersByTimeAsync(10_000);
     expect([...secrets.values()]).toContain('platzhalter-klartext');
     expect(nv.settings.llmEndpoints.map((e) => e.apiKey ?? '')).toEqual(['']);
+    expect(saved).toMatchObject({ total_xp: 777 });
     expect(JSON.stringify(saved)).not.toContain('platzhalter-klartext');
   });
 });
