@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+## [0.24.0] — 2026-12-30
+
 ### Changed
 
 - An API key belongs to the server it was entered for. Endpoints that are already set up keep working. If the address of an entry changes to another server, also through another device, the row names the server of the key and offers **Use it here too**.
