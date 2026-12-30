@@ -1,5 +1,6 @@
-// vendored from obsidian-kit@0.171.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.172.0, src/apps/neurovim/obsidian/app.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import { openNote } from '../../../kit-obsidian/open-note';
+import { rememberKeyServers } from '../../../kit-obsidian/endpoint-secrets';
 import { addOpenSidebarCommand, openSidebarView } from '../../../kit-obsidian/sidebar-view';
 import { Notice, MarkdownView, type Plugin } from 'obsidian';
 import type { EditorView } from '@codemirror/view';
@@ -31,6 +32,7 @@ import { MODE as CIPHER_MODE, CIPHER_MAX_TOKENS, ENDPOINT_CALLER, setCipherThink
 import { thinkingStrings, type ModelBarHostOptions } from './modelBarHost';
 import { CorePortAdapter } from './CorePortAdapter';
 import { createLlmConnection, type LlmConnection } from '../../../kit-obsidian/llm-connection';
+import { WIDE_REDACT_RULES } from '../../../kit/redact';
 import { findEndpointManager, onEndpointManagerChanged } from '../../../kit-obsidian/endpoint-source';
 import { endpointKeyOf } from '../../../kit/endpoint-source';
 import { functionModelAt } from '../../../kit/llm-settings';
@@ -64,6 +66,8 @@ export class NeuroVimApp {
       // Zusage: Text geht nur an den gewählten Endpunkt. Fällt er aus (abgeschaltet, gelöscht, ohne Schlüssel), springt keiner ein (`strictChoice`).
       strictChoice: true,
       mode: CIPHER_MODE,
+      // The answer is only shown and never written over existing text, hence the wide rule set.
+      redact: { rules: WIDE_REDACT_RULES },
       maxTokens: CIPHER_MAX_TOKENS,
       truncated: 'error',
       // Opt in to Claude: a manager endpoint with provider "anthropic" is then offered to CIPHER
@@ -133,15 +137,16 @@ export class NeuroVimApp {
       app: this.plugin.app,
       llm: this.llm,
       label: 'CIPHER',
+      needsModel: true,
       busy: () => this.cipherSession.busy,
       listKey: () => JSON.stringify([this.endpointEpoch, this.settings.choice, this.settings.llmEndpoints.map((e) => e.url)]),
       onError: (e) => console.warn('[neurovim] model row', e),
       thinking: {
         family: () => this.llm.source().family,
         backend: () => this.llm.source().backend,
-        current: () => thinkingFor(this.settings.request, CIPHER_MODE),
+        current: () => thinkingFor(this.settings.request, CIPHER_MODE, this.llm.thinkingContext()),
         onLevel: () => onLevelFor(this.settings.request, CIPHER_MODE),
-        setLevel: (l) => setCipherThinking(this.settings, l, () => this.saveSettings()),
+        setLevel: (l) => setCipherThinking(this.settings, l, () => this.saveSettings(), this.llm.thinkingContext()),
         levelPicker: () => this.settings.request.levelPickerInChat,
         strings: thinkingStrings(),
       },
@@ -149,7 +154,7 @@ export class NeuroVimApp {
   }
 
   /** The CIPHER uplink is usable: with the manager installed it decides (endpoint and model
-   *  come from it); without it every local endpoint needs its own model. */
+   *  come from it); without it at least one local endpoint needs its own model. */
   llmConfigured(): boolean {
     return findEndpointManager(this.plugin.app) !== null || isLlmConfigured(this.settings);
   }
@@ -168,6 +173,8 @@ export class NeuroVimApp {
     // drops it — the legacy field is neither read nor written after this point. See
     // src/settings.ts for why a plain spread of the raw blob would resurrect it.
     this.settings = mergeStoredSettings(blob?.__settings);
+    // Gleich beim Laden: für welchen Server die Schlüssel der Liste gelten, bevor eine Fassung vom anderen Gerät ankommen kann.
+    rememberKeyServers(this.plugin.app, this.plugin.manifest.id, this.settings.llmEndpoints);
     // Invalid saved request settings were reset to the profile — say so once instead of
     // dropping the user's value silently.
     const { dropped } = loadRequestSettings(blob?.__settings, REQUEST_MIGRATIONS);

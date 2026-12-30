@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.171.0, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.172.0, src/apps/neurovim/strings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 // UI texts of the plugin, English (canonical) and German (PROF-OBS-07, UI-STANDARD §11).
 // Pure: no obsidian or DOM import, so the pure layers (resultView, loreIndex) can use `t()` and stay testable in Node.
 // What is NOT here: the game content (missions, briefings, lore, cheatsheet, welcome text) and CIPHER's prompts and
@@ -84,7 +84,7 @@ export const STRINGS = {
     'result.tier.bronze': 'BRONZE',
     'result.par': 'PAR {0}',
     'result.unverified': 'UNVERIFIED — no keystrokes recorded, not saved as a best',
-    'result.back': '← BACK TO NEXUS',
+    'result.back': '← CLOSE',
     'result.debrief.request': '> REQUEST DEBRIEF',
     'result.debrief.working': '> CIPHER analyzing…',
     'result.debrief.error': 'Signal lost. Check your uplink.',
@@ -115,7 +115,7 @@ export const STRINGS = {
       "Turn Obsidian's Vim mode on while a mission is active and restore your previous setting when it ends. Changes your global editor Vim setting for the duration.",
     'set.openPane.name': 'Open pane on startup',
     'set.openPane.desc':
-      'Open the NeuroVim pane automatically when Obsidian starts. Off by default — open it anytime via the ribbon icon or the "Open hub" command.',
+      'Open the NeuroVim pane automatically when Obsidian starts. Off by default — open it anytime via the ribbon icon or the "Open sidebar" command.',
     'set.pausedBanner.name': 'Paused reminder after',
     'set.pausedBanner.desc':
       'Minutes a mission may stay paused before a floating reminder appears over the workspace. A paused mission shows in the status bar (unless you hide the status bar entry below); this is the extra nudge. Set to 0 to disable it.',
@@ -134,7 +134,7 @@ export const STRINGS = {
     'set.cipher.name': 'CIPHER uplink (experimental)',
     'set.cipher.desc': 'Ask CIPHER for Vim advice via any OpenAI-compatible endpoint.',
     'set.cipher.intro':
-      "Ask CIPHER for Vim advice via any OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …). Privacy: your questions plus the active mission's metadata (title, category, goal) are sent to the endpoint you configure — never any other vault content. Leave endpoint or model empty to disable the feature. The same server can sit in the list twice — localhost at your desk, a LAN IP on the road.",
+      "Ask CIPHER for Vim advice via any OpenAI-compatible endpoint (LM Studio, Ollama, OpenRouter, …). Privacy: the endpoint you configure gets your question, the earlier questions and answers of this chat and the active mission (identifier, title, category, goal, par). A debrief sends the mission and your run: the keys you pressed, their number, the time and whether it is a new best. No other content of your vault is sent. The feature stays off until an endpoint has a model. The same server can sit in the list twice — localhost at your desk, a LAN IP on the road.",
     'set.debriefModel.name': 'Debrief model',
     'set.debriefModel.desc': 'Model for the debrief after a mission. It goes to the same endpoint as the chat and applies only there: if another endpoint answers, the debrief uses the model of the chat. Choose again after you change the address of a row in the local list.',
     'set.debriefModel.empty': 'Same as the chat',
@@ -209,7 +209,7 @@ export const STRINGS = {
     'result.tier.bronze': 'BRONZE',
     'result.par': 'PAR {0}',
     'result.unverified': 'UNBESTÄTIGT — keine Tastenanschläge aufgezeichnet, nicht als Bestmarke gespeichert',
-    'result.back': '← ZURÜCK ZUM NEXUS',
+    'result.back': '← SCHLIESSEN',
     'result.debrief.request': '> DEBRIEF ANFORDERN',
     'result.debrief.working': '> CIPHER analysiert…',
     'result.debrief.error': 'Signal verloren. Prüfe deinen Uplink.',
@@ -238,7 +238,7 @@ export const STRINGS = {
       'Schaltet den Vim-Modus von Obsidian ein, solange eine Mission läuft, und stellt deine vorherige Einstellung wieder her, wenn sie endet. Ändert in der Zwischenzeit deine globale Vim-Einstellung des Editors.',
     'set.openPane.name': 'Bereich beim Start öffnen',
     'set.openPane.desc':
-      'Öffnet den NeuroVim-Bereich automatisch, wenn Obsidian startet. Standardmäßig aus — du kannst ihn jederzeit über das Ribbon-Symbol oder den Befehl „Hub öffnen“ öffnen.',
+      'Öffnet den NeuroVim-Bereich automatisch, wenn Obsidian startet. Standardmäßig aus — du kannst ihn jederzeit über das Ribbon-Symbol oder den Befehl „Seitenleiste öffnen“ öffnen.',
     'set.pausedBanner.name': 'Erinnerung bei Pause nach',
     'set.pausedBanner.desc':
       'Minuten, die eine Mission pausiert bleiben darf, bevor eine schwebende Erinnerung über dem Arbeitsbereich erscheint. Eine pausierte Mission steht in der Statusleiste (außer du blendest den Statusleisten-Eintrag unten aus); das hier ist der zusätzliche Anstoß. 0 schaltet ihn ab.',
@@ -257,7 +257,7 @@ export const STRINGS = {
     'set.cipher.name': 'CIPHER-Uplink (experimentell)',
     'set.cipher.desc': 'Frage CIPHER über einen beliebigen OpenAI-kompatiblen Endpunkt nach Vim-Rat.',
     'set.cipher.intro':
-      'Frage CIPHER über einen beliebigen OpenAI-kompatiblen Endpunkt (LM Studio, Ollama, OpenRouter, …) nach Vim-Rat. Datenschutz: Deine Fragen und die Metadaten der aktiven Mission (Titel, Kategorie, Ziel) gehen an den Endpunkt, den du einrichtest — nie anderer Inhalt deines Vaults. Lässt du Endpunkt oder Modell leer, bleibt die Funktion aus. Derselbe Server darf zweimal in der Liste stehen — localhost am Schreibtisch, eine LAN-Adresse unterwegs.',
+      'Frage CIPHER über einen beliebigen OpenAI-kompatiblen Endpunkt (LM Studio, Ollama, OpenRouter, …) nach Vim-Rat. Datenschutz: Der Endpunkt, den du einrichtest, bekommt deine Frage, die früheren Fragen und Antworten dieses Chats und die aktive Mission (Kennung, Titel, Kategorie, Ziel, Par). Eine Nachbesprechung sendet die Mission und deinen Lauf: die gedrückten Tasten, ihre Zahl, die Zeit und ob es ein neuer Bestwert ist. Anderer Inhalt deines Vaults geht nicht hinaus. Die Funktion bleibt aus, bis ein Endpunkt ein Modell hat. Derselbe Server darf zweimal in der Liste stehen — localhost am Schreibtisch, eine LAN-Adresse unterwegs.',
     'set.debriefModel.name': 'Debrief-Modell',
     'set.debriefModel.desc': 'Modell für das Debrief nach einer Mission. Es geht an denselben Endpunkt wie der Chat und gilt nur dort: Antwortet ein anderer, nimmt das Debrief das Modell des Chats. Änderst du die Adresse einer Zeile der lokalen Liste, wähle neu.',
     'set.debriefModel.empty': 'Wie der Chat',
@@ -273,3 +273,9 @@ defineStrings(STRINGS);
 export const NEUROVIM_STRINGS = STRINGS;
 export const NEUROVIM_STRINGS_EN = STRINGS.en;
 export const NEUROVIM_STRINGS_DE = STRINGS.de;
+
+/** Was ein Neubeginn mit Standardwerten kostet (Kit `external-settings`, `startOver`). */
+export const START_OVER = {
+  en: "Your XP, completed missions, best results and unlocked lore are stored in the same file and start again from zero.",
+  de: "Deine XP, erledigten Missionen, Bestwerte und freigeschaltete Lore stehen in derselben Datei und beginnen danach bei null.",
+};

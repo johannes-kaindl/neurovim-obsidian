@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ### Changed
 
+- An API key belongs to the server it was entered for. Endpoints that are already set up keep working. If the address of an entry changes to another server, also through another device, the row names the server of the key and offers **Use it here too**.
 - If the LLM Endpoint Manager has a profile for the model, CIPHER uses its values for what you have not set in NeuroVim.
 - More kinds of passwords and keys are masked in what is sent to CIPHER.
 - The privacy text in the settings names everything CIPHER sends: also the earlier questions and answers of the chat, and for a debrief the keys you pressed in that run.

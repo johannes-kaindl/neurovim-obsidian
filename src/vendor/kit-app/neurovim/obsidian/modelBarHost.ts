@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.171.0, src/apps/neurovim/obsidian/modelBarHost.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.172.0, src/apps/neurovim/obsidian/modelBarHost.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { App } from 'obsidian';
 import { buildModelBar, type ModelBar, type ModelBarConnection } from '../../../kit-obsidian/model-bar';
 import { thinkingLevelTexts, thinkingOffTexts, type ThinkingControlOptions, type ThinkingControlStrings } from '../../../kit-obsidian/thinking-control';
@@ -24,6 +24,8 @@ export interface ModelBarHostOptions {
   llm: ModelBarConnection;
   /** Name of the task, shown before the dropdown and in its `aria-label`. */
   label: string;
+  /** Nothing is sent without a model name: without the manager the row offers no "Automatic", which would empty the model of the endpoint. */
+  needsModel?: boolean;
   thinking: Omit<ThinkingControlOptions, 'containerEl'>;
   /** CIPHER is answering: the row is locked. */
   busy: () => boolean;
@@ -74,6 +76,7 @@ export function mountModelBarHost(el: HTMLElement, source: () => ModelBarHostOpt
       subscribe: (cb) => source().llm.subscribe(cb),
     },
     label: first.label,
+    ...(first.needsModel === undefined ? {} : { needsModel: first.needsModel }),
     strings: { lang: getLang() },
     thinking: {
       family: () => source().thinking.family(),

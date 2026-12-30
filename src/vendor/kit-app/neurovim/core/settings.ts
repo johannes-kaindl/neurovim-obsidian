@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.171.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.172.0, src/apps/neurovim/core/settings.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 import type { HudPlacement } from './hudPlacement';
 import { check, oneOf, validateSettings } from '../../../kit/settings_schema';
 import { normalizeVaultDir } from '../../../kit/vault-path';
@@ -61,12 +61,12 @@ export const DEFAULT_SETTINGS: VimDojoSettings = {
   uiCollapsed: {},
 };
 
-/** The CIPHER feature is on when there is at least one endpoint and EVERY endpoint carries
- *  its own non-empty model — there is no global fallback (see the `llmEndpoints` doc comment
- *  on why: a model name is meaningless off the endpoint that reports it). */
+/** The CIPHER feature is on when at least one endpoint carries its own non-empty model. There is
+ *  no global fallback (see the `llmEndpoints` doc comment on why: a model name is meaningless off
+ *  the endpoint that reports it). A row without a model does not switch the others off; if that row
+ *  is the one that answers, the reply says that its model is missing. */
 export function isLlmConfigured(s: Pick<VimDojoSettings, 'llmEndpoints'>): boolean {
-  return s.llmEndpoints.length > 0
-    && s.llmEndpoints.every((ep) => (ep.model ?? '').trim() !== '');
+  return s.llmEndpoints.some((ep) => (ep.model ?? '').trim() !== '');
 }
 
 /** Applies a legacy GLOBAL API key onto every migrated endpoint that doesn't already carry

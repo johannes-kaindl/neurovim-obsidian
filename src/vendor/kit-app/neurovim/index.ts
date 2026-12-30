@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.171.0, src/apps/neurovim/index.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.172.0, src/apps/neurovim/index.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /** NeuroVim als App im Kit (Welle 42, reiner Umzug): der Einstieg `mountNeuroVim(plugin)`. Das Plugin trägt nur noch Manifest, `main.ts` (`extends Plugin`, ruft `mountNeuroVim`), `styles.css` (Kopie von `NEUROVIM_CSS` aus `./styles`, nicht aus diesem Index),
  *  den eigenen Abzug des Spielkerns (`src/vendor/neurovim`, aus neurovim-standalone; `@neurovim/core` und `@neurovim/content` sind nackte Bezeichner, die der Konsument per Alias auflöst), Doku, GUI-Smoke und Aufnahme-Treiber.
  *  Vendort wird `src/apps/neurovim/` über `tools/kit-sync` nach `src/vendor/kit-app/neurovim/`. Kein Export über das Haupt-Barrel.
@@ -8,6 +8,7 @@ import type { Plugin } from "obsidian";
 import { exposeSeam } from "../../kit-obsidian/expose-seam";
 import { NeuroVimApp } from "./obsidian/app";
 import { watchExternalSettings } from "../../kit-obsidian/external-settings";
+import { START_OVER } from "./strings";
 
 export { NeuroVimApp } from "./obsidian/app";
 export { NEUROVIM_STRINGS, NEUROVIM_STRINGS_EN, NEUROVIM_STRINGS_DE } from "./strings";
@@ -37,7 +38,7 @@ export function attachNeuroVim(plugin: Plugin): NeuroVimApp {
 export async function mountNeuroVim(plugin: Plugin): Promise<NeuroVimApp> {
   const app = attachNeuroVim(plugin);
   // Vor dem ersten loadData: Sync vom anderen Gerät neu einlesen (Kit `external-settings`).
-  const external = watchExternalSettings(plugin, () => [(app as unknown as { data: unknown }).data, app.settings], (data) => app.reloadSettings(data));
+  const external = watchExternalSettings(plugin, () => [(app as unknown as { data: unknown }).data, app.settings], (data) => app.reloadSettings(data), { startOver: START_OVER });
   await external.start(() => app.load());
   return app;
 }

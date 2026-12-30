@@ -1,4 +1,4 @@
-// vendored from obsidian-kit@0.171.0, src/apps/neurovim/obsidian/CorePortAdapter.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+// vendored from obsidian-kit@0.172.0, src/apps/neurovim/obsidian/CorePortAdapter.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
 /**
  * Fulfils the core's LlmPort with the kit's LLM connection (`createLlmConnection`).
  *
@@ -30,10 +30,12 @@ function toResult(r: KitResult): LlmResult {
   return { ok: false, kind, detail: r.detail, partial: r.partial };
 }
 
+const NO_MODEL = UNAVAILABLE('no model set for the endpoint');
+
 export class CorePortAdapter implements LlmPort {
   constructor(
     private readonly llm: CipherConnection,
-    /** Is the uplink usable at all? (manager installed, or every local endpoint has a model) */
+    /** Is the uplink usable at all? (manager installed, or a local endpoint has a model) */
     private readonly configured: () => boolean,
     /** An own model for this function at the endpoint that answers; empty = the model of that endpoint. Asked per resolution. */
     private readonly model: (source: EndpointSourceResult) => string = () => '',
@@ -66,7 +68,7 @@ export class CorePortAdapter implements LlmPort {
     // The manager may hand out an endpoint without a default model, and none was chosen — an
     // empty model would be sent as-is and answered with an opaque HTTP error.
     const own = this.model(src);
-    if (own === '' && src.sentModel.trim() === '') return UNAVAILABLE('no model set for the endpoint');
+    if (own === '' && src.sentModel.trim() === '') return NO_MODEL;
 
     let r = await this.llm.complete({ messages }, handlers(own));
 
@@ -78,7 +80,12 @@ export class CorePortAdapter implements LlmPort {
     if (!r.ok && r.kind === 'network') {
       this.llm.invalidate();
       const fresh = await this.llm.resolve();
-      if (fresh.config !== null) r = await this.llm.complete({ messages }, handlers(this.model(fresh)));
+      if (fresh.config !== null) {
+        // The next endpoint of the list may be one without a model: it is not asked either.
+        const again = this.model(fresh);
+        if (again === '' && fresh.sentModel.trim() === '') return NO_MODEL;
+        r = await this.llm.complete({ messages }, handlers(again));
+      }
     }
 
     return toResult(r);

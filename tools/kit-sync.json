@@ -1,10 +1,10 @@
 {
   "sources": {
     "obsidian-kit": {
-      "ref": "0.171.0"
+      "ref": "0.172.0"
     },
     "code-kit": {
-      "ref": "0.148.1"
+      "ref": "0.152.0"
     }
   },
   "targets": [
@@ -70,7 +70,16 @@
         "settings_schema",
         "data-url",
         "read-value",
-        "sha256"
+        "sha256",
+        "decode-entities",
+        "fences",
+        "kept-lines",
+        "model-profiles",
+        "quiet-text",
+        "rel-path",
+        "word-diff",
+        "diff",
+        "fence-body"
       ]
     },
     {
@@ -79,7 +88,17 @@
       "from": "src/pure",
       "modules": [
         "folder-hide",
-        "endpoint-origin"
+        "endpoint-origin",
+        "frontmatter",
+        "quiet-code",
+        "quiet-marks",
+        "quiet-note",
+        "quiet-places",
+        "block-writer",
+        "edit-confirmed",
+        "editor-write",
+        "note-edit",
+        "strict-text"
       ],
       "rewrite": [
         [
@@ -172,7 +191,15 @@
         "function-models-setting",
         "plugin-dir",
         "settings-file-notices",
-        "workspace-documents"
+        "workspace-documents",
+        "device-store",
+        "edit-note",
+        "foreign-note",
+        "key-servers",
+        "main-markdown-view",
+        "note-flush",
+        "note-settled",
+        "write-ports"
       ],
       "rewrite": [
         [

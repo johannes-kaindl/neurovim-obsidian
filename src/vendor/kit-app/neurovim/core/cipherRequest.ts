@@ -1,5 +1,5 @@
-// vendored from obsidian-kit@0.171.0, src/apps/neurovim/core/cipherRequest.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
-import { withThinkingLevel, type RequestSettings, type ThinkingLevel } from '../../../kit/sampling-profiles';
+// vendored from obsidian-kit@0.172.0, src/apps/neurovim/core/cipherRequest.ts — do not hand-edit; re-vendor via tools/sync-kit.sh
+import { withThinkingLevel, type RequestSettings, type ThinkingLevel, type ThinkingContext } from '../../../kit/sampling-profiles';
 
 /** What only this plugin decides about CIPHER's requests. Everything else — sampling values,
  *  thinking, client, time limits, endpoint source — comes from the kit's LLM connection. */
@@ -21,7 +21,8 @@ export async function setCipherThinking(
   settings: { request: RequestSettings },
   level: ThinkingLevel,
   save: () => Promise<void>,
+  context: ThinkingContext = {},
 ): Promise<void> {
-  settings.request = withThinkingLevel(settings.request, MODE, level);
+  settings.request = withThinkingLevel(settings.request, MODE, level, context);
   await save();
 }
