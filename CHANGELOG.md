@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ### Changed
 
+- If the LLM Endpoint Manager has a profile for the model, CIPHER uses its values for what you have not set in NeuroVim.
+- More kinds of passwords and keys are masked in what is sent to CIPHER.
 - The privacy text in the settings names everything CIPHER sends: also the earlier questions and answers of the chat, and for a debrief the keys you pressed in that run.
 - The notice about a settings file that cannot be read says what starting over costs: your XP, completed missions, best results and unlocked lore start again from zero.
 - The button that closes the result window says “CLOSE”, and the settings name the command “Open sidebar” as it is called.
@@ -14,6 +16,8 @@ All notable changes to this project are documented here. Format loosely follows 
 
 - Without the LLM Endpoint Manager the model row no longer offers “Automatic”, which cleared the model of the endpoint and switched CIPHER off.
 - An endpoint without a model no longer switches CIPHER off for the others, and it gets no questions, not even when the endpoint before it fails.
+- Resetting a mission note that is open keeps the reset, and handing in reads what you see, including what Obsidian has not saved yet.
+- A settings file arriving from another device no longer silently overwrites your change, or is overwritten by it, in several rare cases.
 
 ## [0.23.0] — 2026-12-25
 
